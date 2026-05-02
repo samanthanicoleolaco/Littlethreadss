@@ -2,7 +2,12 @@ import './bootstrap';
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingCart, BookOpen, Search, Heart, ArrowRight, Star } from 'lucide-react';
+import ShoppingCart from 'lucide-react/dist/esm/icons/shopping-cart';
+import BookOpen from 'lucide-react/dist/esm/icons/book-open';
+import Search from 'lucide-react/dist/esm/icons/search';
+import Heart from 'lucide-react/dist/esm/icons/heart';
+import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right';
+import Star from 'lucide-react/dist/esm/icons/star';
 
 const BOOKS = [
   {
