@@ -46,4 +46,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/orders', [OrderController::class, 'index']);
     Route::get('/orders/{order}', [OrderController::class, 'show']);
+    Route::post('/user/profile-image', [AuthController::class, 'updateProfileImage']);
+
+    // Admin Routes
+    Route::middleware('ensure.admin')->group(function () {
+        Route::get('/admin/stats', [\App\Http\Controllers\Api\DashboardController::class, 'index']);
+        Route::get('/admin/customers', [\App\Http\Controllers\Api\UserController::class, 'index']);
+        Route::get('/admin/orders', [OrderController::class, 'adminIndex']);
+        Route::patch('/admin/orders/{order}/status', [OrderController::class, 'updateStatus']);
+        Route::post('/books', [BookController::class, 'store']);
+        Route::put('/books/{id}', [BookController::class, 'update']);
+        Route::delete('/books/{id}', [BookController::class, 'destroy']);
+        Route::post('/books/{id}/restore', [BookController::class, 'restore']);
+        Route::delete('/books/{id}/force-delete', [BookController::class, 'forceDelete']);
+    });
 });

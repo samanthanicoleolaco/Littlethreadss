@@ -1,4 +1,5 @@
 const mix = require('laravel-mix');
+const path = require('path');
 
 /*
  |--------------------------------------------------------------------------
@@ -11,8 +12,12 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.js('resources/js/app.js', 'public/js')
+mix.ts('resources/js/app.tsx', 'public/js')
     .react()
+    .extract(['react', 'react-dom', 'lucide-react', 'zustand', '@tanstack/react-router'])
+    .alias({
+        '@': path.join(__dirname, 'resources/js'),
+    })
     .webpackConfig({
         module: {
             rules: [
@@ -35,10 +40,12 @@ mix.js('resources/js/app.js', 'public/js')
             errors: true,
         },
     })
-    .sass('resources/sass/app.scss', 'public/css', {
-        sassOptions: {
-            quietDeps: true,
-            logger: { warn: function() {} },
-        },
+
+    .postCss('resources/css/app.css', 'public/css')
+    .options({
+        postCss: [
+            require('@tailwindcss/postcss'),
+            require('autoprefixer'),
+        ]
     })
     .disableNotifications();

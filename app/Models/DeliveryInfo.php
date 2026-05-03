@@ -17,6 +17,8 @@ class DeliveryInfo extends Model
         'phone',
         'address',
         'notes',
+        'latitude',
+        'longitude',
     ];
 
     public function order()

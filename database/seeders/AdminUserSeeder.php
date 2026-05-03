@@ -16,6 +16,7 @@ class AdminUserSeeder extends Seeder
      */
     public function run()
     {
+        // Admin Account
         $admin = User::firstOrCreate(
             ['email' => 'admin@littlereads.test'],
             [
@@ -30,5 +31,21 @@ class AdminUserSeeder extends Seeder
         );
 
         Cart::firstOrCreate(['user_id' => $admin->id]);
+
+        // Test Customer Account
+        $customer = User::firstOrCreate(
+            ['email' => 'customer@littlereads.test'],
+            [
+                'name' => 'John Doe',
+                'password' => Hash::make('password'),
+                'phone' => '09179876543',
+                'address' => 'Manila, Philippines',
+                'role' => 'customer',
+                'email_verified_at' => now(),
+                'phone_verified_at' => now(),
+            ]
+        );
+
+        Cart::firstOrCreate(['user_id' => $customer->id]);
     }
 }
