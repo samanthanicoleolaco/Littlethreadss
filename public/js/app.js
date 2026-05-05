@@ -5525,14 +5525,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 /* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useLocation.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/book-open.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/search.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/heart.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-cart.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/user.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/x.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/menu.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/book-open.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/search.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/heart.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-cart.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/user.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/package.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/map-pin.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/layout-dashboard.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/log-out.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/x.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/menu.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../lib/store */ "./resources/js/lib/store.tsx");
@@ -5554,30 +5559,56 @@ function Navbar() {
     _useState2 = _slicedToArray(_useState, 2),
     open = _useState2[0],
     setOpen = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
     _useState4 = _slicedToArray(_useState3, 2),
-    q = _useState4[0],
-    setQ = _useState4[1];
+    profileOpen = _useState4[0],
+    setProfileOpen = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
+    _useState6 = _slicedToArray(_useState5, 2),
+    q = _useState6[0],
+    setQ = _useState6[1];
   var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_2__.useStore)(),
     cart = _useStore.cart,
     favorites = _useStore.favorites,
-    user = _useStore.user;
+    user = _useStore.user,
+    setUser = _useStore.setUser;
   var location = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_4__.useLocation)();
+  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.useNavigate)();
+  var dropdownRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   var isAdminPage = location.pathname === "/adminpage";
   if (isAdminPage) return null;
   var cartCount = cart.reduce(function (acc, item) {
     return acc + item.qty;
   }, 0);
+  var handleLogout = function handleLogout() {
+    setUser(null);
+    setProfileOpen(false);
+    navigate({
+      to: "/"
+    });
+  };
+  // Close dropdown when clicking outside
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    var handler = function handler(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return function () {
+      return document.removeEventListener("mousedown", handler);
+    };
+  }, []);
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("nav", {
     className: "sticky top-0 z-50 bg-[#F0F9FF]/90 backdrop-blur-md border-b border-sky-100 shadow-sm",
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
       className: "max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-10",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
         to: "/",
         className: "flex items-center gap-3 group shrink-0",
         children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
           className: "w-10 h-10 rounded-xl bg-[#0EA5E9] grid place-items-center text-white shadow-sm transition-transform group-hover:rotate-6",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"], {
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
             className: "h-6 w-6"
           })
         }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
@@ -5586,7 +5617,7 @@ function Navbar() {
         })]
       }), !isAdminPage && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
         className: "hidden md:flex flex-1 max-w-xl relative group",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
           className: "absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-sky-300 group-focus-within:text-[#0EA5E9] transition-colors"
         }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
           value: q,
@@ -5595,7 +5626,7 @@ function Navbar() {
           },
           placeholder: "Find your next favorite story...",
           className: "w-full h-12 pl-14 pr-24 rounded-full bg-white border border-sky-100 outline-none text-sm font-medium placeholder:text-sky-300 focus:ring-4 ring-sky-50 transition-all"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
           to: "/search",
           search: {
             q: q
@@ -5606,18 +5637,18 @@ function Navbar() {
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
         className: "flex items-center gap-2 md:gap-4",
         children: [!isAdminPage && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
             to: "/favorites",
             className: "w-10 h-10 grid place-items-center rounded-xl text-slate-600 hover:bg-white hover:text-[#0EA5E9] hover:shadow-soft transition-all relative",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
               className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_3__.cn)("h-5 w-5", favorites.length > 0 && "fill-destructive text-destructive")
             }), favorites.length > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
               className: "absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-destructive border-2 border-[#F0F9FF]"
             })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
             to: "/cart",
             className: "w-10 h-10 grid place-items-center rounded-xl text-slate-600 hover:bg-white hover:text-[#0EA5E9] hover:shadow-soft transition-all relative",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
               className: "h-5 w-5"
             }), cartCount > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
               className: "absolute -top-1 -right-1 min-w-[1.25rem] h-5 px-1.5 rounded-full bg-[#0EA5E9] text-white text-[10px] font-bold grid place-items-center shadow-soft",
@@ -5626,32 +5657,109 @@ function Navbar() {
           }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
             className: "h-8 w-px bg-slate-200 mx-1 hidden md:block"
           })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
-          to: user ? user.role === "admin" ? "/adminpage" : "/customeraccountpage" : "/auth",
-          className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_3__.cn)("flex items-center gap-3 pl-2 pr-1 py-1 rounded-full border border-transparent transition-all", !user ? "bg-white shadow-soft border-sky-100 px-4 hover:border-[#0EA5E9] hover:shadow-lift" : "hover:border-sky-200 hover:bg-white hover:shadow-soft"),
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "text-right hidden lg:block",
-            children: [user && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-[10px] font-bold text-slate-400 uppercase tracking-widest",
-              children: user.role
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-xs font-bold text-slate-800",
-              children: user ? user.name.split(' ')[0] : "Sign In"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "relative",
+          ref: dropdownRef,
+          children: user ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+              onClick: function onClick() {
+                return setProfileOpen(!profileOpen);
+              },
+              className: "flex items-center gap-3 pl-2 pr-1 py-1 rounded-full border border-transparent hover:border-sky-200 hover:bg-white hover:shadow-soft transition-all",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "text-right hidden lg:block",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-[10px] font-bold text-slate-400 uppercase tracking-widest",
+                  children: user.role
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-xs font-bold text-slate-800",
+                  children: user.name.split(' ')[0]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "w-9 h-9 rounded-full border bg-sky-50 border-sky-100 text-sky-500 grid place-items-center",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
+                  className: "h-5 w-5"
+                })
+              })]
+            }), profileOpen && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-lg border border-slate-100 py-2 z-50",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "px-4 py-3 border-b border-slate-100",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-xs text-slate-400 font-medium",
+                  children: "Hi, little reader!"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-sm font-bold text-slate-800 truncate",
+                  children: user.name
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+                to: "/customeraccountpage",
+                onClick: function onClick() {
+                  return setProfileOpen(false);
+                },
+                className: "flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
+                  className: "h-4 w-4"
+                }), " Profile"]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+                to: "/myorders",
+                onClick: function onClick() {
+                  return setProfileOpen(false);
+                },
+                className: "flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
+                  className: "h-4 w-4"
+                }), " My orders"]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+                to: "/tracking",
+                onClick: function onClick() {
+                  return setProfileOpen(false);
+                },
+                className: "flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
+                  className: "h-4 w-4"
+                }), " Track order"]
+              }), user.role === "admin" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+                to: "/adminpage",
+                onClick: function onClick() {
+                  return setProfileOpen(false);
+                },
+                className: "flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                  className: "h-4 w-4"
+                }), " Admin dashboard"]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "border-t border-slate-100 mt-1 pt-1",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+                  onClick: handleLogout,
+                  className: "flex items-center gap-3 w-full px-4 py-2.5 text-sm text-rose-500 hover:bg-rose-50 transition-colors",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_15__["default"], {
+                    className: "h-4 w-4"
+                  }), " Log out"]
+                })
+              })]
             })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_3__.cn)("w-9 h-9 rounded-full border grid place-items-center transition-colors", user ? "bg-sky-50 border-sky-100 text-sky-500" : "bg-[#0EA5E9] border-[#0EA5E9] text-white"),
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
-              className: "h-5 w-5"
-            })
-          })]
+          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+            to: "/auth",
+            className: "flex items-center gap-3 pl-2 pr-1 py-1 rounded-full border border-sky-100 bg-white shadow-soft px-4 hover:border-[#0EA5E9] hover:shadow-lift transition-all",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-xs font-bold text-slate-800 hidden lg:block",
+              children: "Sign In"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-9 h-9 rounded-full border bg-[#0EA5E9] border-[#0EA5E9] text-white grid place-items-center",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
+                className: "h-5 w-5"
+              })
+            })]
+          })
         }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
           onClick: function onClick() {
             return setOpen(!open);
           },
           className: "md:hidden w-10 h-10 grid place-items-center rounded-xl text-slate-600 hover:bg-white transition-all",
-          children: open ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
+          children: open ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"], {
             className: "h-6 w-6"
-          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"], {
             className: "h-6 w-6"
           })
         })]
@@ -5660,7 +5768,7 @@ function Navbar() {
       className: "md:hidden bg-white border-t border-slate-100 p-8 space-y-8 animate-in slide-in-from-top duration-300",
       children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
         className: "relative",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
           className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
         }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
           value: q,
@@ -5672,14 +5780,14 @@ function Navbar() {
         })]
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("nav", {
         className: "flex flex-col gap-6",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
           to: "/",
           onClick: function onClick() {
             return setOpen(false);
           },
           className: "font-display text-xl font-bold text-slate-800 hover:text-[#0EA5E9] transition-colors",
           children: "Home"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
           to: "/search",
           search: {
             q: ""
@@ -5689,7 +5797,7 @@ function Navbar() {
           },
           className: "font-display text-xl font-bold text-slate-800 hover:text-[#0EA5E9] transition-colors",
           children: "Shop Collection"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
           to: user ? user.role === "admin" ? "/adminpage" : "/customeraccountpage" : "/auth",
           onClick: function onClick() {
             return setOpen(false);
@@ -5739,16 +5847,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "routeTree": () => (/* binding */ routeTree)
 /* harmony export */ });
 /* harmony import */ var _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../pages/RootLayout */ "./resources/js/pages/RootLayout.tsx");
-/* harmony import */ var _pages_TrackingPage__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../pages/TrackingPage */ "./resources/js/pages/TrackingPage.tsx");
+/* harmony import */ var _pages_user_TrackingPage__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../pages/user/TrackingPage */ "./resources/js/pages/user/TrackingPage.tsx");
 /* harmony import */ var _pages_SearchPage__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../pages/SearchPage */ "./resources/js/pages/SearchPage.tsx");
-/* harmony import */ var _pages_FavoritesPage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../pages/FavoritesPage */ "./resources/js/pages/FavoritesPage.tsx");
-/* harmony import */ var _pages_CheckoutPage__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../pages/CheckoutPage */ "./resources/js/pages/CheckoutPage.tsx");
-/* harmony import */ var _pages_CartPage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../pages/CartPage */ "./resources/js/pages/CartPage.tsx");
-/* harmony import */ var _pages_AdminPage__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../pages/AdminPage */ "./resources/js/pages/AdminPage.tsx");
+/* harmony import */ var _pages_user_FavoritesPage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../pages/user/FavoritesPage */ "./resources/js/pages/user/FavoritesPage.tsx");
+/* harmony import */ var _pages_user_CheckoutPage__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../pages/user/CheckoutPage */ "./resources/js/pages/user/CheckoutPage.tsx");
+/* harmony import */ var _pages_user_CartPage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../pages/user/CartPage */ "./resources/js/pages/user/CartPage.tsx");
+/* harmony import */ var _pages_admin_AdminPage__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../pages/admin/AdminPage */ "./resources/js/pages/admin/AdminPage.tsx");
 /* harmony import */ var _pages_HomePage__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../pages/HomePage */ "./resources/js/pages/HomePage.tsx");
 /* harmony import */ var _pages_ProductPage__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../pages/ProductPage */ "./resources/js/pages/ProductPage.tsx");
-/* harmony import */ var _pages_AuthPage__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../pages/AuthPage */ "./resources/js/pages/AuthPage.tsx");
-/* harmony import */ var _pages_CustomerAccountPage__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../pages/CustomerAccountPage */ "./resources/js/pages/CustomerAccountPage.tsx");
+/* harmony import */ var _pages_auth_AuthPage__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../pages/auth/AuthPage */ "./resources/js/pages/auth/AuthPage.tsx");
+/* harmony import */ var _pages_user_CustomerAccountPage__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../pages/user/CustomerAccountPage */ "./resources/js/pages/user/CustomerAccountPage.tsx");
+/* harmony import */ var _pages_user_MyOrdersPage__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../pages/user/MyOrdersPage */ "./resources/js/pages/user/MyOrdersPage.tsx");
 // Route tree configuration
 
 
@@ -5761,7 +5870,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-var TrackingRoute = _pages_TrackingPage__WEBPACK_IMPORTED_MODULE_1__.Route.update({
+
+var TrackingRoute = _pages_user_TrackingPage__WEBPACK_IMPORTED_MODULE_1__.Route.update({
   id: '/tracking',
   path: '/tracking',
   getParentRoute: function getParentRoute() {
@@ -5775,28 +5885,28 @@ var SearchRoute = _pages_SearchPage__WEBPACK_IMPORTED_MODULE_2__.Route.update({
     return _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route;
   }
 });
-var FavoritesRoute = _pages_FavoritesPage__WEBPACK_IMPORTED_MODULE_3__.Route.update({
+var FavoritesRoute = _pages_user_FavoritesPage__WEBPACK_IMPORTED_MODULE_3__.Route.update({
   id: '/favorites',
   path: '/favorites',
   getParentRoute: function getParentRoute() {
     return _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route;
   }
 });
-var CheckoutRoute = _pages_CheckoutPage__WEBPACK_IMPORTED_MODULE_4__.Route.update({
+var CheckoutRoute = _pages_user_CheckoutPage__WEBPACK_IMPORTED_MODULE_4__.Route.update({
   id: '/checkout',
   path: '/checkout',
   getParentRoute: function getParentRoute() {
     return _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route;
   }
 });
-var CartRoute = _pages_CartPage__WEBPACK_IMPORTED_MODULE_5__.Route.update({
+var CartRoute = _pages_user_CartPage__WEBPACK_IMPORTED_MODULE_5__.Route.update({
   id: '/cart',
   path: '/cart',
   getParentRoute: function getParentRoute() {
     return _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route;
   }
 });
-var AdminRoute = _pages_AdminPage__WEBPACK_IMPORTED_MODULE_6__.Route.update({
+var AdminRoute = _pages_admin_AdminPage__WEBPACK_IMPORTED_MODULE_6__.Route.update({
   id: '/adminpage',
   path: '/adminpage',
   getParentRoute: function getParentRoute() {
@@ -5817,14 +5927,21 @@ var ProductIdRoute = _pages_ProductPage__WEBPACK_IMPORTED_MODULE_8__.Route.updat
     return _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route;
   }
 });
-var AuthRoute = _pages_AuthPage__WEBPACK_IMPORTED_MODULE_9__.Route.update({
+var AuthRoute = _pages_auth_AuthPage__WEBPACK_IMPORTED_MODULE_9__.Route.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: function getParentRoute() {
     return _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route;
   }
 });
-var CustomerAccountRoute = _pages_CustomerAccountPage__WEBPACK_IMPORTED_MODULE_10__.Route.update({
+var MyOrdersRoute = _pages_user_MyOrdersPage__WEBPACK_IMPORTED_MODULE_11__.Route.update({
+  id: '/myorders',
+  path: '/myorders',
+  getParentRoute: function getParentRoute() {
+    return _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route;
+  }
+});
+var CustomerAccountRoute = _pages_user_CustomerAccountPage__WEBPACK_IMPORTED_MODULE_10__.Route.update({
   id: '/customeraccountpage',
   path: '/customeraccountpage',
   getParentRoute: function getParentRoute() {
@@ -5841,7 +5958,8 @@ var rootRouteChildren = {
   TrackingRoute: TrackingRoute,
   ProductIdRoute: ProductIdRoute,
   AuthRoute: AuthRoute,
-  CustomerAccountRoute: CustomerAccountRoute
+  CustomerAccountRoute: CustomerAccountRoute,
+  MyOrdersRoute: MyOrdersRoute
 };
 var routeTree = _pages_RootLayout__WEBPACK_IMPORTED_MODULE_0__.Route._addFileChildren(rootRouteChildren)._addFileTypes();
 
@@ -5860,8 +5978,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "useStore": () => (/* binding */ useStore)
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var zustand__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! zustand */ "./node_modules/zustand/esm/react.mjs");
-/* harmony import */ var zustand_middleware__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! zustand/middleware */ "./node_modules/zustand/esm/middleware.mjs");
+/* harmony import */ var zustand__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! zustand */ "./node_modules/zustand/esm/react.mjs");
+/* harmony import */ var zustand_middleware__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! zustand/middleware */ "./node_modules/zustand/esm/middleware.mjs");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_1__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -5877,13 +5997,37 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 
 
-var useStore = (0,zustand__WEBPACK_IMPORTED_MODULE_1__.create)()((0,zustand_middleware__WEBPACK_IMPORTED_MODULE_2__.persist)(function (set, get) {
+
+var applyAuthToken = function applyAuthToken(token) {
+  if (token) {
+    (axios__WEBPACK_IMPORTED_MODULE_1___default().defaults.headers.common.Authorization) = "Bearer ".concat(token);
+  } else {
+    delete (axios__WEBPACK_IMPORTED_MODULE_1___default().defaults.headers.common.Authorization);
+  }
+};
+var persistEmptyCart = function persistEmptyCart() {
+  if (typeof window === 'undefined') return;
+  try {
+    var raw = window.localStorage.getItem('littlereads-storage');
+    if (!raw) return;
+    var stored = JSON.parse(raw);
+    window.localStorage.setItem('littlereads-storage', JSON.stringify(_objectSpread(_objectSpread({}, stored), {}, {
+      state: _objectSpread(_objectSpread({}, stored.state), {}, {
+        cart: []
+      })
+    })));
+  } catch (_unused) {
+    // Zustand state is already cleared; this only protects the persisted copy.
+  }
+};
+var useStore = (0,zustand__WEBPACK_IMPORTED_MODULE_2__.create)()((0,zustand_middleware__WEBPACK_IMPORTED_MODULE_3__.persist)(function (set, get) {
   return {
     cart: [],
     favorites: [],
     user: null,
     setUser: function setUser(user) {
-      return set({
+      applyAuthToken(user === null || user === void 0 ? void 0 : user.token);
+      set({
         user: user
       });
     },
@@ -5928,6 +6072,12 @@ var useStore = (0,zustand__WEBPACK_IMPORTED_MODULE_1__.create)()((0,zustand_midd
         };
       });
     },
+    clearCart: function clearCart() {
+      set({
+        cart: []
+      });
+      persistEmptyCart();
+    },
     toggleFav: function toggleFav(bookId) {
       return set(function (state) {
         return {
@@ -5944,7 +6094,22 @@ var useStore = (0,zustand__WEBPACK_IMPORTED_MODULE_1__.create)()((0,zustand_midd
     }
   };
 }, {
-  name: 'littlereads-storage'
+  name: 'littlereads-storage',
+  version: 2,
+  migrate: function migrate(persistedState) {
+    if (persistedState !== null && persistedState !== void 0 && persistedState.user && !persistedState.user.token) {
+      return _objectSpread(_objectSpread({}, persistedState), {}, {
+        user: null
+      });
+    }
+    return persistedState;
+  },
+  onRehydrateStorage: function onRehydrateStorage() {
+    return function (state) {
+      var _state$user;
+      applyAuthToken(state === null || state === void 0 || (_state$user = state.user) === null || _state$user === void 0 ? void 0 : _state$user.token);
+    };
+  }
 }));
 var StoreProvider = function StoreProvider(_ref) {
   var children = _ref.children;
@@ -5975,4368 +6140,6 @@ function cn() {
     inputs[_key] = arguments[_key];
   }
   return (0,tailwind_merge__WEBPACK_IMPORTED_MODULE_1__.twMerge)((0,clsx__WEBPACK_IMPORTED_MODULE_0__.clsx)(inputs));
-}
-
-/***/ }),
-
-/***/ "./resources/js/pages/AdminPage.tsx":
-/*!******************************************!*\
-  !*** ./resources/js/pages/AdminPage.tsx ***!
-  \******************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Route": () => (/* binding */ Route)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/layout-dashboard.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/book-open.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-bag.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/users.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/truck.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/bar-chart-3.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/bell.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/package.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shield.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-down.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/user-circle.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/log-out.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/x.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/plus.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-up-right.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/trending-up.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/alert-triangle.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/archive.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/search.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/pen-line.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/rotate-ccw.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/trash-2.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/more-vertical.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/check-circle-2.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/globe.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/map-pin.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/home.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/calendar.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/camera.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/mail.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/lock.js");
-/* harmony import */ var _lib_books__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../lib/books */ "./resources/js/lib/books.ts");
-/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../lib/store */ "./resources/js/lib/store.tsx");
-/* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../lib/utils */ "./resources/js/lib/utils.ts");
-/* harmony import */ var sonner__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! sonner */ "./node_modules/sonner/dist/index.mjs");
-/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/component/ResponsiveContainer.js");
-/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/chart/AreaChart.js");
-/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/CartesianGrid.js");
-/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/XAxis.js");
-/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/YAxis.js");
-/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/component/Tooltip.js");
-/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/Area.js");
-/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/MapContainer.js");
-/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/TileLayer.js");
-/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Marker.js");
-/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Popup.js");
-/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/hooks.js");
-/* harmony import */ var leaflet_dist_leaflet_css__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! leaflet/dist/leaflet.css */ "./node_modules/leaflet/dist/leaflet.css");
-/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! leaflet */ "./node_modules/leaflet/dist/leaflet-src.js");
-/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(leaflet__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! leaflet/dist/images/marker-icon.png */ "./node_modules/leaflet/dist/images/marker-icon.png");
-/* harmony import */ var leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! leaflet/dist/images/marker-shadow.png */ "./node_modules/leaflet/dist/images/marker-shadow.png");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
-
-
-
-
-
-
-
-
-
-
-// @ts-ignore
-
-
-// Fix for leaflet marker icons
-
-
-var DefaultIcon = leaflet__WEBPACK_IMPORTED_MODULE_8___default().icon({
-  iconUrl: leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_9__["default"],
-  shadowUrl: leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_10__["default"],
-  iconSize: [25, 41],
-  iconAnchor: [12, 41]
-});
-(leaflet__WEBPACK_IMPORTED_MODULE_8___default().Marker.prototype.options.icon) = DefaultIcon;
-var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__.createFileRoute)("/adminpage")({
-  head: function head() {
-    return {
-      meta: [{
-        title: "Admin Portal — LittleReads"
-      }]
-    };
-  },
-  component: Admin
-});
-var NAV = [{
-  id: "dashboard",
-  label: "Dashboard",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"]
-}, {
-  id: "books",
-  label: "Inventory",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"]
-}, {
-  id: "orders",
-  label: "Sales & Orders",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"]
-}, {
-  id: "customers",
-  label: "Customers",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_15__["default"]
-}, {
-  id: "tracking",
-  label: "Shipping",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"]
-}, {
-  id: "reports",
-  label: "Analytics",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"]
-}];
-function Admin() {
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("dashboard"),
-    _useState2 = _slicedToArray(_useState, 2),
-    tab = _useState2[0],
-    setTab = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("week"),
-    _useState4 = _slicedToArray(_useState3, 2),
-    range = _useState4[0],
-    setRange = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState6 = _slicedToArray(_useState5, 2),
-    isAddModalOpen = _useState6[0],
-    setIsAddModalOpen = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState8 = _slicedToArray(_useState7, 2),
-    isProfileOpen = _useState8[0],
-    setIsProfileOpen = _useState8[1];
-  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_4__.useStore)(),
-    user = _useStore.user,
-    setUser = _useStore.setUser;
-  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_18__.useNavigate)();
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
-    _useState0 = _slicedToArray(_useState9, 2),
-    dashboardData = _useState0[0],
-    setDashboardData = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
-    _useState10 = _slicedToArray(_useState1, 2),
-    editingBook = _useState10[0],
-    setEditingBook = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
-      title: "",
-      author: "",
-      description: "",
-      price: "",
-      stock_quantity: "",
-      genre: "Bedtime Stories",
-      image_url: "",
-      image_file: null
-    }),
-    _useState12 = _slicedToArray(_useState11, 2),
-    newBook = _useState12[0],
-    setNewBook = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([{
-      id: Date.now(),
-      type: 'system',
-      title: 'Security Protocol',
-      message: 'Biometric and token validation successful.',
-      time: 'Just now',
-      read: false
-    }]),
-    _useState14 = _slicedToArray(_useState13, 2),
-    notifications = _useState14[0],
-    setNotifications = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState16 = _slicedToArray(_useState15, 2),
-    isNotificationsOpen = _useState16[0],
-    setIsNotificationsOpen = _useState16[1];
-  var addNotification = function addNotification(title, message) {
-    var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'system';
-    setNotifications(function (prev) {
-      return [{
-        id: Date.now(),
-        type: type,
-        title: title,
-        message: message,
-        time: 'Just now',
-        read: false
-      }].concat(_toConsumableArray(prev.slice(0, 9)));
-    });
-  };
-  var fetchStats = /*#__PURE__*/function () {
-    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
-      var response, _t;
-      return _regenerator().w(function (_context) {
-        while (1) switch (_context.p = _context.n) {
-          case 0:
-            _context.p = 0;
-            _context.n = 1;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().get("/api/admin/stats?range=".concat(range));
-          case 1:
-            response = _context.v;
-            setDashboardData(response.data);
-            _context.n = 3;
-            break;
-          case 2:
-            _context.p = 2;
-            _t = _context.v;
-            console.error("Failed to fetch dashboard data", _t);
-          case 3:
-            return _context.a(2);
-        }
-      }, _callee, null, [[0, 2]]);
-    }));
-    return function fetchStats() {
-      return _ref.apply(this, arguments);
-    };
-  }();
-  var handleAddBook = /*#__PURE__*/function () {
-    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(e) {
-      var formData, _t2;
-      return _regenerator().w(function (_context2) {
-        while (1) switch (_context2.p = _context2.n) {
-          case 0:
-            e.preventDefault();
-            formData = new FormData();
-            Object.entries(newBook).forEach(function (_ref3) {
-              var _ref4 = _slicedToArray(_ref3, 2),
-                key = _ref4[0],
-                value = _ref4[1];
-              if (value !== null) formData.append(key, value);
-            });
-            _context2.p = 1;
-            if (!editingBook) {
-              _context2.n = 3;
-              break;
-            }
-            formData.append('_method', 'PUT');
-            _context2.n = 2;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().post("/api/books/".concat(editingBook.id), formData, {
-              headers: {
-                'Content-Type': 'multipart/form-data'
-              }
-            });
-          case 2:
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book updated successfully!");
-            _context2.n = 5;
-            break;
-          case 3:
-            _context2.n = 4;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().post('/api/books', formData, {
-              headers: {
-                'Content-Type': 'multipart/form-data'
-              }
-            });
-          case 4:
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book listed successfully!");
-          case 5:
-            setIsAddModalOpen(false);
-            setEditingBook(null);
-            setNewBook({
-              title: "",
-              author: "",
-              description: "",
-              price: "",
-              stock_quantity: "",
-              genre: "Bedtime Stories",
-              image_url: "",
-              image_file: null
-            });
-            fetchStats();
-            addNotification('Inventory Updated', "".concat(editingBook ? 'Updated' : 'Listed', " \"").concat(newBook.title, "\" successfully."), 'inventory');
-            _context2.n = 7;
-            break;
-          case 6:
-            _context2.p = 6;
-            _t2 = _context2.v;
-            console.error("Failed to save book", _t2);
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to save book. Please check your inputs.");
-          case 7:
-            return _context2.a(2);
-        }
-      }, _callee2, null, [[1, 6]]);
-    }));
-    return function handleAddBook(_x) {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    if ((user === null || user === void 0 ? void 0 : user.role) === "admin") {
-      fetchStats();
-    }
-  }, [user, range]);
-  // Polling for new orders to trigger notifications
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    var lastOrderCount = 0;
-    var checkNewOrders = /*#__PURE__*/function () {
-      var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
-        var res, orders, newOrders, _t3;
-        return _regenerator().w(function (_context3) {
-          while (1) switch (_context3.p = _context3.n) {
-            case 0:
-              _context3.p = 0;
-              _context3.n = 1;
-              return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/orders');
-            case 1:
-              res = _context3.v;
-              orders = res.data.data || [];
-              if (lastOrderCount > 0 && orders.length > lastOrderCount) {
-                newOrders = orders.length - lastOrderCount;
-                addNotification('New Orders Received', "".concat(newOrders, " new customer ").concat(newOrders === 1 ? 'purchase' : 'purchases', " detected."), 'order');
-              }
-              lastOrderCount = orders.length;
-              _context3.n = 3;
-              break;
-            case 2:
-              _context3.p = 2;
-              _t3 = _context3.v;
-              console.error("Poll failed", _t3);
-            case 3:
-              return _context3.a(2);
-          }
-        }, _callee3, null, [[0, 2]]);
-      }));
-      return function checkNewOrders() {
-        return _ref5.apply(this, arguments);
-      };
-    }();
-    if ((user === null || user === void 0 ? void 0 : user.role) === "admin") {
-      var interval = setInterval(checkNewOrders, 30000); // Check every 30s
-      checkNewOrders(); // Initial check
-      return function () {
-        return clearInterval(interval);
-      };
-    }
-  }, [user]);
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    if (!user || user.role !== "admin") {
-      navigate({
-        to: "/auth"
-      });
-    }
-  }, [user]);
-  var handleLogout = function handleLogout() {
-    setUser(null);
-    navigate({
-      to: "/"
-    });
-  };
-  if (!user || user.role !== "admin") return null;
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "min-h-screen bg-[#F8FAFC]",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("header", {
-      className: "h-16 bg-white border-b border-slate-200 sticky top-0 z-40 px-8 flex items-center justify-between",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "flex items-center gap-4",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_19__.Link, {
-          to: "/",
-          className: "flex items-center gap-4 group",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "w-11 h-11 rounded-2xl bg-[#E64A8D] grid place-items-center text-white shadow-sm transition-all group-hover:shadow-md group-hover:-translate-y-0.5",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
-              className: "h-6 w-6"
-            })
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-            className: "font-display font-bold text-slate-800 text-2xl tracking-tight",
-            children: "LittleReads"
-          })]
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex items-center gap-6",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "relative",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-            onClick: function onClick() {
-              return setIsNotificationsOpen(!isNotificationsOpen);
-            },
-            className: "relative text-slate-400 hover:text-slate-600 transition-colors p-2 hover:bg-slate-50 rounded-xl",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_20__["default"], {
-              className: "h-5 w-5"
-            }), notifications.some(function (n) {
-              return !n.read;
-            }) && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 border-2 border-white animate-pulse"
-            })]
-          }), isNotificationsOpen && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "fixed inset-0 z-10",
-              onClick: function onClick() {
-                return setIsNotificationsOpen(false);
-              }
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "absolute right-0 mt-3 w-80 bg-white rounded-[2rem] shadow-lift border border-slate-100 p-2 animate-in slide-in-from-top-2 duration-200 z-20",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "px-5 py-4 border-b border-slate-50 flex items-center justify-between",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                  className: "text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
-                  children: "Live Feed"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                  onClick: function onClick() {
-                    return setNotifications(notifications.map(function (n) {
-                      return _objectSpread(_objectSpread({}, n), {}, {
-                        read: true
-                      });
-                    }));
-                  },
-                  className: "text-[9px] font-bold text-[#E64A8D] hover:underline uppercase",
-                  children: "Clear All"
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "max-h-[400px] overflow-y-auto custom-scrollbar py-2",
-                children: notifications.length > 0 ? notifications.map(function (n) {
-                  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("px-4 py-3 rounded-2xl transition-all cursor-default mb-1 mx-1", n.read ? "opacity-60" : "bg-slate-50 shadow-sm"),
-                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                      className: "flex gap-3",
-                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-8 h-8 rounded-xl grid place-items-center shrink-0", n.type === 'order' ? "bg-emerald-50 text-emerald-500" : n.type === 'inventory' ? "bg-blue-50 text-blue-500" : "bg-slate-100 text-slate-400"),
-                        children: n.type === 'order' ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
-                          className: "w-4 h-4"
-                        }) : n.type === 'inventory' ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"], {
-                          className: "w-4 h-4"
-                        }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_22__["default"], {
-                          className: "w-4 h-4"
-                        })
-                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                          className: "text-xs font-bold text-slate-800",
-                          children: n.title
-                        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                          className: "text-[10px] text-slate-500 font-medium leading-relaxed mt-0.5",
-                          children: n.message
-                        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                          className: "text-[9px] font-bold text-slate-300 uppercase mt-2 tracking-tighter",
-                          children: n.time
-                        })]
-                      })]
-                    })
-                  }, n.id);
-                }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "py-12 text-center",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_20__["default"], {
-                    className: "w-8 h-8 text-slate-200 mx-auto mb-2"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-[10px] font-bold text-slate-400 uppercase tracking-widest",
-                    children: "No New Alerts"
-                  })]
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "p-4 bg-slate-50 rounded-[1.5rem] mt-2 text-center",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                  onClick: function onClick() {
-                    setTab("orders");
-                    setIsNotificationsOpen(false);
-                  },
-                  className: "text-[10px] font-black text-slate-400 hover:text-slate-600 uppercase tracking-widest transition-colors",
-                  children: "View All Activity Log"
-                })
-              })]
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "h-8 w-px bg-slate-200"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "relative",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-            onClick: function onClick() {
-              return setIsProfileOpen(!isProfileOpen);
-            },
-            className: "flex items-center gap-3 hover:bg-slate-50 p-1 rounded-full transition-all group pr-2",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "text-right hidden sm:block",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs font-bold text-slate-800 leading-none",
-                children: user.name
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-[10px] font-bold text-[#E64A8D] uppercase mt-1",
-                children: "System Admin"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "w-9 h-9 rounded-full bg-slate-100 border border-slate-200 grid place-items-center font-bold text-slate-600 text-sm group-hover:border-[#E64A8D]/30 transition-colors overflow-hidden",
-              children: user.profile_image ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
-                src: user.profile_image,
-                className: "w-full h-full object-cover",
-                alt: "Profile"
-              }) : user.name.charAt(0)
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_23__["default"], {
-              className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-4 w-4 text-slate-400 transition-transform duration-300", isProfileOpen && "rotate-180")
-            })]
-          }), isProfileOpen && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "fixed inset-0 z-10",
-              onClick: function onClick() {
-                return setIsProfileOpen(false);
-              }
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-lift border border-slate-100 p-2 animate-in slide-in-from-top-2 duration-200 z-20",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "px-4 py-3 border-b border-slate-50 mb-1",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                  className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
-                  children: "Signed in as"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                  className: "text-xs font-bold text-slate-800 truncate",
-                  children: user.email
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-                onClick: function onClick() {
-                  setTab("profile");
-                  setIsProfileOpen(false);
-                },
-                className: "w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-50 text-xs font-bold text-slate-600 transition-colors group",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_24__["default"], {
-                  className: "h-4 w-4 text-slate-400 group-hover:text-[#4A90B3]"
-                }), "Account Profile"]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-                onClick: handleLogout,
-                className: "w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-rose-50 text-xs font-bold text-rose-500 transition-colors group",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_25__["default"], {
-                  className: "h-4 w-4 text-rose-400 group-hover:text-rose-500"
-                }), "Sign Out"]
-              })]
-            })]
-          })]
-        })]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("aside", {
-        className: "w-64 bg-white border-r border-slate-200 h-[calc(100vh-64px)] sticky top-16 p-4 hidden md:block",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "mb-6 pt-2"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("nav", {
-          className: "space-y-1",
-          children: NAV.map(function (n) {
-            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-              onClick: function onClick() {
-                return setTab(n.id);
-              },
-              className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all", tab === n.id ? "bg-[#FFF0F6] text-[#E64A8D]" : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"),
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(n.icon, {
-                className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-5 w-5", tab === n.id ? "text-[#E64A8D]" : "text-slate-400")
-              }), n.label]
-            }, n.id);
-          })
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "absolute bottom-8 left-4 right-4",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_19__.Link, {
-            to: "/",
-            className: "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-all",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"], {
-              className: "h-5 w-5"
-            }), "Storefront"]
-          })
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("main", {
-        className: "flex-1 p-8",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "max-w-6xl mx-auto",
-          children: [tab === "dashboard" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Dashboard, {
-            data: dashboardData,
-            onInventoryClick: function onInventoryClick() {
-              return setTab("books");
-            }
-          }), tab === "books" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Books, {
-            onAddClick: function onAddClick() {
-              setEditingBook(null);
-              setNewBook({
-                title: "",
-                author: "",
-                description: "",
-                price: "",
-                stock_quantity: "",
-                genre: "Bedtime Stories",
-                image_url: "",
-                image_file: null
-              });
-              setIsAddModalOpen(true);
-            },
-            onEditClick: function onEditClick(book) {
-              setEditingBook(book);
-              setNewBook({
-                title: book.title,
-                author: book.author,
-                description: book.description,
-                price: book.price.toString(),
-                stock_quantity: book.stock_quantity.toString(),
-                genre: book.genre,
-                image_url: book.image_path,
-                image_file: null
-              });
-              setIsAddModalOpen(true);
-            }
-          }), tab === "orders" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Orders, {}), tab === "tracking" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(TrackingAdmin, {}), tab === "reports" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Reports, {
-            data: dashboardData,
-            range: range,
-            onRangeChange: setRange
-          }), tab === "customers" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Customers, {}), tab === "profile" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Profile, {})]
-        })
-      })]
-    }), isAddModalOpen && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300",
-      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300 max-h-[90vh] flex flex-col border border-white/20",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "px-10 py-8 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-20",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-              className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
-              children: editingBook ? 'Edit Book Details' : 'List a New Book'
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-slate-500 text-sm font-medium mt-1",
-              children: editingBook ? 'Update the information for this book' : 'Provide book details to begin selling on LittleReads'
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-            onClick: function onClick() {
-              return setIsAddModalOpen(false);
-            },
-            className: "w-12 h-12 rounded-2xl hover:bg-slate-50 grid place-items-center text-slate-400 hover:text-slate-600 transition-all",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_26__["default"], {
-              className: "h-6 w-6"
-            })
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "flex-1 overflow-y-auto custom-scrollbar",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
-            className: "p-10 space-y-8",
-            onSubmit: handleAddBook,
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "grid sm:grid-cols-2 gap-8",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-2.5",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Book Title"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                  required: true,
-                  value: newBook.title,
-                  onChange: function onChange(e) {
-                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                      title: e.target.value
-                    }));
-                  },
-                  placeholder: "e.g. The Brave Little Seed",
-                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all placeholder:text-slate-300"
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-2.5",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Author Name"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                  required: true,
-                  value: newBook.author,
-                  onChange: function onChange(e) {
-                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                      author: e.target.value
-                    }));
-                  },
-                  placeholder: "e.g. Oakley Green",
-                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all placeholder:text-slate-300"
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-2.5",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Genre"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
-                  value: newBook.genre,
-                  onChange: function onChange(e) {
-                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                      genre: e.target.value
-                    }));
-                  },
-                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-                    children: "Bedtime Stories"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-                    children: "Adventure"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-                    children: "Educational"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-                    children: "Nature"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-                    children: "Fantasy"
-                  })]
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-2.5",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Price (PHP)"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                  required: true,
-                  value: newBook.price,
-                  onChange: function onChange(e) {
-                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                      price: e.target.value
-                    }));
-                  },
-                  type: "number",
-                  placeholder: "0.00",
-                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-2.5",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Stock Quantity"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                  required: true,
-                  value: newBook.stock_quantity,
-                  onChange: function onChange(e) {
-                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                      stock_quantity: e.target.value
-                    }));
-                  },
-                  type: "number",
-                  placeholder: "0",
-                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-2.5",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Cover Image URL"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                  value: newBook.image_url,
-                  onChange: function onChange(e) {
-                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                      image_url: e.target.value
-                    }));
-                  },
-                  placeholder: "https://example.com/image.jpg",
-                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
-                })]
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "space-y-3",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                children: "Asset Upload (Optional)"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "relative group",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                  type: "file",
-                  onChange: function onChange(e) {
-                    var _e$target$files;
-                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                      image_file: ((_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0]) || null
-                    }));
-                  },
-                  className: "absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "w-full h-32 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center bg-slate-50 group-hover:bg-white group-hover:border-[#E64A8D] group-hover:shadow-soft transition-all",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                    className: "w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center mb-2 group-hover:scale-110 transition-transform",
-                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_27__["default"], {
-                      className: "h-5 w-5 text-slate-400 group-hover:text-[#E64A8D]"
-                    })
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-xs font-black text-slate-400 uppercase tracking-widest group-hover:text-[#E64A8D]",
-                    children: newBook.image_file ? newBook.image_file.name : "Browse Files or Drop Here"
-                  })]
-                })]
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "space-y-2.5",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                children: "Book Description"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("textarea", {
-                value: newBook.description,
-                onChange: function onChange(e) {
-                  return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
-                    description: e.target.value
-                  }));
-                },
-                rows: 4,
-                placeholder: "Describe the story, key themes, and target age group...",
-                className: "w-full p-6 rounded-[2rem] bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all resize-none"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "pt-6 flex gap-4",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                type: "button",
-                onClick: function onClick() {
-                  setIsAddModalOpen(false);
-                  setEditingBook(null);
-                },
-                className: "flex-1 h-14 rounded-2xl border border-slate-200 text-sm font-bold text-slate-500 hover:bg-slate-50 transition-colors",
-                children: editingBook ? 'Cancel' : 'Discard Draft'
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                type: "submit",
-                className: "flex-2 px-10 h-14 rounded-2xl bg-[#E64A8D] text-white font-bold shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all active:scale-[0.98]",
-                children: editingBook ? 'Update Details' : 'Confirm & List Book'
-              })]
-            })]
-          })
-        })]
-      })
-    })]
-  });
-}
-function Stat(_ref6) {
-  var label = _ref6.label,
-    value = _ref6.value,
-    change = _ref6.change,
-    Icon = _ref6.icon,
-    tone = _ref6.tone;
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "bg-white rounded-2xl p-6 border border-slate-100 shadow-sm",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex items-start justify-between mb-4",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-12 h-12 rounded-xl grid place-items-center shadow-inner", tone),
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Icon, {
-          className: "h-6 w-6"
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_28__["default"], {
-          className: "h-3 w-3"
-        }), change]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-      className: "text-2xl font-display font-bold text-slate-800",
-      children: value
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-      className: "text-xs font-bold text-slate-400 uppercase tracking-wider mt-1",
-      children: label
-    })]
-  });
-}
-function Dashboard(_ref7) {
-  var data = _ref7.data,
-    onInventoryClick = _ref7.onInventoryClick;
-  var stats = (data === null || data === void 0 ? void 0 : data.stats) || {
-    total_revenue: {
-      value: 0,
-      change: "0%"
-    },
-    daily_orders: {
-      value: 0,
-      change: "0%"
-    },
-    pending_ship: {
-      value: 0,
-      change: "0%"
-    },
-    low_stock: {
-      value: 0,
-      change: "0%"
-    }
-  };
-  var handleStatusCheck = function handleStatusCheck() {
-    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.promise(new Promise(function (resolve) {
-      return setTimeout(resolve, 1000);
-    }), {
-      loading: 'Checking system status...',
-      success: 'All systems are operational and online!',
-      error: 'Connection issues detected.'
-    });
-  };
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "space-y-8 animate-in fade-in duration-500",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex items-center justify-between",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-          className: "text-2xl font-display font-bold text-slate-800",
-          children: "Operational Overview"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-slate-500 text-sm font-medium",
-          children: "Real-time performance metrics for LittleReads"
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex gap-2",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-          onClick: handleStatusCheck,
-          className: "px-3 py-1 rounded-full bg-emerald-100 text-emerald-600 text-[10px] font-bold uppercase flex items-center gap-1.5 hover:bg-emerald-200 transition-colors",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-            className: "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
-          }), "Store Online"]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-          onClick: onInventoryClick,
-          className: "px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-[10px] font-bold uppercase hover:bg-pink-200 transition-colors",
-          children: [(data === null || data === void 0 ? void 0 : data.book_count) || 0, " Books Selling"]
-        })]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
-        label: "Total Revenue",
-        value: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(stats.total_revenue.value),
-        change: stats.total_revenue.change,
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"],
-        tone: "bg-pink-50 text-pink-600"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
-        label: "Daily Orders",
-        value: stats.daily_orders.value,
-        change: stats.daily_orders.change,
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"],
-        tone: "bg-emerald-50 text-emerald-600"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
-        label: "Pending Ship",
-        value: stats.pending_ship.value,
-        change: stats.pending_ship.change,
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"],
-        tone: "bg-amber-50 text-amber-600"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
-        label: "Low Stock",
-        value: stats.low_stock.value,
-        change: stats.low_stock.change,
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_30__["default"],
-        tone: "bg-rose-50 text-rose-600"
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid lg:grid-cols-3 gap-6",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "lg:col-span-2 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "flex items-center justify-between mb-8",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-            className: "font-display text-lg font-bold text-slate-800",
-            children: "Weekly Revenue"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex gap-2",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-              onClick: function onClick() {
-                sonner__WEBPACK_IMPORTED_MODULE_6__.toast.info("Preparing weekly revenue export...");
-                setTimeout(function () {
-                  return window.print();
-                }, 500);
-              },
-              className: "h-8 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600 transition-colors",
-              children: "Export PDF"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
-              className: "h-8 px-3 rounded-lg bg-slate-50 border-none outline-none text-[10px] font-bold text-slate-600 cursor-pointer hover:bg-slate-100 transition-colors",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-                children: "Last 7 Days"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-                children: "Previous Week"
-              })]
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(SalesChart, {
-          data: data === null || data === void 0 ? void 0 : data.weekly_revenue
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "bg-white rounded-3xl p-8 border border-slate-100 shadow-sm",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-          className: "font-display text-lg font-bold text-slate-800 mb-6",
-          children: "Inventory Status"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "space-y-6",
-          children: data !== null && data !== void 0 && data.inventory_status && data.inventory_status.length > 0 ? data.inventory_status.map(function (b) {
-            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center gap-4 group",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "w-10 h-12 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-50 group-hover:border-pink-100 transition-colors",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
-                  src: b.cover,
-                  alt: "",
-                  className: "w-full h-full object-cover transition-transform group-hover:scale-110"
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "flex-1 min-w-0",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                  className: "font-bold text-xs text-slate-800 truncate group-hover:text-[#E64A8D] transition-colors",
-                  children: b.title
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "flex items-center gap-1.5 mt-0.5",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-1 h-1 rounded-full", b.stock < 10 ? "bg-rose-500 animate-pulse" : b.stock < 20 ? "bg-amber-500" : "bg-emerald-500")
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-                    className: "text-[10px] font-bold text-slate-400 uppercase tracking-tighter",
-                    children: [b.stock, " units left"]
-                  })]
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "w-12 h-1.5 rounded-full bg-slate-50 overflow-hidden",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                  className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-full rounded-full transition-all duration-[2000ms] ease-out", b.stock < 10 ? "bg-rose-500" : b.stock < 20 ? "bg-amber-500" : "bg-emerald-500"),
-                  style: {
-                    width: "".concat(Math.min(b.stock / 50 * 100, 100), "%")
-                  }
-                })
-              })]
-            }, b.id);
-          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "py-20 text-center border-2 border-dashed border-slate-50 rounded-2xl",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-slate-400 font-bold italic text-sm",
-              children: "Stock levels are healthy"
-            })
-          })
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-          onClick: onInventoryClick,
-          className: "w-full mt-8 py-3 rounded-xl border border-transparent hover:border-slate-100 text-[10px] font-bold text-slate-400 hover:text-slate-700 uppercase tracking-widest transition-all",
-          children: "View full inventory"
-        })]
-      })]
-    })]
-  });
-}
-function SalesChart(_ref8) {
-  var data = _ref8.data;
-  var chartData = data || [{
-    day: "MON",
-    revenue: 0
-  }, {
-    day: "TUE",
-    revenue: 0
-  }, {
-    day: "WED",
-    revenue: 0
-  }, {
-    day: "THU",
-    revenue: 0
-  }, {
-    day: "FRI",
-    revenue: 0
-  }, {
-    day: "SAT",
-    revenue: 0
-  }, {
-    day: "SUN",
-    revenue: 0
-  }];
-  var max = Math.max.apply(Math, _toConsumableArray(chartData.map(function (d) {
-    return d.revenue;
-  })).concat([1000]));
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-    className: "h-64 flex items-end justify-between gap-4",
-    children: chartData.map(function (d, i) {
-      return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex-1 flex flex-col items-center gap-3 group relative",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "absolute -top-8 bg-slate-800 text-white text-[10px] font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap",
-          children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(d.revenue)
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "w-full rounded-t-xl bg-gradient-to-t from-[#E64A8D] to-[#FFB7D6] transition-all hover:scale-x-105",
-          style: {
-            height: "".concat(d.revenue / max * 100, "%")
-          }
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-          className: "text-[10px] font-bold text-slate-400 uppercase tracking-tighter",
-          children: d.day
-        })]
-      }, i);
-    })
-  });
-}
-function Books(_ref9) {
-  var onAddClick = _ref9.onAddClick,
-    onEditClick = _ref9.onEditClick;
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
-    _useState18 = _slicedToArray(_useState17, 2),
-    q = _useState18[0],
-    setQ = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("All"),
-    _useState20 = _slicedToArray(_useState19, 2),
-    genreFilter = _useState20[0],
-    setGenreFilter = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
-    _useState22 = _slicedToArray(_useState21, 2),
-    books = _useState22[0],
-    setBooks = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
-    _useState24 = _slicedToArray(_useState23, 2),
-    loading = _useState24[0],
-    setLoading = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("active"),
-    _useState26 = _slicedToArray(_useState25, 2),
-    viewMode = _useState26[0],
-    setViewMode = _useState26[1];
-  var fetchBooks = /*#__PURE__*/function () {
-    var _ref0 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
-      var response, _t4;
-      return _regenerator().w(function (_context4) {
-        while (1) switch (_context4.p = _context4.n) {
-          case 0:
-            setLoading(true);
-            _context4.p = 1;
-            _context4.n = 2;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/books', {
-              params: {
-                q: q,
-                genre: genreFilter === "All" ? "" : genreFilter,
-                archived_only: viewMode === "archived"
-              }
-            });
-          case 2:
-            response = _context4.v;
-            setBooks(response.data.data);
-            _context4.n = 4;
-            break;
-          case 3:
-            _context4.p = 3;
-            _t4 = _context4.v;
-            console.error("Failed to fetch books", _t4);
-          case 4:
-            _context4.p = 4;
-            setLoading(false);
-            return _context4.f(4);
-          case 5:
-            return _context4.a(2);
-        }
-      }, _callee4, null, [[1, 3, 4, 5]]);
-    }));
-    return function fetchBooks() {
-      return _ref0.apply(this, arguments);
-    };
-  }();
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    fetchBooks();
-  }, [q, genreFilter, viewMode]);
-  var handleExportCSV = function handleExportCSV() {
-    if (books.length === 0) {
-      sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("No inventory data to export");
-      return;
-    }
-    var headers = ["ID", "Title", "Author", "Genre", "Price", "Stock"];
-    var rows = books.map(function (b) {
-      return [b.id, b.title, b.author, b.genre, b.price, b.stock_quantity];
-    });
-    var csvContent = [headers].concat(_toConsumableArray(rows)).map(function (e) {
-      return e.join(",");
-    }).join("\n");
-    var blob = new Blob([csvContent], {
-      type: 'text/csv;charset=utf-8;'
-    });
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement("a");
-    link.setAttribute("href", url);
-    link.setAttribute("download", "LittleReads_Inventory_".concat(new Date().toISOString().split('T')[0], ".csv"));
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Inventory CSV exported successfully!");
-  };
-  var handleArchive = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(id) {
-      var _t5;
-      return _regenerator().w(function (_context5) {
-        while (1) switch (_context5.p = _context5.n) {
-          case 0:
-            _context5.p = 0;
-            _context5.n = 1;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default()["delete"]("/api/books/".concat(id));
-          case 1:
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book moved to archive");
-            fetchBooks();
-            _context5.n = 3;
-            break;
-          case 2:
-            _context5.p = 2;
-            _t5 = _context5.v;
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to archive book");
-          case 3:
-            return _context5.a(2);
-        }
-      }, _callee5, null, [[0, 2]]);
-    }));
-    return function handleArchive(_x2) {
-      return _ref1.apply(this, arguments);
-    };
-  }();
-  var handleRestore = /*#__PURE__*/function () {
-    var _ref10 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(id) {
-      var _t6;
-      return _regenerator().w(function (_context6) {
-        while (1) switch (_context6.p = _context6.n) {
-          case 0:
-            _context6.p = 0;
-            _context6.n = 1;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().post("/api/books/".concat(id, "/restore"));
-          case 1:
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book restored to inventory");
-            fetchBooks();
-            _context6.n = 3;
-            break;
-          case 2:
-            _context6.p = 2;
-            _t6 = _context6.v;
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to restore book");
-          case 3:
-            return _context6.a(2);
-        }
-      }, _callee6, null, [[0, 2]]);
-    }));
-    return function handleRestore(_x3) {
-      return _ref10.apply(this, arguments);
-    };
-  }();
-  var handlePermanentDelete = /*#__PURE__*/function () {
-    var _ref11 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(id) {
-      var _t7;
-      return _regenerator().w(function (_context7) {
-        while (1) switch (_context7.p = _context7.n) {
-          case 0:
-            if (confirm("Are you sure? This will permanently delete the book and its image.")) {
-              _context7.n = 1;
-              break;
-            }
-            return _context7.a(2);
-          case 1:
-            _context7.p = 1;
-            _context7.n = 2;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default()["delete"]("/api/books/".concat(id, "/force-delete"));
-          case 2:
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book permanently deleted");
-            fetchBooks();
-            _context7.n = 4;
-            break;
-          case 3:
-            _context7.p = 3;
-            _t7 = _context7.v;
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to delete book");
-          case 4:
-            return _context7.a(2);
-        }
-      }, _callee7, null, [[1, 3]]);
-    }));
-    return function handlePermanentDelete(_x4) {
-      return _ref11.apply(this, arguments);
-    };
-  }();
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "space-y-6 animate-in slide-in-from-bottom-4 duration-500",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex items-center justify-between",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-          className: "text-2xl font-display font-bold text-slate-800",
-          children: viewMode === "active" ? "Book Inventory" : "Archived Books"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-slate-500 text-sm font-medium",
-          children: viewMode === "active" ? "Manage and list books for sale" : "Review and manage archived listings"
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex items-center gap-3",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-          onClick: function onClick() {
-            return setViewMode(viewMode === "active" ? "archived" : "active");
-          },
-          className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-10 px-4 rounded-xl text-xs font-bold flex items-center gap-2 transition-all border", viewMode === "archived" ? "bg-amber-50 border-amber-200 text-amber-600 shadow-sm" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"),
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_31__["default"], {
-            className: "h-4 w-4"
-          }), viewMode === "active" ? "View Archive" : "Back to Inventory"]
-        }), viewMode === "active" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-          onClick: onAddClick,
-          className: "h-10 px-4 rounded-xl bg-[#E64A8D] text-white text-xs font-bold flex items-center gap-2 hover:bg-[#D43D7B] transition-all",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_27__["default"], {
-            className: "h-4 w-4"
-          }), "Sell a New Book"]
-        })]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "p-4 border-b border-slate-100 bg-slate-50/50 flex items-center gap-4",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "relative flex-1 max-w-md",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_32__["default"], {
-            className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-            value: q,
-            onChange: function onChange(e) {
-              return setQ(e.target.value);
-            },
-            placeholder: "Filter by title, author, or genre...",
-            className: "w-full h-10 pl-11 pr-4 rounded-lg bg-white border border-slate-200 outline-none text-sm font-medium focus:ring-2 ring-[#4A90B3]/10"
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "flex gap-2",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
-            value: genreFilter,
-            onChange: function onChange(e) {
-              return setGenreFilter(e.target.value);
-            },
-            className: "h-10 px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 outline-none hover:bg-slate-50 transition-colors cursor-pointer",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              value: "All",
-              children: "All Genres"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              children: "Bedtime Stories"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              children: "Adventure"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              children: "Educational"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              children: "Nature"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              children: "Fantasy"
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-            onClick: handleExportCSV,
-            className: "h-10 px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors",
-            children: "Export CSV"
-          })]
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "overflow-x-auto",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("table", {
-          className: "w-full text-sm",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("thead", {
-            className: "bg-slate-50 border-b border-slate-200",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
-              className: "text-left text-[10px] uppercase tracking-widest text-slate-400 font-bold",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4",
-                children: "Product Details"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4",
-                children: "Genre"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4 text-right",
-                children: "Price"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4 text-center",
-                children: "Stock"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4",
-                children: "Status"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4 text-right",
-                children: "Actions"
-              })]
-            })
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tbody", {
-            className: "divide-y divide-slate-100",
-            children: loading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("td", {
-                colSpan: 6,
-                className: "px-6 py-20 text-center text-slate-400 italic",
-                children: ["Loading ", viewMode, "..."]
-              })
-            }) : books.length > 0 ? books.map(function (b) {
-              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
-                className: "hover:bg-slate-50 transition-colors group",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "flex items-center gap-4",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                      className: "w-10 h-12 rounded-md bg-slate-100 overflow-hidden shadow-sm group-hover:scale-105 transition-transform",
-                      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
-                        src: b.image_path,
-                        alt: "",
-                        className: "w-full h-full object-cover"
-                      })
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                        className: "font-bold text-slate-800 leading-tight",
-                        children: b.title
-                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-                        className: "text-[10px] font-bold text-slate-400 mt-0.5 uppercase",
-                        children: ["ID: ", b.id]
-                      })]
-                    })]
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                    className: "px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-tight",
-                    children: b.genre
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4 text-right font-bold text-slate-700",
-                  children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(b.price)
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4 text-center font-medium text-slate-600",
-                  children: b.stock_quantity
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4",
-                  children: viewMode === "active" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "flex items-center gap-2",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-1.5 h-1.5 rounded-full", b.stock_quantity > 10 ? "bg-emerald-500" : "bg-rose-500")
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("text-[10px] font-bold uppercase tracking-tight", b.stock_quantity > 10 ? "text-emerald-600" : "text-rose-600"),
-                      children: b.stock_quantity > 10 ? "Available" : "Critical"
-                    })]
-                  }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                    className: "px-2.5 py-1 rounded-md bg-rose-50 text-rose-600 text-[10px] font-bold uppercase tracking-tight",
-                    children: "Archived"
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4 text-right",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                    className: "flex items-center justify-end gap-2",
-                    children: viewMode === "active" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                        onClick: function onClick() {
-                          return onEditClick(b);
-                        },
-                        className: "w-8 h-8 rounded-lg bg-[#4A90B3]/10 text-[#4A90B3] hover:bg-[#4A90B3] hover:text-white transition-all grid place-items-center",
-                        title: "Edit Book",
-                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_33__["default"], {
-                          className: "h-3.5 w-3.5"
-                        })
-                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                        onClick: function onClick() {
-                          return handleArchive(b.id);
-                        },
-                        className: "w-8 h-8 rounded-lg bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white transition-all grid place-items-center",
-                        title: "Archive Book",
-                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_31__["default"], {
-                          className: "h-3.5 w-3.5"
-                        })
-                      })]
-                    }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                        onClick: function onClick() {
-                          return handleRestore(b.id);
-                        },
-                        className: "w-8 h-8 rounded-lg bg-emerald-50 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-all grid place-items-center",
-                        title: "Restore Book",
-                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_34__["default"], {
-                          className: "h-3.5 w-3.5"
-                        })
-                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                        onClick: function onClick() {
-                          return handlePermanentDelete(b.id);
-                        },
-                        className: "w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-rose-600 hover:text-white transition-all grid place-items-center",
-                        title: "Permanent Delete",
-                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_35__["default"], {
-                          className: "h-3.5 w-3.5"
-                        })
-                      })]
-                    })
-                  })
-                })]
-              }, b.id);
-            }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("td", {
-                colSpan: 6,
-                className: "px-6 py-20 text-center text-slate-400 italic",
-                children: ["No ", viewMode, " books found"]
-              })
-            })
-          })]
-        })
-      })]
-    })]
-  });
-}
-var ORDERS = [];
-function Orders() {
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
-    _useState28 = _slicedToArray(_useState27, 2),
-    orders = _useState28[0],
-    setOrders = _useState28[1];
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
-    _useState30 = _slicedToArray(_useState29, 2),
-    loading = _useState30[0],
-    setLoading = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
-    _useState32 = _slicedToArray(_useState31, 2),
-    search = _useState32[0],
-    setSearch = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("All"),
-    _useState34 = _slicedToArray(_useState33, 2),
-    statusFilter = _useState34[0],
-    setStatusFilter = _useState34[1];
-  var fetchOrders = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
-      var response, _t8;
-      return _regenerator().w(function (_context8) {
-        while (1) switch (_context8.p = _context8.n) {
-          case 0:
-            setLoading(true);
-            _context8.p = 1;
-            _context8.n = 2;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/orders', {
-              params: {
-                search: search,
-                status: statusFilter
-              }
-            });
-          case 2:
-            response = _context8.v;
-            setOrders(response.data.data);
-            _context8.n = 4;
-            break;
-          case 3:
-            _context8.p = 3;
-            _t8 = _context8.v;
-            console.error("Failed to fetch orders", _t8);
-          case 4:
-            _context8.p = 4;
-            setLoading(false);
-            return _context8.f(4);
-          case 5:
-            return _context8.a(2);
-        }
-      }, _callee8, null, [[1, 3, 4, 5]]);
-    }));
-    return function fetchOrders() {
-      return _ref12.apply(this, arguments);
-    };
-  }();
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    fetchOrders();
-  }, [search, statusFilter]);
-  var updateStatus = /*#__PURE__*/function () {
-    var _ref13 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(id, status) {
-      var _t9;
-      return _regenerator().w(function (_context9) {
-        while (1) switch (_context9.p = _context9.n) {
-          case 0:
-            _context9.p = 0;
-            _context9.n = 1;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().patch("/api/admin/orders/".concat(id, "/status"), {
-              status: status
-            });
-          case 1:
-            fetchOrders();
-            _context9.n = 3;
-            break;
-          case 2:
-            _context9.p = 2;
-            _t9 = _context9.v;
-            alert("Failed to update status");
-          case 3:
-            return _context9.a(2);
-        }
-      }, _callee9, null, [[0, 2]]);
-    }));
-    return function updateStatus(_x5, _x6) {
-      return _ref13.apply(this, arguments);
-    };
-  }();
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "space-y-6 animate-in slide-in-from-bottom-4 duration-500",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex flex-col md:flex-row md:items-center justify-between gap-6",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
-          children: "Order Management"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-slate-500 text-sm font-medium mt-1",
-          children: "Review and fulfill customer purchase requests"
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex items-center gap-3 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "relative",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_32__["default"], {
-            className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-            value: search,
-            onChange: function onChange(e) {
-              return setSearch(e.target.value);
-            },
-            placeholder: "Search by ID or Name...",
-            className: "h-11 pl-11 pr-4 w-64 rounded-xl bg-slate-50 border-transparent outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-2 ring-pink-50 transition-all"
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "h-6 w-px bg-slate-200"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
-          value: statusFilter,
-          onChange: function onChange(e) {
-            return setStatusFilter(e.target.value);
-          },
-          className: "h-11 px-4 pr-10 rounded-xl bg-transparent border-none outline-none text-xs font-black text-slate-500 uppercase tracking-widest cursor-pointer",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-            children: "All Orders"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-            children: "Pending"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-            children: "In Preparation"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-            children: "Out for Delivery"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-            children: "Completed"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-            children: "Cancelled"
-          })]
-        })]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "bg-white rounded-[2rem] border border-slate-200 overflow-hidden shadow-sm",
-      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "overflow-x-auto",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("table", {
-          className: "w-full text-sm text-left border-collapse",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("thead", {
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
-              className: "bg-slate-50/50 border-b border-slate-100",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
-                children: "Transaction ID"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
-                children: "Customer"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
-                children: "Purchase Date"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
-                children: "Amount"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-center",
-                children: "Method"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
-                children: "Status"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-right",
-                children: "Actions"
-              })]
-            })
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tbody", {
-            className: "divide-y divide-slate-50",
-            children: loading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                colSpan: 7,
-                className: "px-8 py-32 text-center text-slate-400 font-bold animate-pulse",
-                children: "Synchronizing transactions..."
-              })
-            }) : orders.length > 0 ? orders.map(function (o) {
-              var _o$user, _o$user2, _o$user3;
-              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
-                className: "group hover:bg-slate-50/50 transition-all duration-300",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-8 py-6",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
-                    className: "font-mono text-xs font-bold text-[#4A90B3] bg-blue-50/50 px-2.5 py-1 rounded-lg",
-                    children: ["#LR-", o.id.toString().padStart(6, '0')]
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-6",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "flex items-center gap-3",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                      className: "w-9 h-9 rounded-full bg-slate-100 grid place-items-center font-black text-slate-400 text-[10px] uppercase",
-                      children: ((_o$user = o.user) === null || _o$user === void 0 || (_o$user = _o$user.name) === null || _o$user === void 0 ? void 0 : _o$user.substring(0, 1)) || "G"
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                        className: "font-bold text-slate-800 leading-none",
-                        children: ((_o$user2 = o.user) === null || _o$user2 === void 0 ? void 0 : _o$user2.name) || "Guest Customer"
-                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                        className: "text-[10px] text-slate-400 font-bold mt-1 uppercase tracking-tight",
-                        children: (_o$user3 = o.user) === null || _o$user3 === void 0 ? void 0 : _o$user3.email
-                      })]
-                    })]
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-6 text-xs font-bold text-slate-500",
-                  children: new Date(o.created_at).toLocaleDateString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-6 font-bold text-slate-900",
-                  children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(o.total)
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-6 text-center",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                    className: "text-[9px] font-black text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100 uppercase",
-                    children: o.payment_method
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-6",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatusBadge, {
-                    status: o.status
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("td", {
-                  className: "px-8 py-6 text-right relative group/action",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                    className: "w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 hover:text-[#E64A8D] hover:bg-pink-50 transition-all",
-                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_36__["default"], {
-                      className: "h-5 w-5"
-                    })
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "absolute right-8 top-14 w-56 bg-white rounded-[1.25rem] shadow-2xl border border-slate-100 py-3 z-[60] invisible group-hover/action:visible opacity-0 group-hover/action:opacity-100 transition-all translate-y-2 group-hover/action:translate-y-0",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                      className: "px-5 pb-2 mb-2 border-b border-slate-50",
-                      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                        className: "text-[9px] font-black text-slate-300 uppercase tracking-[0.15em]",
-                        children: "Dispatch Actions"
-                      })
-                    }), [{
-                      label: "Mark as Pending",
-                      val: "Pending",
-                      color: "hover:text-amber-500"
-                    }, {
-                      label: "In Preparation",
-                      val: "In Preparation",
-                      color: "hover:text-indigo-500"
-                    }, {
-                      label: "Out for Delivery",
-                      val: "Out for Delivery",
-                      color: "hover:text-blue-500"
-                    }, {
-                      label: "Mark as Completed",
-                      val: "Completed",
-                      color: "hover:text-emerald-500"
-                    }].map(function (action, idx) {
-                      return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                        onClick: function onClick() {
-                          return updateStatus(o.id, action.val);
-                        },
-                        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-full text-left px-5 py-2.5 text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition-colors", action.color),
-                        children: action.label
-                      }, idx);
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                      className: "h-px bg-slate-50 my-1"
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                      className: "w-full text-left px-5 py-2.5 text-[11px] font-bold text-rose-500 hover:bg-rose-50 transition-colors",
-                      onClick: function onClick() {
-                        return updateStatus(o.id, "Cancelled");
-                      },
-                      children: "Cancel Order"
-                    })]
-                  })]
-                })]
-              }, o.id);
-            }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                colSpan: 7,
-                className: "px-8 py-32 text-center",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "flex flex-col items-center gap-4",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                    className: "w-20 h-20 rounded-[2rem] bg-slate-50 grid place-items-center text-slate-200",
-                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
-                      className: "h-10 w-10"
-                    })
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "space-y-1",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                      className: "text-slate-800 font-bold",
-                      children: "No Records Found"
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                      className: "text-slate-400 text-sm",
-                      children: "We couldn't find any orders matching your filters."
-                    })]
-                  })]
-                })
-              })
-            })
-          })]
-        })
-      })
-    })]
-  });
-}
-function StatusBadge(_ref14) {
-  var status = _ref14.status;
-  var styles = {
-    "Pending": "bg-amber-50 text-amber-600 border-amber-100",
-    "In Preparation": "bg-indigo-50 text-indigo-600 border-indigo-100",
-    "Out for Delivery": "bg-blue-50 text-blue-600 border-blue-100",
-    "Completed": "bg-emerald-50 text-emerald-600 border-emerald-100",
-    "Cancelled": "bg-rose-50 text-rose-600 border-rose-100"
-  };
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider border", styles[status] || "bg-slate-50 text-slate-500 border-slate-100"),
-    children: status
-  });
-}
-function Customers() {
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
-    _useState36 = _slicedToArray(_useState35, 2),
-    customers = _useState36[0],
-    setCustomers = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
-    _useState38 = _slicedToArray(_useState37, 2),
-    loading = _useState38[0],
-    setLoading = _useState38[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    var fetchCustomers = /*#__PURE__*/function () {
-      var _ref15 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
-        var response, _t0;
-        return _regenerator().w(function (_context0) {
-          while (1) switch (_context0.p = _context0.n) {
-            case 0:
-              _context0.p = 0;
-              _context0.n = 1;
-              return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/customers');
-            case 1:
-              response = _context0.v;
-              setCustomers(response.data.data);
-              _context0.n = 3;
-              break;
-            case 2:
-              _context0.p = 2;
-              _t0 = _context0.v;
-              console.error("Failed to fetch customers", _t0);
-            case 3:
-              _context0.p = 3;
-              setLoading(false);
-              return _context0.f(3);
-            case 4:
-              return _context0.a(2);
-          }
-        }, _callee0, null, [[0, 2, 3, 4]]);
-      }));
-      return function fetchCustomers() {
-        return _ref15.apply(this, arguments);
-      };
-    }();
-    fetchCustomers();
-  }, []);
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "space-y-6 animate-in slide-in-from-bottom-4 duration-500",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-        className: "text-2xl font-display font-bold text-slate-800",
-        children: "Customer Management"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-        className: "text-slate-500 text-sm font-medium",
-        children: "View and manage registered shoppers"
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm",
-      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "overflow-x-auto",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("table", {
-          className: "w-full text-sm text-left",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("thead", {
-            className: "bg-slate-50 border-b border-slate-200",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
-              className: "text-[10px] uppercase tracking-widest text-slate-400 font-bold",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4",
-                children: "Shopper"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4",
-                children: "Contact Info"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4",
-                children: "Address"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4",
-                children: "Joined Date"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
-                className: "px-6 py-4 text-right",
-                children: "Actions"
-              })]
-            })
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tbody", {
-            className: "divide-y divide-slate-100",
-            children: loading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                colSpan: 5,
-                className: "px-6 py-20 text-center text-slate-400",
-                children: "Loading customers..."
-              })
-            }) : customers.length > 0 ? customers.map(function (c) {
-              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
-                className: "hover:bg-slate-50 transition-colors",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "flex items-center gap-3",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                      className: "w-8 h-8 rounded-full bg-[#4A90B3]/10 text-[#4A90B3] grid place-items-center font-bold text-xs uppercase",
-                      children: c.name.substring(0, 1)
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                      className: "font-bold text-slate-800",
-                      children: c.name
-                    })]
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("td", {
-                  className: "px-6 py-4",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-slate-600 font-medium",
-                    children: c.email
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-[10px] text-slate-400 font-bold uppercase",
-                    children: c.phone || "No Phone"
-                  })]
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4 text-slate-500 font-medium",
-                  children: c.address || "No Address Provided"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4 text-slate-400 font-bold text-[10px] uppercase",
-                  children: new Date(c.created_at).toLocaleDateString()
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                  className: "px-6 py-4 text-right",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                    className: "text-[10px] font-bold text-[#4A90B3] hover:underline uppercase",
-                    children: "Details"
-                  })
-                })]
-              }, c.id);
-            }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
-                colSpan: 5,
-                className: "px-6 py-20 text-center text-slate-400 font-bold italic",
-                children: "No customers registered yet"
-              })
-            })
-          })]
-        })
-      })
-    })]
-  });
-}
-function TrackingAdmin() {
-  var _selectedOrder$delive, _selectedOrder$delive2, _selectedOrder$delive3;
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
-    _useState40 = _slicedToArray(_useState39, 2),
-    orders = _useState40[0],
-    setOrders = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
-    _useState42 = _slicedToArray(_useState41, 2),
-    selectedOrder = _useState42[0],
-    setSelectedOrder = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
-    _useState44 = _slicedToArray(_useState43, 2),
-    loading = _useState44[0],
-    setLoading = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0),
-    _useState46 = _slicedToArray(_useState45, 2),
-    stage = _useState46[0],
-    setStage = _useState46[1];
-  var stages = [{
-    label: "Confirmed",
-    icon: lucide_react__WEBPACK_IMPORTED_MODULE_37__["default"],
-    status: "Confirmed"
-  }, {
-    label: "Packed",
-    icon: lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"],
-    status: "Packed"
-  }, {
-    label: "Shipped",
-    icon: lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"],
-    status: "Shipped"
-  }, {
-    label: "In Transit",
-    icon: lucide_react__WEBPACK_IMPORTED_MODULE_38__["default"],
-    status: "In Transit"
-  }, {
-    label: "Out for Delivery",
-    icon: lucide_react__WEBPACK_IMPORTED_MODULE_39__["default"],
-    status: "Out for Delivery"
-  }, {
-    label: "Delivered",
-    icon: lucide_react__WEBPACK_IMPORTED_MODULE_40__["default"],
-    status: "Completed"
-  }];
-  var fetchOrders = /*#__PURE__*/function () {
-    var _ref16 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
-      var _res$data$data, res, _t1;
-      return _regenerator().w(function (_context1) {
-        while (1) switch (_context1.p = _context1.n) {
-          case 0:
-            _context1.p = 0;
-            _context1.n = 1;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/orders');
-          case 1:
-            res = _context1.v;
-            setOrders(res.data.data || []);
-            if (((_res$data$data = res.data.data) === null || _res$data$data === void 0 ? void 0 : _res$data$data.length) > 0 && !selectedOrder) {
-              handleSelectOrder(res.data.data[0]);
-            }
-            _context1.n = 3;
-            break;
-          case 2:
-            _context1.p = 2;
-            _t1 = _context1.v;
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to fetch orders");
-          case 3:
-            _context1.p = 3;
-            setLoading(false);
-            return _context1.f(3);
-          case 4:
-            return _context1.a(2);
-        }
-      }, _callee1, null, [[0, 2, 3, 4]]);
-    }));
-    return function fetchOrders() {
-      return _ref16.apply(this, arguments);
-    };
-  }();
-  var handleSelectOrder = /*#__PURE__*/function () {
-    var _ref17 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(order) {
-      var res, currentStage, _t10;
-      return _regenerator().w(function (_context10) {
-        while (1) switch (_context10.p = _context10.n) {
-          case 0:
-            _context10.p = 0;
-            _context10.n = 1;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().get("/api/orders/".concat(order.id));
-          case 1:
-            res = _context10.v;
-            setSelectedOrder(res.data);
-            currentStage = stages.findIndex(function (s) {
-              return s.status === res.data.status;
-            });
-            setStage(currentStage !== -1 ? currentStage : 0);
-            _context10.n = 3;
-            break;
-          case 2:
-            _context10.p = 2;
-            _t10 = _context10.v;
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to load order details");
-          case 3:
-            return _context10.a(2);
-        }
-      }, _callee10, null, [[0, 2]]);
-    }));
-    return function handleSelectOrder(_x7) {
-      return _ref17.apply(this, arguments);
-    };
-  }();
-  var handleSyncStatus = /*#__PURE__*/function () {
-    var _ref18 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
-      var newStatus, _t11;
-      return _regenerator().w(function (_context11) {
-        while (1) switch (_context11.p = _context11.n) {
-          case 0:
-            if (selectedOrder) {
-              _context11.n = 1;
-              break;
-            }
-            return _context11.a(2);
-          case 1:
-            newStatus = stages[stage].status;
-            _context11.p = 2;
-            _context11.n = 3;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().patch("/api/admin/orders/".concat(selectedOrder.id, "/status"), {
-              status: newStatus
-            });
-          case 3:
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Order ".concat(selectedOrder.id, " updated to ").concat(newStatus));
-            fetchOrders();
-            _context11.n = 5;
-            break;
-          case 4:
-            _context11.p = 4;
-            _t11 = _context11.v;
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to sync tracking status");
-          case 5:
-            return _context11.a(2);
-        }
-      }, _callee11, null, [[2, 4]]);
-    }));
-    return function handleSyncStatus() {
-      return _ref18.apply(this, arguments);
-    };
-  }();
-  var handlePrintWaybill = function handlePrintWaybill() {
-    if (!selectedOrder) {
-      sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Please select an order first");
-      return;
-    }
-    window.print();
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    fetchOrders();
-  }, []);
-  if (loading) return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "h-96 flex flex-col items-center justify-center gap-4 animate-pulse",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "w-12 h-12 rounded-full bg-slate-100 grid place-items-center text-slate-300",
-      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_38__["default"], {
-        className: "h-6 w-6"
-      })
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-      className: "text-xs font-bold text-slate-400 uppercase tracking-widest",
-      children: "Initialising Logistics Node..."
-    })]
-  });
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "space-y-8 animate-in fade-in duration-700",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex items-center justify-between",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
-          children: "Dispatch & Logistics"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-slate-500 text-sm font-medium mt-1",
-          children: "Real-time delivery tracking and courier management"
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex gap-4",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
-          className: "h-11 px-6 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 outline-none focus:ring-4 ring-pink-50 transition-all",
-          onChange: function onChange(e) {
-            var order = orders.find(function (o) {
-              return o.id.toString() === e.target.value;
-            });
-            if (order) handleSelectOrder(order);
-          },
-          value: (selectedOrder === null || selectedOrder === void 0 ? void 0 : selectedOrder.id) || "",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-            value: "",
-            disabled: true,
-            children: "Select Order to Track"
-          }), orders.map(function (o) {
-            var _o$user4;
-            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("option", {
-              value: o.id,
-              children: ["Order #", o.id, " \u2014 ", (_o$user4 = o.user) === null || _o$user4 === void 0 ? void 0 : _o$user4.name]
-            }, o.id);
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-          onClick: handlePrintWaybill,
-          className: "h-11 px-6 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors",
-          children: "Print Waybill"
-        })]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid lg:grid-cols-3 gap-8",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "lg:col-span-2 space-y-8",
-        children: selectedOrder ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "bg-white rounded-[2.5rem] p-1 border border-slate-100 shadow-soft overflow-hidden",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "bg-slate-50/50 p-8 flex items-center gap-6",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "w-16 h-16 rounded-2xl bg-white shadow-sm border border-slate-100 grid place-items-center text-[#E64A8D]",
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
-                className: "h-8 w-8"
-              })
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex-1",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "flex items-center gap-3 mb-1",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
-                  className: "px-2 py-0.5 rounded-md bg-pink-100 text-[#E64A8D] text-[10px] font-black uppercase tracking-wider",
-                  children: ["LR-", selectedOrder.id]
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                  className: "w-1 h-1 rounded-full bg-slate-300"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                  className: "text-xs font-bold text-slate-400",
-                  children: selectedOrder.payment_method
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("h3", {
-                className: "text-xl font-bold text-slate-800",
-                children: [(_selectedOrder$delive = selectedOrder.delivery_info) === null || _selectedOrder$delive === void 0 ? void 0 : _selectedOrder$delive.full_name, " \xB7 ", (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(selectedOrder.total)]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-sm font-medium text-slate-500 truncate max-w-md",
-                children: (_selectedOrder$delive2 = selectedOrder.delivery_info) === null || _selectedOrder$delive2 === void 0 ? void 0 : _selectedOrder$delive2.address
-              })]
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "p-10",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center justify-between mb-10",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
-                className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em]",
-                children: "Update Dispatch Stage"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
-                className: "text-[10px] font-bold text-[#E64A8D] bg-pink-50 px-2 py-1 rounded-md uppercase",
-                children: ["Current: ", selectedOrder.status]
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "relative mb-16",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "absolute top-5 left-0 right-0 h-1 bg-slate-100 -translate-y-1/2 z-0 rounded-full overflow-hidden",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                  className: "h-full bg-gradient-to-r from-[#E64A8D] to-[#FFB7D6] transition-all duration-1000 ease-out",
-                  style: {
-                    width: "".concat(stage / (stages.length - 1) * 100, "%")
-                  }
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "flex justify-between relative z-10",
-                children: stages.map(function (s, i) {
-                  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-                    onClick: function onClick() {
-                      return setStage(i);
-                    },
-                    className: "flex flex-col items-center gap-4 group",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-10 h-10 rounded-xl grid place-items-center transition-all duration-500", i <= stage ? "bg-[#E64A8D] text-white shadow-lift" : "bg-white border-2 border-slate-100 text-slate-300 group-hover:border-pink-200"),
-                      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(s.icon, {
-                        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-5 w-5", i <= stage ? "animate-in zoom-in" : "")
-                      })
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("text-[9px] font-black uppercase tracking-widest transition-colors", i <= stage ? "text-slate-800" : "text-slate-300 group-hover:text-slate-400"),
-                      children: s.label
-                    })]
-                  }, s.label);
-                })
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "grid sm:grid-cols-2 gap-8",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-3",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Current Location"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "relative",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_39__["default"], {
-                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                    placeholder: "e.g. Sorting Center, Hub Name",
-                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
-                  })]
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-3",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Dispatch Note"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "relative",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"], {
-                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                    placeholder: "e.g. Package received at hub",
-                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
-                  })]
-                })]
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-              onClick: handleSyncStatus,
-              className: "w-full mt-10 h-16 rounded-2xl bg-[#E64A8D] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center justify-center gap-3 group",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_38__["default"], {
-                className: "h-5 w-5 group-hover:rotate-12 transition-transform"
-              }), "Sync Tracking Updates"]
-            })]
-          })]
-        }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "bg-white rounded-[2.5rem] h-96 border border-dashed border-slate-200 grid place-items-center text-center p-12",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "space-y-4",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "w-16 h-16 rounded-full bg-slate-50 grid place-items-center text-slate-300 mx-auto",
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"], {
-                className: "h-8 w-8"
-              })
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-              className: "font-bold text-slate-400",
-              children: "No Orders Available for Dispatch"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-xs text-slate-400 max-w-xs mx-auto",
-              children: "Please wait for new customer orders or check your inventory management system."
-            })]
-          })
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "space-y-8",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-soft",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
-            className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-6",
-            children: "Assigned Courier"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "w-12 h-12 rounded-xl bg-white shadow-sm border border-slate-100 grid place-items-center text-slate-600 font-bold uppercase",
-              children: "JD"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-sm font-bold text-slate-800",
-                children: "Juan Dela Cruz"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs font-medium text-slate-500",
-                children: "LR Delivery Partner"
-              })]
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "mt-6 space-y-3",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center justify-between text-xs",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "font-bold text-slate-400",
-                children: "Rider ID"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "font-mono font-bold text-slate-600",
-                children: "RID-99283"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center justify-between text-xs",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "font-bold text-slate-400",
-                children: "Phone"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "font-bold text-slate-800",
-                children: "0912 345 6789"
-              })]
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "bg-white rounded-[2.5rem] h-80 relative overflow-hidden border border-slate-100 shadow-soft",
-          children: [selectedOrder !== null && selectedOrder !== void 0 && (_selectedOrder$delive3 = selectedOrder.delivery_info) !== null && _selectedOrder$delive3 !== void 0 && _selectedOrder$delive3.latitude ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_leaflet__WEBPACK_IMPORTED_MODULE_41__.MapContainer, {
-            center: [selectedOrder.delivery_info.latitude, selectedOrder.delivery_info.longitude],
-            zoom: 14,
-            className: "h-full w-full z-0",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_42__.TileLayer, {
-              url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-              attribution: "\xA9 <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_43__.Marker, {
-              position: [selectedOrder.delivery_info.latitude, selectedOrder.delivery_info.longitude],
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_44__.Popup, {
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "p-1",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-[10px] font-black text-[#E64A8D] uppercase mb-1",
-                    children: "Customer Location"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-xs font-bold text-slate-800",
-                    children: selectedOrder.delivery_info.full_name
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-[9px] text-slate-500 mt-1 leading-tight",
-                    children: selectedOrder.delivery_info.address
-                  })]
-                })
-              })
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(RecenterMap, {
-              lat: selectedOrder.delivery_info.latitude,
-              lng: selectedOrder.delivery_info.longitude
-            })]
-          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "absolute inset-0 bg-slate-100 flex flex-col items-center justify-center p-8 text-center gap-4",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "w-12 h-12 rounded-full bg-white shadow-sm grid place-items-center text-slate-300",
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_39__["default"], {
-                className: "h-6 w-6"
-              })
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-xs font-bold text-slate-400 italic",
-              children: "Tracking node offline. Waiting for customer location telemetry..."
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/90 backdrop-blur-md shadow-soft z-10 border border-white",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
-              children: "Active Hub"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-xs font-bold text-slate-800",
-              children: "LittleReads Fulfillment Hub"
-            })]
-          })]
-        })]
-      })]
-    })]
-  });
-}
-function RecenterMap(_ref19) {
-  var lat = _ref19.lat,
-    lng = _ref19.lng;
-  var map = (0,react_leaflet__WEBPACK_IMPORTED_MODULE_45__.useMap)();
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    map.setView([lat, lng], 14);
-  }, [lat, lng]);
-  return null;
-}
-function Reports(_ref20) {
-  var data = _ref20.data,
-    range = _ref20.range,
-    onRangeChange = _ref20.onRangeChange;
-  var reports = (data === null || data === void 0 ? void 0 : data.reports) || {
-    monthly_profit: 0,
-    units_dispatched: 0,
-    avg_ticket: 0,
-    ltv_ratio: "0.0x",
-    categories: []
-  };
-  var weeklyRevenue = (data === null || data === void 0 ? void 0 : data.weekly_revenue) || [];
-  var handleExportCSV = function handleExportCSV() {
-    var rows = [["LittleReads Analytics Report"], ["Range", range.toUpperCase()], ["Generated at", new Date().toLocaleString()], [], ["Metric", "Value"], ["Net Profit", reports.monthly_profit], ["Units Dispatched", reports.units_dispatched], ["Average Ticket", reports.avg_ticket], ["LTV Ratio", reports.ltv_ratio], [], ["Category Performance"], ["Genre", "Units Sold", "Revenue"]];
-    reports.categories.forEach(function (c) {
-      rows.push([c.name, c.sales, c.revenue]);
-    });
-    var csvString = rows.map(function (row) {
-      return row.join(",");
-    }).join("\n");
-    var blob = new Blob([csvString], {
-      type: 'text/csv;charset=utf-8;'
-    });
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement("a");
-    link.setAttribute("href", url);
-    link.setAttribute("download", "LittleReads_Report_".concat(range, "_").concat(new Date().toISOString().split('T')[0], ".csv"));
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("CSV Report exported successfully!");
-  };
-  var handleGeneratePDF = function handleGeneratePDF() {
-    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.info("Preparing print view...");
-    setTimeout(function () {
-      window.print();
-    }, 500);
-  };
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "space-y-8 animate-in fade-in duration-700",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex flex-col lg:flex-row lg:items-center justify-between gap-6",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "flex items-center gap-2 mb-1",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"], {
-            className: "h-5 w-5 text-[#E64A8D]"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-            className: "text-[10px] font-black text-[#E64A8D] uppercase tracking-[0.3em]",
-            children: "Executive Summary"
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-          className: "text-4xl font-display font-bold text-slate-900 tracking-tight",
-          children: "Business Intelligence"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-slate-500 text-sm font-medium",
-          children: "Strategic insights and fiscal performance monitoring"
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "flex flex-wrap items-center gap-3",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "relative group",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
-            value: range,
-            onChange: function onChange(e) {
-              return onRangeChange(e.target.value);
-            },
-            className: "h-12 pl-6 pr-12 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 outline-none focus:ring-4 ring-pink-50 focus:border-[#E64A8D] transition-all appearance-none cursor-pointer shadow-soft hover:shadow-md",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              value: "today",
-              children: "Today"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              value: "week",
-              children: "Last 7 Days"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              value: "month",
-              children: "Last 30 Days"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
-              value: "year",
-              children: "Last Year"
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_23__["default"], {
-            className: "absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none group-hover:text-[#E64A8D] transition-colors"
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-          onClick: handleGeneratePDF,
-          className: "h-12 px-6 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all flex items-center gap-2",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_46__["default"], {
-            className: "h-4 w-4 text-[#E64A8D]"
-          }), "Fiscal Report"]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-          onClick: handleExportCSV,
-          className: "h-12 px-6 rounded-2xl bg-[#E64A8D] text-white text-xs font-bold shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center gap-2",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"], {
-            className: "h-4 w-4"
-          }), "Export Intelligence"]
-        })]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
-        label: "Net Profit",
-        value: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(reports.monthly_profit),
-        change: "+18.4%",
-        trend: "up",
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"],
-        description: "Monthly reconciled profit"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
-        label: "Inventory Velocity",
-        value: reports.units_dispatched,
-        change: "+11.0%",
-        trend: "up",
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"],
-        description: "Units dispatched this month"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
-        label: "Avg. Transaction",
-        value: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(reports.avg_ticket),
-        change: "+4.2%",
-        trend: "up",
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"],
-        description: "Average basket value"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
-        label: "LTV Index",
-        value: reports.ltv_ratio,
-        change: "+6.5%",
-        trend: "up",
-        icon: lucide_react__WEBPACK_IMPORTED_MODULE_15__["default"],
-        description: "Lifetime value multiplier"
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid lg:grid-cols-3 gap-8",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "lg:col-span-2 bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-soft",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "flex items-center justify-between mb-10",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-              className: "text-xl font-display font-bold text-slate-800",
-              children: "Revenue Trajectory"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-slate-400 text-sm font-medium mt-1",
-              children: "Rolling 7-day fiscal performance"
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "flex items-center gap-4",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center gap-2",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "w-3 h-3 rounded-full bg-[#E64A8D]"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
-                children: "Revenue"
-              })]
-            })
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "h-[300px] w-full",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_47__.ResponsiveContainer, {
-            width: "100%",
-            height: "100%",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(recharts__WEBPACK_IMPORTED_MODULE_48__.AreaChart, {
-              data: weeklyRevenue,
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("defs", {
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("linearGradient", {
-                  id: "colorRev",
-                  x1: "0",
-                  y1: "0",
-                  x2: "0",
-                  y2: "1",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
-                    offset: "5%",
-                    stopColor: "#E64A8D",
-                    stopOpacity: 0.1
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
-                    offset: "95%",
-                    stopColor: "#E64A8D",
-                    stopOpacity: 0
-                  })]
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_49__.CartesianGrid, {
-                strokeDasharray: "3 3",
-                vertical: false,
-                stroke: "#F1F5F9"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_50__.XAxis, {
-                dataKey: "day",
-                axisLine: false,
-                tickLine: false,
-                tick: {
-                  fontSize: 10,
-                  fontWeight: 700,
-                  fill: '#94A3B8'
-                },
-                dy: 10
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_51__.YAxis, {
-                hide: true
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_52__.Tooltip, {
-                contentStyle: {
-                  borderRadius: '16px',
-                  border: 'none',
-                  boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
-                  fontSize: '12px',
-                  fontWeight: '700'
-                }
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_53__.Area, {
-                type: "monotone",
-                dataKey: "revenue",
-                stroke: "#E64A8D",
-                strokeWidth: 4,
-                fillOpacity: 1,
-                fill: "url(#colorRev)"
-              })]
-            })
-          })
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "bg-slate-900 rounded-[2.5rem] p-10 text-white relative overflow-hidden flex flex-col justify-between",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "absolute top-0 right-0 p-10 opacity-10 pointer-events-none",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"], {
-            className: "w-48 h-48"
-          })
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "relative z-10",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-            className: "text-xl font-display font-bold mb-2",
-            children: "Market Share"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-            className: "text-slate-400 text-sm font-medium mb-8",
-            children: "Revenue distribution by genre"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "space-y-6",
-            children: reports.categories.slice(0, 4).map(function (c, i) {
-              var maxRevenue = Math.max.apply(Math, _toConsumableArray(reports.categories.map(function (cat) {
-                return cat.revenue;
-              })));
-              var pct = c.revenue / maxRevenue * 100;
-              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-2",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "flex justify-between items-end text-xs font-bold",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                    className: "text-slate-300",
-                    children: c.name
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
-                    children: [Math.round(pct), "%"]
-                  })]
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                  className: "h-1.5 w-full bg-white/10 rounded-full overflow-hidden",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                    className: "h-full bg-[#E64A8D] rounded-full transition-all duration-1000",
-                    style: {
-                      width: "".concat(pct, "%")
-                    }
-                  })
-                })]
-              }, c.name);
-            })
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "relative z-10 pt-10 mt-10 border-t border-white/10",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex items-center justify-between",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1",
-                children: "Total Fiscal Volume"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-2xl font-bold",
-                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(reports.monthly_profit)
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "w-12 h-12 rounded-2xl bg-white/5 grid place-items-center",
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"], {
-                className: "h-6 w-6 text-[#E64A8D]"
-              })
-            })]
-          })
-        })]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-soft",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "flex items-center justify-between mb-10",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-            className: "text-xl font-display font-bold text-slate-800",
-            children: "Vertical Performance"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-            className: "text-slate-400 text-sm font-medium mt-1",
-            children: "Detailed metric analysis per book category"
-          })]
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "grid md:grid-cols-2 lg:grid-cols-4 gap-8",
-        children: reports.categories.map(function (c) {
-          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-soft hover:-translate-y-1 transition-all cursor-default",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4",
-              children: c.name
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "space-y-1",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-                className: "text-lg font-bold text-slate-800",
-                children: [c.sales, " Units"]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs font-bold text-[#E64A8D]",
-                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(c.revenue)
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "mt-6 flex items-center gap-1 text-[9px] font-black text-emerald-600 bg-emerald-50 w-fit px-2 py-0.5 rounded-md",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_28__["default"], {
-                className: "h-2.5 w-2.5"
-              }), "ACTIVE GROWTH"]
-            })]
-          }, c.name);
-        })
-      })]
-    })]
-  });
-}
-function StatCard(_ref21) {
-  var label = _ref21.label,
-    value = _ref21.value,
-    change = _ref21.change,
-    trend = _ref21.trend,
-    Icon = _ref21.icon,
-    description = _ref21.description;
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "bg-white rounded-[2rem] p-8 border border-slate-100 shadow-soft group hover:shadow-lift transition-all",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex items-start justify-between mb-6",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 grid place-items-center text-slate-400 group-hover:bg-[#E64A8D]/10 group-hover:text-[#E64A8D] group-hover:border-[#E64A8D]/20 transition-all",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Icon, {
-          className: "h-6 w-6"
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("flex items-center gap-1 text-[10px] font-black px-3 py-1 rounded-full border shadow-sm", trend === "up" ? "text-emerald-600 bg-emerald-50 border-emerald-100" : "text-rose-600 bg-rose-50 border-rose-100"),
-        children: [trend === "up" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_28__["default"], {
-          className: "h-3 w-3"
-        }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"], {
-          className: "h-3 w-3 rotate-180"
-        }), change]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-        className: "text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1",
-        children: label
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-        className: "text-3xl font-display font-bold text-slate-900 tracking-tight mb-2",
-        children: value
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-        className: "text-[10px] font-medium text-slate-400 leading-relaxed",
-        children: description
-      })]
-    })]
-  });
-}
-function Profile() {
-  var _useStore2 = (0,_lib_store__WEBPACK_IMPORTED_MODULE_4__.useStore)(),
-    user = _useStore2.user,
-    setUser = _useStore2.setUser;
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState48 = _slicedToArray(_useState47, 2),
-    isEditing = _useState48[0],
-    setIsEditing = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
-      name: (user === null || user === void 0 ? void 0 : user.name) || "",
-      email: (user === null || user === void 0 ? void 0 : user.email) || "",
-      current_password: "",
-      new_password: "",
-      new_password_confirmation: ""
-    }),
-    _useState50 = _slicedToArray(_useState49, 2),
-    formData = _useState50[0],
-    setFormData = _useState50[1];
-  var fileInputRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
-  var handleImageUpload = /*#__PURE__*/function () {
-    var _ref22 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12(e) {
-      var _e$target$files2;
-      var file, formData, res, _t12;
-      return _regenerator().w(function (_context12) {
-        while (1) switch (_context12.p = _context12.n) {
-          case 0:
-            file = (_e$target$files2 = e.target.files) === null || _e$target$files2 === void 0 ? void 0 : _e$target$files2[0];
-            if (file) {
-              _context12.n = 1;
-              break;
-            }
-            return _context12.a(2);
-          case 1:
-            formData = new FormData();
-            formData.append('image', file);
-            _context12.p = 2;
-            _context12.n = 3;
-            return axios__WEBPACK_IMPORTED_MODULE_2___default().post('/api/user/profile-image', formData, {
-              headers: {
-                'Content-Type': 'multipart/form-data'
-              }
-            });
-          case 3:
-            res = _context12.v;
-            setUser(res.data.user);
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Profile image updated permanently!");
-            _context12.n = 5;
-            break;
-          case 4:
-            _context12.p = 4;
-            _t12 = _context12.v;
-            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to upload image. Please try again.");
-          case 5:
-            return _context12.a(2);
-        }
-      }, _callee12, null, [[2, 4]]);
-    }));
-    return function handleImageUpload(_x8) {
-      return _ref22.apply(this, arguments);
-    };
-  }();
-  var handleUpdate = /*#__PURE__*/function () {
-    var _ref23 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(e) {
-      return _regenerator().w(function (_context13) {
-        while (1) switch (_context13.n) {
-          case 0:
-            e.preventDefault();
-            try {
-              if (user) {
-                setUser(_objectSpread(_objectSpread({}, user), {}, {
-                  name: formData.name,
-                  email: formData.email
-                }));
-              }
-              sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Profile updated successfully!");
-              setIsEditing(false);
-            } catch (err) {
-              sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to update profile");
-            }
-          case 1:
-            return _context13.a(2);
-        }
-      }, _callee13);
-    }));
-    return function handleUpdate(_x9) {
-      return _ref23.apply(this, arguments);
-    };
-  }();
-  if (!user) return null;
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "space-y-8 animate-in fade-in duration-700",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "flex items-center justify-between",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
-          children: "Account Profile"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-slate-500 text-sm font-medium mt-1",
-          children: "Manage your administrative credentials and preferences"
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-        onClick: function onClick() {
-          return setIsEditing(!isEditing);
-        },
-        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-11 px-6 rounded-xl text-xs font-bold transition-all", isEditing ? "bg-slate-100 text-slate-600" : "bg-[#E64A8D] text-white shadow-soft hover:bg-[#D43D7B]"),
-        children: isEditing ? "Cancel Changes" : "Edit Profile"
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid lg:grid-cols-3 gap-8",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "lg:col-span-1 space-y-8",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-soft text-center space-y-6",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "relative w-32 h-32 mx-auto",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-              className: "w-full h-full rounded-full bg-slate-50 border-4 border-white shadow-md grid place-items-center text-4xl font-black text-slate-300 overflow-hidden",
-              children: user.profile_image ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
-                src: user.profile_image,
-                className: "w-full h-full object-cover",
-                alt: "Profile"
-              }) : user.name.charAt(0)
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-              type: "file",
-              ref: fileInputRef,
-              onChange: handleImageUpload,
-              className: "hidden",
-              accept: "image/*"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-              onClick: function onClick() {
-                var _fileInputRef$current;
-                return (_fileInputRef$current = fileInputRef.current) === null || _fileInputRef$current === void 0 ? void 0 : _fileInputRef$current.click();
-              },
-              className: "absolute bottom-0 right-0 w-10 h-10 rounded-full bg-[#4A90B3] text-white border-4 border-white shadow-lg grid place-items-center hover:scale-110 transition-transform",
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_54__["default"], {
-                className: "h-4 w-4"
-              })
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-              className: "text-xl font-bold text-slate-800",
-              children: user.name
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "text-xs font-bold text-[#E64A8D] uppercase tracking-wider mt-1",
-              children: "System Administrator"
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "pt-4 grid grid-cols-2 gap-4",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "p-4 bg-slate-50 rounded-2xl",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1",
-                children: "Status"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs font-bold text-emerald-600",
-                children: "Active"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "p-4 bg-slate-50 rounded-2xl",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1",
-                children: "Role"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs font-bold text-slate-600",
-                children: "Admin"
-              })]
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "bg-[#1E293B] rounded-[2.5rem] p-8 text-white space-y-6 relative overflow-hidden",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "absolute top-0 right-0 p-8 opacity-10 pointer-events-none",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_22__["default"], {
-              className: "w-32 h-32"
-            })
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
-            className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em]",
-            children: "Security Health"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "space-y-4 relative z-10",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center gap-3",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_37__["default"], {
-                className: "h-5 w-5 text-emerald-400"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "text-sm font-medium",
-                children: "2FA Enabled"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center gap-3",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_37__["default"], {
-                className: "h-5 w-5 text-emerald-400"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "text-sm font-medium",
-                children: "Verified Identity"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center gap-3 opacity-50",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_30__["default"], {
-                className: "h-5 w-5 text-amber-400"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "text-sm font-medium",
-                children: "Last Login: 2h ago"
-              })]
-            })]
-          })]
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "lg:col-span-2",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-soft",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
-            onSubmit: handleUpdate,
-            className: "space-y-10",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "grid md:grid-cols-2 gap-8",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-3",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Full Name"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "relative",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_24__["default"], {
-                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                    disabled: !isEditing,
-                    value: formData.name,
-                    onChange: function onChange(e) {
-                      return setFormData(_objectSpread(_objectSpread({}, formData), {}, {
-                        name: e.target.value
-                      }));
-                    },
-                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all disabled:opacity-60"
-                  })]
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "space-y-3",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                  children: "Email Address"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "relative",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_55__["default"], {
-                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                    disabled: !isEditing,
-                    type: "email",
-                    value: formData.email,
-                    onChange: function onChange(e) {
-                      return setFormData(_objectSpread(_objectSpread({}, formData), {}, {
-                        email: e.target.value
-                      }));
-                    },
-                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all disabled:opacity-60"
-                  })]
-                })]
-              })]
-            }), isEditing && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "space-y-10 animate-in slide-in-from-top-4 duration-500",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "h-px bg-slate-100 w-full"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
-                  className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-8",
-                  children: "Update Password"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "grid md:grid-cols-2 gap-8",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "space-y-3",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                      className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                      children: "New Password"
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                      className: "relative",
-                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_56__["default"], {
-                        className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
-                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                        type: "password",
-                        className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
-                      })]
-                    })]
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "space-y-3",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-                      className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
-                      children: "Confirm New Password"
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                      className: "relative",
-                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_56__["default"], {
-                        className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
-                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                        type: "password",
-                        className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
-                      })]
-                    })]
-                  })]
-                })]
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "pt-4 flex flex-col sm:flex-row gap-4",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "flex-1 p-6 bg-slate-50 rounded-[2rem] border border-slate-100 flex items-center gap-4",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                  className: "w-10 h-10 rounded-xl bg-white shadow-sm grid place-items-center text-slate-400",
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_46__["default"], {
-                    className: "h-5 w-5"
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
-                    children: "Account Created"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-sm font-bold text-slate-700",
-                    children: user.created_at ? new Intl.DateTimeFormat('en-US', {
-                      month: 'long',
-                      day: 'numeric',
-                      year: 'numeric'
-                    }).format(new Date(user.created_at)) : "N/A"
-                  })]
-                })]
-              }), isEditing && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                type: "submit",
-                className: "h-20 px-10 rounded-[2rem] bg-[#E64A8D] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center justify-center gap-3",
-                children: "Save Profile Changes"
-              })]
-            })]
-          })
-        })
-      })]
-    })]
-  });
-}
-
-/***/ }),
-
-/***/ "./resources/js/pages/AuthPage.tsx":
-/*!*****************************************!*\
-  !*** ./resources/js/pages/AuthPage.tsx ***!
-  \*****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Route": () => (/* binding */ Route)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../lib/store */ "./resources/js/lib/store.tsx");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-left.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/book-open.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/user.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/mail.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/lock.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-right.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var sonner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! sonner */ "./node_modules/sonner/dist/index.mjs");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
-
-
-
-
-
-
-var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.createFileRoute)("/auth")({
-  head: function head() {
-    return {
-      meta: [{
-        title: "Join LittleReads"
-      }]
-    };
-  },
-  component: AuthPage
-});
-function AuthPage() {
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("login"),
-    _useState2 = _slicedToArray(_useState, 2),
-    mode = _useState2[0],
-    setMode = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState4 = _slicedToArray(_useState3, 2),
-    loading = _useState4[0],
-    setLoading = _useState4[1];
-  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_2__.useStore)(),
-    setUser = _useStore.setUser;
-  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.useNavigate)();
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
-      first_name: "",
-      last_name: "",
-      email: "",
-      password: "",
-      password_confirmation: ""
-    }),
-    _useState6 = _slicedToArray(_useState5, 2),
-    formData = _useState6[0],
-    setFormData = _useState6[1];
-  var handleChange = function handleChange(e) {
-    var _e$target = e.target,
-      name = _e$target.name,
-      value = _e$target.value;
-    setFormData(function (prev) {
-      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, name, value));
-    });
-  };
-  var handleSubmit = /*#__PURE__*/function () {
-    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(e) {
-      var endpoint, payload, response, user, _error$response, _t;
-      return _regenerator().w(function (_context) {
-        while (1) switch (_context.p = _context.n) {
-          case 0:
-            e.preventDefault();
-            if (!(mode === 'register' && formData.password !== formData.password_confirmation)) {
-              _context.n = 1;
-              break;
-            }
-            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error("Passwords do not match");
-            return _context.a(2);
-          case 1:
-            setLoading(true);
-            _context.p = 2;
-            endpoint = mode === "login" ? "/api/login" : "/api/register";
-            payload = mode === "login" ? {
-              email: formData.email,
-              password: formData.password
-            } : {
-              name: "".concat(formData.first_name, " ").concat(formData.last_name),
-              email: formData.email,
-              password: formData.password
-            };
-            _context.n = 3;
-            return axios__WEBPACK_IMPORTED_MODULE_3___default().post(endpoint, payload);
-          case 3:
-            response = _context.v;
-            if (response.data.user) {
-              setUser(response.data.user);
-              if (response.data.user.role === "admin") {
-                navigate({
-                  to: "/adminpage"
-                });
-              } else {
-                navigate({
-                  to: "/customeraccountpage"
-                });
-              }
-            }
-            _context.n = 5;
-            break;
-          case 4:
-            _context.p = 4;
-            _t = _context.v;
-            if (formData.email.includes("admin") || formData.email.includes("test")) {
-              user = {
-                id: "demo",
-                name: mode === 'register' ? "".concat(formData.first_name, " ").concat(formData.last_name) : "Demo User",
-                email: formData.email,
-                role: formData.email.includes("admin") ? "admin" : "customer"
-              };
-              setUser(user);
-              if (user.role === "admin") {
-                navigate({
-                  to: "/adminpage"
-                });
-              } else {
-                navigate({
-                  to: "/customeraccountpage"
-                });
-              }
-            } else {
-              sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error(((_error$response = _t.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || "Authentication failed. Please try again.");
-            }
-          case 5:
-            _context.p = 5;
-            setLoading(false);
-            return _context.f(5);
-          case 6:
-            return _context.a(2);
-        }
-      }, _callee, null, [[2, 4, 5, 6]]);
-    }));
-    return function handleSubmit(_x) {
-      return _ref.apply(this, arguments);
-    };
-  }();
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "min-h-screen bg-[#E0F2FE] flex items-center justify-center p-6 relative overflow-hidden",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("style", {
-      children: "\n        @keyframes slime-1 {\n          0%, 100% { transform: translate(0, 0) scale(1); }\n          33% { transform: translate(30px, -50px) scale(1.1); }\n          66% { transform: translate(-20px, 20px) scale(0.9); }\n        }\n        @keyframes slime-2 {\n          0%, 100% { transform: translate(0, 0) scale(1); }\n          33% { transform: translate(-50px, 30px) scale(0.9); }\n          66% { transform: translate(40px, -20px) scale(1.2); }\n        }\n        @keyframes slime-3 {\n          0%, 100% { transform: translate(0, 0) scale(1.1); }\n          33% { transform: translate(20px, 40px) scale(1); }\n          66% { transform: translate(-40px, -30px) scale(0.8); }\n        }\n        .slime-blob {\n          filter: blur(80px);\n          mix-blend-mode: multiply;\n        }\n      "
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "absolute inset-0 z-0 bg-[#E0F2FE]",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#BAE6FD] slime-blob animate-[slime-1_10s_infinite_ease-in-out]"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#7DD3FC] slime-blob animate-[slime-2_15s_infinite_ease-in-out] opacity-60",
-        style: {
-          animationDelay: '2s'
-        }
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "absolute top-1/4 left-1/3 w-[50%] h-[50%] rounded-full bg-[#0EA5E9] slime-blob animate-[slime-3_12s_infinite_ease-in-out] opacity-40",
-        style: {
-          animationDelay: '4s'
-        }
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "absolute bottom-1/4 right-1/3 w-[40%] h-[40%] rounded-full bg-[#38BDF8] slime-blob animate-[slime-1_18s_infinite_ease-in-out] opacity-50",
-        style: {
-          animationDelay: '1s'
-        }
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "w-full max-w-[480px] bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_32px_64px_-15px_rgba(0,0,0,0.3)] p-12 border border-white/20 animate-in fade-in zoom-in duration-500 relative z-10",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_7__.Link, {
-        to: "/",
-        className: "absolute left-10 top-10 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors group",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
-          className: "h-4 w-4 transition-transform group-hover:-translate-x-1"
-        }), "Back to Home"]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "text-center mb-10",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "inline-flex w-14 h-14 bg-[#0EA5E9] rounded-2xl items-center justify-center text-white mb-6 shadow-xl ring-8 ring-sky-50",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
-            size: 28
-          })
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
-          children: "LittleReads"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-slate-500 text-sm font-medium mt-2",
-          children: mode === 'login' ? 'Welcome back! Please enter your details.' : 'Create an account to join our community.'
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
-        onSubmit: handleSubmit,
-        className: "space-y-6",
-        children: [mode === 'register' && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "grid grid-cols-2 gap-4",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "space-y-2",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-              className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
-              children: "First Name"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "relative",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
-                className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
-                size: 16
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                name: "first_name",
-                value: formData.first_name,
-                onChange: handleChange,
-                required: true,
-                className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
-              })]
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "space-y-2",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-              className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
-              children: "Last Name"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "relative",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
-                className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
-                size: 16
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                name: "last_name",
-                value: formData.last_name,
-                onChange: handleChange,
-                required: true,
-                className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
-              })]
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "space-y-2",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-            className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
-            children: "Email Address"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "relative",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
-              className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
-              size: 16
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-              name: "email",
-              type: "email",
-              value: formData.email,
-              onChange: handleChange,
-              required: true,
-              placeholder: "name@example.com",
-              className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "space-y-2",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-            className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
-            children: "Password"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "relative",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
-              className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
-              size: 16
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-              name: "password",
-              type: "password",
-              value: formData.password,
-              onChange: handleChange,
-              required: true,
-              placeholder: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
-              className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
-            })]
-          })]
-        }), mode === 'register' && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "space-y-2 animate-in slide-in-from-top-2 duration-300",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
-            className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
-            children: "Confirm Password"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "relative",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
-              className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
-              size: 16
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-              name: "password_confirmation",
-              type: "password",
-              value: formData.password_confirmation,
-              onChange: handleChange,
-              required: true,
-              placeholder: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
-              className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-          disabled: loading,
-          type: "submit",
-          className: "w-full h-14 bg-[#0EA5E9] text-white rounded-xl font-bold text-sm shadow-lg hover:bg-[#0284C7] active:scale-[0.98] transition-all flex items-center justify-center gap-3 mt-6 disabled:opacity-50",
-          children: [loading ? "Please wait..." : mode === 'login' ? "Access Account" : "Register Now", !loading && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
-            size: 18
-          })]
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-        className: "text-center mt-10 text-xs text-slate-400 font-bold uppercase tracking-wider",
-        children: [mode === 'login' ? "New to LittleReads?" : "Member of the community?", ' ', (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-          type: "button",
-          onClick: function onClick() {
-            return setMode(mode === 'login' ? 'register' : 'login');
-          },
-          className: "text-[#0EA5E9] hover:text-[#0284C7] hover:underline underline-offset-4 decoration-2 transition-colors",
-          children: mode === 'login' ? 'Create an account' : 'Sign in instead'
-        })]
-      })]
-    })]
-  });
-}
-
-/***/ }),
-
-/***/ "./resources/js/pages/CartPage.tsx":
-/*!*****************************************!*\
-  !*** ./resources/js/pages/CartPage.tsx ***!
-  \*****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Route": () => (/* binding */ Route)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
-/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../lib/store */ "./resources/js/lib/store.tsx");
-/* harmony import */ var _lib_books__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../lib/books */ "./resources/js/lib/books.ts");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-bag.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/minus.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/plus.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/trash-2.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-right.js");
-
-
-
-
-
-var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_3__.createFileRoute)("/cart")({
-  head: function head() {
-    return {
-      meta: [{
-        title: "Your cart — LittleReads"
-      }, {
-        name: "description",
-        content: "Review your selected books before checkout."
-      }]
-    };
-  },
-  component: CartPage
-});
-function CartPage() {
-  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_1__.useStore)(),
-    cart = _useStore.cart,
-    setQty = _useStore.setQty,
-    removeFromCart = _useStore.removeFromCart,
-    cartTotal = _useStore.cartTotal;
-  var shipping = cartTotal > 999 || cartTotal === 0 ? 0 : 79;
-  var total = cartTotal + shipping;
-  if (cart.length === 0) {
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "max-w-3xl mx-auto px-6 py-24 text-center",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "w-24 h-24 mx-auto rounded-full bg-primary-soft grid place-items-center mb-6",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_4__["default"], {
-          className: "h-10 w-10"
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-        className: "font-display text-3xl font-bold",
-        children: "Your cart is empty"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-        className: "text-muted-foreground mt-2 mb-6",
-        children: "Let's find a story to take home."
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
-        to: "/search",
-        search: {
-          q: ""
-        },
-        className: "inline-flex h-12 px-7 items-center rounded-full bg-primary text-primary-foreground font-bold shadow-lift hover:scale-105 transition-transform",
-        children: "Browse books"
-      })]
-    });
-  }
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "max-w-7xl mx-auto px-6 py-10",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("h1", {
-      className: "font-display text-4xl font-bold mb-8",
-      children: ["Your cart ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
-        className: "text-muted-foreground font-medium text-2xl",
-        children: ["(", cart.length, ")"]
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid lg:grid-cols-[1fr_380px] gap-8 items-start",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "bg-card rounded-3xl shadow-soft overflow-hidden",
-        children: cart.map(function (c, i) {
-          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "p-5 flex gap-5 items-center ".concat(i > 0 ? "border-t border-border/60" : ""),
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
-              to: "/product/$id",
-              params: {
-                id: c.book.id
-              },
-              className: "shrink-0",
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
-                src: c.book.cover,
-                alt: c.book.title,
-                className: "w-24 h-28 rounded-2xl object-cover shadow-soft"
-              })
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex-1 min-w-0",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
-                to: "/product/$id",
-                params: {
-                  id: c.book.id
-                },
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-                  className: "font-display font-semibold text-lg line-clamp-1 hover:text-gradient",
-                  children: c.book.title
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-                className: "text-xs text-muted-foreground",
-                children: ["by ", c.book.author]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "font-display font-bold text-lg mt-1.5",
-                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(c.book.price)
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex items-center bg-secondary rounded-full h-10",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                onClick: function onClick() {
-                  return setQty(c.book.id, c.qty - 1);
-                },
-                className: "w-10 h-10 grid place-items-center hover:bg-primary/20 rounded-l-full",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"], {
-                  className: "h-3.5 w-3.5"
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                value: c.qty,
-                onChange: function onChange(e) {
-                  return setQty(c.book.id, +e.target.value || 1);
-                },
-                className: "w-12 text-center bg-transparent outline-none font-bold text-sm"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-                onClick: function onClick() {
-                  return setQty(c.book.id, c.qty + 1);
-                },
-                className: "w-10 h-10 grid place-items-center hover:bg-primary/20 rounded-r-full",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                  className: "h-3.5 w-3.5"
-                })
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-              className: "font-display font-bold text-lg w-24 text-right hidden md:block",
-              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(c.book.price * c.qty)
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-              onClick: function onClick() {
-                return removeFromCart(c.book.id);
-              },
-              className: "w-10 h-10 grid place-items-center rounded-full hover:bg-destructive/10 hover:text-destructive transition",
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
-                className: "h-4 w-4"
-              })
-            })]
-          }, c.book.id);
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("aside", {
-        className: "bg-card rounded-3xl p-7 shadow-card sticky top-28",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
-          className: "font-display text-xl font-bold mb-4",
-          children: "Order summary"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "space-y-3 text-sm",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex justify-between",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "text-muted-foreground",
-              children: "Subtotal"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-semibold",
-              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(cartTotal)
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex justify-between",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "text-muted-foreground",
-              children: "Shipping"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-semibold",
-              children: shipping === 0 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "text-success",
-                children: "FREE"
-              }) : (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(shipping)
-            })]
-          }), cartTotal < 999 && cartTotal > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-            className: "text-xs text-muted-foreground bg-butter/30 rounded-xl p-2.5",
-            children: ["Add ", (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(999 - cartTotal), " more for free shipping \u2728"]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "border-t border-border pt-3 flex justify-between items-end",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-display font-semibold",
-              children: "Total"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-display text-2xl font-bold text-gradient",
-              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(total)
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
-          to: "/checkout",
-          className: "mt-6 w-full h-13 py-4 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lift",
-          children: ["Checkout ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
-            className: "h-4 w-4"
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
-          to: "/search",
-          search: {
-            q: ""
-          },
-          className: "mt-3 block text-center text-sm font-semibold text-muted-foreground hover:text-foreground",
-          children: "Continue shopping"
-        })]
-      })]
-    })]
-  });
-}
-
-/***/ }),
-
-/***/ "./resources/js/pages/CheckoutPage.tsx":
-/*!*********************************************!*\
-  !*** ./resources/js/pages/CheckoutPage.tsx ***!
-  \*********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Route": () => (/* binding */ Route)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../lib/store */ "./resources/js/lib/store.tsx");
-/* harmony import */ var _lib_books__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../lib/books */ "./resources/js/lib/books.ts");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/banknote.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/smartphone.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/wallet.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-right.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/check.js");
-/* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../lib/utils */ "./resources/js/lib/utils.ts");
-/* harmony import */ var sonner__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! sonner */ "./node_modules/sonner/dist/index.mjs");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-var _excluded = ["label", "className"];
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
-function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
-
-
-
-
-
-
-
-var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.createFileRoute)("/checkout")({
-  head: function head() {
-    return {
-      meta: [{
-        title: "Checkout — LittleReads"
-      }, {
-        name: "description",
-        content: "Complete your order with COD, GCash, or PayMaya."
-      }]
-    };
-  },
-  component: Checkout
-});
-var PAY = [{
-  id: "cod",
-  label: "Cash on Delivery",
-  desc: "Pay when your books arrive",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"]
-}, {
-  id: "gcash",
-  label: "GCash",
-  desc: "Fast and secure mobile payment",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"]
-}, {
-  id: "paymaya",
-  label: "PayMaya",
-  desc: "Pay with your Maya wallet",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"]
-}];
-function Checkout() {
-  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_2__.useStore)(),
-    cart = _useStore.cart,
-    cartTotal = _useStore.cartTotal;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("gcash"),
-    _useState2 = _slicedToArray(_useState, 2),
-    pay = _useState2[0],
-    setPay = _useState2[1];
-  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_10__.useNavigate)();
-  var shipping = cartTotal > 999 ? 0 : 79;
-  var total = cartTotal + shipping;
-  var placeOrder = function placeOrder(e) {
-    e.preventDefault();
-    sonner__WEBPACK_IMPORTED_MODULE_5__.toast.success("Order placed! Tracking is now live.");
-    setTimeout(function () {
-      return navigate({
-        to: "/tracking"
-      });
-    }, 600);
-  };
-  if (cart.length === 0) {
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "max-w-3xl mx-auto px-6 py-20 text-center",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-        className: "font-display text-2xl",
-        children: "Your cart is empty."
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__.Link, {
-        to: "/search",
-        search: {
-          q: ""
-        },
-        className: "mt-6 inline-flex h-12 px-7 items-center rounded-full bg-primary text-primary-foreground font-bold",
-        children: "Shop books"
-      })]
-    });
-  }
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
-    onSubmit: placeOrder,
-    className: "max-w-7xl mx-auto px-6 py-10",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("nav", {
-      className: "flex items-center gap-1 text-xs text-muted-foreground mb-4",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__.Link, {
-        to: "/cart",
-        className: "hover:text-foreground",
-        children: "Cart"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
-        className: "h-3 w-3"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-        className: "text-foreground font-semibold",
-        children: "Checkout"
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-      className: "font-display text-4xl font-bold mb-8",
-      children: "Checkout"
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "grid lg:grid-cols-[1fr_400px] gap-8 items-start",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "space-y-6",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
-          className: "bg-card rounded-3xl p-7 shadow-soft",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
-            className: "font-display text-xl font-bold mb-5",
-            children: "Delivery details"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "grid sm:grid-cols-2 gap-4",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
-              label: "Full name",
-              defaultValue: "Maria Santos"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
-              label: "Mobile number",
-              defaultValue: "+63 917 555 0123"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
-              label: "Email",
-              defaultValue: "maria.santos@email.com",
-              type: "email"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
-              label: "Postal code",
-              defaultValue: "1227"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
-              className: "sm:col-span-2",
-              label: "Street address",
-              defaultValue: "42 Sampaguita Lane, Brgy. Bel-Air"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
-              label: "City",
-              defaultValue: "Makati City"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
-              label: "Province",
-              defaultValue: "Metro Manila"
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
-          className: "bg-card rounded-3xl p-7 shadow-soft",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
-            className: "font-display text-xl font-bold mb-5",
-            children: "Payment method"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "space-y-3",
-            children: PAY.map(function (p) {
-              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
-                className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all", pay === p.id ? "border-primary bg-primary-soft/40 shadow-soft" : "border-border hover:border-primary/40"),
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
-                  type: "radio",
-                  name: "pay",
-                  value: p.id,
-                  checked: pay === p.id,
-                  onChange: function onChange() {
-                    return setPay(p.id);
-                  },
-                  className: "sr-only"
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                  className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("w-12 h-12 rounded-2xl grid place-items-center", pay === p.id ? "bg-primary text-primary-foreground" : "bg-secondary"),
-                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(p.icon, {
-                    className: "h-5 w-5"
-                  })
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                  className: "flex-1",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "font-display font-semibold",
-                    children: p.label
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                    className: "text-xs text-muted-foreground",
-                    children: p.desc
-                  })]
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                  className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("w-6 h-6 rounded-full border-2 grid place-items-center", pay === p.id ? "border-primary bg-primary" : "border-border"),
-                  children: pay === p.id && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
-                    className: "h-3.5 w-3.5 text-primary-foreground"
-                  })
-                })]
-              }, p.id);
-            })
-          })]
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("aside", {
-        className: "bg-card rounded-3xl p-7 shadow-card sticky top-28",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
-          className: "font-display text-xl font-bold mb-4",
-          children: "Order summary"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "space-y-3 max-h-64 overflow-y-auto pr-1",
-          children: cart.map(function (c) {
-            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "flex gap-3 items-center text-sm",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
-                src: c.book.cover,
-                alt: "",
-                className: "w-12 h-14 rounded-lg object-cover"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                className: "flex-1 min-w-0",
-                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                  className: "font-semibold line-clamp-1",
-                  children: c.book.title
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-                  className: "text-xs text-muted-foreground",
-                  children: ["Qty ", c.qty]
-                })]
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "font-bold text-sm",
-                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(c.book.price * c.qty)
-              })]
-            }, c.book.id);
-          })
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "mt-5 space-y-2 text-sm border-t border-border pt-4",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex justify-between",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "text-muted-foreground",
-              children: "Subtotal"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-semibold",
-              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(cartTotal)
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex justify-between",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "text-muted-foreground",
-              children: "Shipping"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-semibold",
-              children: shipping === 0 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-                className: "text-success",
-                children: "FREE"
-              }) : (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(shipping)
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex justify-between items-end pt-2 border-t border-border",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-display font-semibold",
-              children: "Total"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "font-display text-2xl font-bold text-gradient",
-              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(total)
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-          type: "submit",
-          className: "mt-6 w-full h-13 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:scale-[1.02] transition-transform shadow-lift",
-          children: "Place order"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-          className: "text-[11px] text-center text-muted-foreground mt-3",
-          children: "By placing this order you agree to our Terms."
-        })]
-      })]
-    })]
-  });
-}
-function Field(_ref) {
-  var label = _ref.label,
-    className = _ref.className,
-    props = _objectWithoutProperties(_ref, _excluded);
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
-    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("block", className),
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-      className: "block text-xs font-bold text-muted-foreground mb-1.5 uppercase tracking-wider",
-      children: label
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", _objectSpread(_objectSpread({}, props), {}, {
-      className: "w-full h-12 px-4 rounded-2xl bg-secondary/60 border border-transparent focus:bg-card focus:border-primary outline-none text-sm font-medium transition-all"
-    }))]
-  });
-}
-
-/***/ }),
-
-/***/ "./resources/js/pages/CustomerAccountPage.tsx":
-/*!****************************************************!*\
-  !*** ./resources/js/pages/CustomerAccountPage.tsx ***!
-  \****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Route": () => (/* binding */ Route)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
-/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../lib/store */ "./resources/js/lib/store.tsx");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/settings.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/log-out.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/package.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-bag.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/heart.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/clock.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-right.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/sparkles.js");
-/* harmony import */ var _lib_books__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../lib/books */ "./resources/js/lib/books.ts");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_4__);
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
-
-
-
-
-
-
-var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.createFileRoute)("/customeraccountpage")({
-  head: function head() {
-    return {
-      meta: [{
-        title: "My Account — LittleReads"
-      }]
-    };
-  },
-  component: CustomerAccountPage
-});
-function CustomerAccountPage() {
-  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_1__.useStore)(),
-    user = _useStore.user,
-    setUser = _useStore.setUser,
-    favorites = _useStore.favorites;
-  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.useNavigate)();
-  (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(function () {
-    if (!user) {
-      navigate({
-        to: "/auth"
-      });
-    }
-  }, [user]);
-  if (!user) return null;
-  var handleLogout = function handleLogout() {
-    setUser(null);
-    navigate({
-      to: "/"
-    });
-  };
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
-    _useState2 = _slicedToArray(_useState, 2),
-    books = _useState2[0],
-    setBooks = _useState2[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(function () {
-    axios__WEBPACK_IMPORTED_MODULE_4___default().get('/api/books').then(function (res) {
-      var mapped = res.data.data.map(function (b) {
-        return _objectSpread(_objectSpread({}, b), {}, {
-          id: String(b.id),
-          cover: b.image_path || '',
-          price: parseFloat(b.price),
-          rating: 5,
-          ageGroup: b.age_group_category || '4-6',
-          learning: b.learning_category || 'Reading'
-        });
-      });
-      setBooks(mapped);
-    })["catch"](console.error);
-  }, []);
-  var favoriteBooks = books.filter(function (b) {
-    return favorites.includes(b.id);
-  }).slice(0, 3);
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "min-h-screen bg-slate-50/50 pb-20",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "bg-white border-b border-slate-100",
-      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center gap-8",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-          className: "w-24 h-24 rounded-full bg-gradient-to-tr from-[#E64A8D] to-mint grid place-items-center text-white text-3xl font-display font-bold shadow-soft",
-          children: user.name.charAt(0)
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "flex-1 text-center md:text-left",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-            className: "font-display text-4xl font-bold text-slate-800 mb-1",
-            children: user.name
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-            className: "text-slate-500 font-medium",
-            children: user.email
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex flex-wrap justify-center md:justify-start gap-4 mt-4",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
-              className: "px-4 py-1.5 rounded-full bg-primary/10 text-primary-foreground text-xs font-bold uppercase tracking-wider",
-              children: [user.role, " Member"]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-              className: "px-4 py-1.5 rounded-full bg-slate-100 text-slate-500 text-xs font-bold uppercase tracking-wider",
-              children: "Joined May 2026"
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "flex gap-3",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-            className: "h-11 px-5 rounded-full border border-slate-200 text-sm font-bold flex items-center gap-2 hover:bg-slate-50 transition-colors",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
-              className: "h-4 w-4"
-            }), "Settings"]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-            onClick: handleLogout,
-            className: "h-11 px-5 rounded-full bg-slate-800 text-white text-sm font-bold flex items-center gap-2 hover:bg-slate-900 transition-colors",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
-              className: "h-4 w-4"
-            }), "Log out"]
-          })]
-        })]
-      })
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "max-w-7xl mx-auto px-6 mt-8 grid lg:grid-cols-[1fr_380px] gap-8",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "space-y-8",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
-            className: "text-sm font-bold uppercase tracking-widest text-slate-400 mb-4 px-2",
-            children: "Quick Access"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "grid sm:grid-cols-3 gap-4",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
-              to: "/tracking",
-              className: "bg-white p-6 rounded-3xl shadow-soft hover:shadow-lift transition-all group",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "w-12 h-12 rounded-2xl bg-pink-50 text-[#E64A8D] grid place-items-center mb-4 group-hover:scale-110 transition-transform",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
-                  className: "h-6 w-6"
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-                className: "font-display font-bold text-lg text-slate-800",
-                children: "Track Order"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs text-slate-500 mt-1",
-                children: "Real-time shipping updates"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
-              to: "/search",
-              className: "bg-white p-6 rounded-3xl shadow-soft hover:shadow-lift transition-all group",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "w-12 h-12 rounded-2xl bg-mint/10 text-mint-foreground grid place-items-center mb-4 group-hover:scale-110 transition-transform",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
-                  className: "h-6 w-6"
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-                className: "font-display font-bold text-lg text-slate-800",
-                children: "Shop Again"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs text-slate-500 mt-1",
-                children: "Browse our latest collection"
-              })]
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
-              to: "/favorites",
-              className: "bg-white p-6 rounded-3xl shadow-soft hover:shadow-lift transition-all group",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "w-12 h-12 rounded-2xl bg-peach/10 text-peach-foreground grid place-items-center mb-4 group-hover:scale-110 transition-transform",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
-                  className: "h-6 w-6"
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-                className: "font-display font-bold text-lg text-slate-800",
-                children: "My Favorites"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-                className: "text-xs text-slate-500 mt-1",
-                children: [favorites.length, " books saved"]
-              })]
-            })]
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-            className: "flex items-center justify-between mb-4 px-2",
-            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
-              className: "text-sm font-bold uppercase tracking-widest text-slate-400",
-              children: "Recent Orders"
-            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-              className: "text-xs font-bold text-primary-foreground hover:underline",
-              children: "View all"
-            })]
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "bg-white rounded-3xl shadow-soft overflow-hidden",
-            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "p-8 text-center py-20",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: "w-16 h-16 rounded-full bg-slate-50 grid place-items-center mx-auto mb-4",
-                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
-                  className: "h-8 w-8 text-slate-300"
-                })
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "font-display text-xl font-bold text-slate-800",
-                children: "No orders yet"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-slate-500 text-sm mt-1 max-w-xs mx-auto",
-                children: "Your reading journey hasn't started yet. Browse our books to place your first order."
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
-                to: "/search",
-                className: "inline-flex items-center gap-2 mt-6 h-10 px-6 rounded-full bg-primary text-primary-foreground text-sm font-bold hover:scale-105 transition-transform",
-                children: ["Explore Books", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
-                  className: "h-4 w-4"
-                })]
-              })]
-            })
-          })]
-        })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("aside", {
-        className: "space-y-8",
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
-            className: "text-sm font-bold uppercase tracking-widest text-slate-400 mb-4 px-2",
-            children: "My Top Picks"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "bg-white rounded-3xl shadow-soft p-6 space-y-4",
-            children: favoriteBooks.length > 0 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-              children: [favoriteBooks.map(function (book) {
-                return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
-                  to: "/product",
-                  search: {
-                    id: book.id
-                  },
-                  className: "flex gap-4 group",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
-                    src: book.cover,
-                    className: "w-16 h-20 rounded-xl object-cover shadow-soft group-hover:scale-105 transition-transform"
-                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-                    className: "flex-1 py-1",
-                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                      className: "font-bold text-slate-800 leading-tight group-hover:text-primary transition-colors",
-                      children: book.title
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
-                      className: "text-xs text-slate-500 mt-1",
-                      children: ["by ", book.author]
-                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                      className: "text-sm font-bold text-slate-700 mt-2",
-                      children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(book.price)
-                    })]
-                  })]
-                }, book.id);
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
-                to: "/favorites",
-                className: "block text-center pt-2 text-xs font-bold text-slate-400 hover:text-slate-600",
-                children: "View all favorites"
-              })]
-            }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-              className: "text-center py-8",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
-                className: "h-8 w-8 text-slate-200 mx-auto mb-3"
-              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                className: "text-xs font-medium text-slate-400 px-4",
-                children: "Save books you love to see them here."
-              })]
-            })
-          })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
-          className: "bg-[#E64A8D] rounded-3xl p-6 text-white shadow-soft relative overflow-hidden group",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-            className: "absolute -right-4 -bottom-4 w-32 h-32 bg-white/10 rounded-full group-hover:scale-125 transition-transform duration-500"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_15__["default"], {
-            className: "h-8 w-8 text-white/40 mb-4"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-            className: "font-display text-xl font-bold mb-2",
-            children: "Member Rewards"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-            className: "text-sm text-white/80 leading-relaxed mb-4",
-            children: "You've earned 150 reading points! Use them for discounts on your next purchase."
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
-            className: "h-9 px-4 rounded-full bg-white text-[#E64A8D] text-xs font-bold hover:bg-slate-50 transition-colors",
-            children: "Claim Rewards"
-          })]
-        })]
-      })]
-    })]
-  });
-}
-
-/***/ }),
-
-/***/ "./resources/js/pages/FavoritesPage.tsx":
-/*!**********************************************!*\
-  !*** ./resources/js/pages/FavoritesPage.tsx ***!
-  \**********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Route": () => (/* binding */ Route)
-/* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../lib/store */ "./resources/js/lib/store.tsx");
-/* harmony import */ var _components_BookCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/BookCard */ "./resources/js/components/BookCard.tsx");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/heart.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
-
-
-
-
-
-
-var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.createFileRoute)("/favorites")({
-  head: function head() {
-    return {
-      meta: [{
-        title: "Your favorites — LittleReads"
-      }]
-    };
-  },
-  component: FavoritesPage
-});
-function FavoritesPage() {
-  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_2__.useStore)(),
-    favorites = _useStore.favorites;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
-    _useState2 = _slicedToArray(_useState, 2),
-    books = _useState2[0],
-    setBooks = _useState2[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    axios__WEBPACK_IMPORTED_MODULE_4___default().get('/api/books').then(function (res) {
-      var mapped = res.data.data.map(function (b) {
-        return _objectSpread(_objectSpread({}, b), {}, {
-          id: String(b.id),
-          cover: b.image_path || '',
-          price: parseFloat(b.price),
-          rating: 5,
-          ageGroup: b.age_group_category || '4-6',
-          learning: b.learning_category || 'Reading'
-        });
-      });
-      setBooks(mapped);
-    })["catch"](console.error);
-  }, []);
-  var favBooks = books.filter(function (b) {
-    return favorites.includes(b.id);
-  });
-  if (favBooks.length === 0) {
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-      className: "max-w-3xl mx-auto px-6 py-24 text-center",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "w-24 h-24 mx-auto rounded-full bg-primary-soft grid place-items-center mb-6",
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"], {
-          className: "h-10 w-10 text-destructive"
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-        className: "font-display text-3xl font-bold",
-        children: "No favorites yet"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-        className: "text-muted-foreground mt-2 mb-6",
-        children: "Save the stories that touch your heart."
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_7__.Link, {
-        to: "/search",
-        search: {
-          q: ""
-        },
-        className: "inline-flex h-12 px-7 items-center rounded-full bg-primary text-primary-foreground font-bold shadow-lift hover:scale-105 transition-transform",
-        children: "Browse books"
-      })]
-    });
-  }
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "max-w-7xl mx-auto px-6 py-10",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
-      className: "font-display text-4xl font-bold mb-8",
-      children: "Your favorites"
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "grid grid-cols-2 md:grid-cols-4 gap-5",
-      children: favBooks.map(function (b) {
-        return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_BookCard__WEBPACK_IMPORTED_MODULE_3__.BookCard, {
-          book: b
-        }, b.id);
-      })
-    })]
-  });
 }
 
 /***/ }),
@@ -11437,7 +7240,7 @@ var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_7__.createFileRou
   component: SearchPage
 });
 var AGE = ["0-3", "4-6", "7-9", "10-12"];
-var GENRE = ["Adventure", "Bedtime", "Educational", "Fantasy", "Nature"];
+var GENRE = ["Adventure", "Bedtime Stories", "Educational", "Fantasy", "Nature"];
 var LEARN = ["Reading", "Math", "Science", "Imagination", "Emotions"];
 function FilterGroup(_ref) {
   var title = _ref.title,
@@ -11478,7 +7281,7 @@ function SearchPage() {
     _useState6 = _slicedToArray(_useState5, 2),
     learn = _useState6[0],
     setLearn = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(500),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(10000),
     _useState8 = _slicedToArray(_useState7, 2),
     price = _useState8[0],
     setPrice = _useState8[1];
@@ -11573,13 +7376,13 @@ function SearchPage() {
             className: "font-display font-semibold mb-3",
             children: ["Max price: ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
               className: "text-primary-foreground/80",
-              children: ["\u20B1", price]
+              children: ["\u20B1", price.toLocaleString()]
             })]
           }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
             type: "range",
             min: 100,
-            max: 500,
-            step: 10,
+            max: 10000,
+            step: 100,
             value: price,
             onChange: function onChange(e) {
               return setPrice(+e.target.value);
@@ -11612,10 +7415,10 @@ function SearchPage() {
 
 /***/ }),
 
-/***/ "./resources/js/pages/TrackingPage.tsx":
-/*!*********************************************!*\
-  !*** ./resources/js/pages/TrackingPage.tsx ***!
-  \*********************************************/
+/***/ "./resources/js/pages/admin/AdminPage.tsx":
+/*!************************************************!*\
+  !*** ./resources/js/pages/admin/AdminPage.tsx ***!
+  \************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -11624,18 +7427,79 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "Route": () => (/* binding */ Route)
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
-/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/check-circle-2.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/package.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/truck.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/map-pin.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/home.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-right.js");
-/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/clock.js");
-/* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../lib/utils */ "./resources/js/lib/utils.ts");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/layout-dashboard.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/book-open.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-bag.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/users.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/truck.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/bar-chart-3.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/bell.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/package.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shield.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-down.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/user-circle.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/log-out.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/x.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/plus.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-up-right.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/trending-up.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/alert-triangle.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/archive.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/search.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/pen-line.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/rotate-ccw.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/trash-2.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/more-vertical.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/check-circle-2.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/globe.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/map-pin.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/home.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/calendar.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/camera.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/mail.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/lock.js");
+/* harmony import */ var _lib_books__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../lib/books */ "./resources/js/lib/books.ts");
+/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../lib/store */ "./resources/js/lib/store.tsx");
+/* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../lib/utils */ "./resources/js/lib/utils.ts");
+/* harmony import */ var sonner__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! sonner */ "./node_modules/sonner/dist/index.mjs");
+/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/component/ResponsiveContainer.js");
+/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/chart/AreaChart.js");
+/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/CartesianGrid.js");
+/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/XAxis.js");
+/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/YAxis.js");
+/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/component/Tooltip.js");
+/* harmony import */ var recharts__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! recharts */ "./node_modules/recharts/es6/cartesian/Area.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/MapContainer.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/TileLayer.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Marker.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Popup.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/hooks.js");
+/* harmony import */ var leaflet_dist_leaflet_css__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! leaflet/dist/leaflet.css */ "./node_modules/leaflet/dist/leaflet.css");
+/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! leaflet */ "./node_modules/leaflet/dist/leaflet-src.js");
+/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(leaflet__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! leaflet/dist/images/marker-icon.png */ "./node_modules/leaflet/dist/images/marker-icon.png");
+/* harmony import */ var leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! leaflet/dist/images/marker-shadow.png */ "./node_modules/leaflet/dist/images/marker-shadow.png");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -11647,7 +7511,5499 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
-var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_3__.createFileRoute)("/tracking")({
+
+
+
+
+
+
+// @ts-ignore
+
+
+// Fix for leaflet marker icons
+
+
+var DefaultIcon = leaflet__WEBPACK_IMPORTED_MODULE_8___default().icon({
+  iconUrl: leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_9__["default"],
+  shadowUrl: leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_10__["default"],
+  iconSize: [25, 41],
+  iconAnchor: [12, 41]
+});
+(leaflet__WEBPACK_IMPORTED_MODULE_8___default().Marker.prototype.options.icon) = DefaultIcon;
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__.createFileRoute)("/adminpage")({
+  head: function head() {
+    return {
+      meta: [{
+        title: "Admin Portal — LittleReads"
+      }]
+    };
+  },
+  component: Admin
+});
+var NAV = [{
+  id: "dashboard",
+  label: "Dashboard",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"]
+}, {
+  id: "books",
+  label: "Inventory",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"]
+}, {
+  id: "orders",
+  label: "Sales & Orders",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"]
+}, {
+  id: "customers",
+  label: "Customers",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_15__["default"]
+}, {
+  id: "tracking",
+  label: "Shipping",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"]
+}, {
+  id: "reports",
+  label: "Analytics",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"]
+}];
+function Admin() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("dashboard"),
+    _useState2 = _slicedToArray(_useState, 2),
+    tab = _useState2[0],
+    setTab = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("week"),
+    _useState4 = _slicedToArray(_useState3, 2),
+    range = _useState4[0],
+    setRange = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    isAddModalOpen = _useState6[0],
+    setIsAddModalOpen = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState8 = _slicedToArray(_useState7, 2),
+    isProfileOpen = _useState8[0],
+    setIsProfileOpen = _useState8[1];
+  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_4__.useStore)(),
+    user = _useStore.user,
+    setUser = _useStore.setUser;
+  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_18__.useNavigate)();
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
+    _useState0 = _slicedToArray(_useState9, 2),
+    dashboardData = _useState0[0],
+    setDashboardData = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0),
+    _useState10 = _slicedToArray(_useState1, 2),
+    liveRefreshKey = _useState10[0],
+    setLiveRefreshKey = _useState10[1];
+  var lastOrderSnapshot = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
+    _useState12 = _slicedToArray(_useState11, 2),
+    editingBook = _useState12[0],
+    setEditingBook = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
+      title: "",
+      author: "",
+      description: "",
+      price: "",
+      stock_quantity: "",
+      genre: "Bedtime Stories",
+      age_group_category: "4-6",
+      learning_category: "Reading",
+      image_url: "",
+      image_file: null
+    }),
+    _useState14 = _slicedToArray(_useState13, 2),
+    newBook = _useState14[0],
+    setNewBook = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([{
+      id: Date.now(),
+      type: 'system',
+      title: 'Security Protocol',
+      message: 'Biometric and token validation successful.',
+      time: 'Just now',
+      read: false
+    }]),
+    _useState16 = _slicedToArray(_useState15, 2),
+    notifications = _useState16[0],
+    setNotifications = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    isNotificationsOpen = _useState18[0],
+    setIsNotificationsOpen = _useState18[1];
+  var addNotification = function addNotification(title, message) {
+    var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'system';
+    setNotifications(function (prev) {
+      return [{
+        id: Date.now(),
+        type: type,
+        title: title,
+        message: message,
+        time: 'Just now',
+        read: false
+      }].concat(_toConsumableArray(prev.slice(0, 9)));
+    });
+  };
+  var fetchStats = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var response, _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            _context.p = 0;
+            _context.n = 1;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().get("/api/admin/stats?range=".concat(range));
+          case 1:
+            response = _context.v;
+            setDashboardData(response.data);
+            _context.n = 3;
+            break;
+          case 2:
+            _context.p = 2;
+            _t = _context.v;
+            console.error("Failed to fetch dashboard data", _t);
+          case 3:
+            return _context.a(2);
+        }
+      }, _callee, null, [[0, 2]]);
+    }));
+    return function fetchStats() {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  var handleAddBook = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(e) {
+      var formData, _t2;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            e.preventDefault();
+            formData = new FormData();
+            Object.entries(newBook).forEach(function (_ref3) {
+              var _ref4 = _slicedToArray(_ref3, 2),
+                key = _ref4[0],
+                value = _ref4[1];
+              if (value !== null) formData.append(key, value);
+            });
+            _context2.p = 1;
+            if (!editingBook) {
+              _context2.n = 3;
+              break;
+            }
+            formData.append('_method', 'PUT');
+            _context2.n = 2;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().post("/api/books/".concat(editingBook.id), formData, {
+              headers: {
+                'Content-Type': 'multipart/form-data'
+              }
+            });
+          case 2:
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book updated successfully!");
+            _context2.n = 5;
+            break;
+          case 3:
+            _context2.n = 4;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().post('/api/books', formData, {
+              headers: {
+                'Content-Type': 'multipart/form-data'
+              }
+            });
+          case 4:
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book listed successfully!");
+          case 5:
+            setIsAddModalOpen(false);
+            setEditingBook(null);
+            setNewBook({
+              title: "",
+              author: "",
+              description: "",
+              price: "",
+              stock_quantity: "",
+              genre: "Bedtime Stories",
+              age_group_category: "4-6",
+              learning_category: "Reading",
+              image_url: "",
+              image_file: null
+            });
+            fetchStats();
+            addNotification('Inventory Updated', "".concat(editingBook ? 'Updated' : 'Listed', " \"").concat(newBook.title, "\" successfully."), 'inventory');
+            _context2.n = 7;
+            break;
+          case 6:
+            _context2.p = 6;
+            _t2 = _context2.v;
+            console.error("Failed to save book", _t2);
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to save book. Please check your inputs.");
+          case 7:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[1, 6]]);
+    }));
+    return function handleAddBook(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    if ((user === null || user === void 0 ? void 0 : user.role) === "admin") {
+      fetchStats();
+    }
+  }, [user, range]);
+  // Poll for new orders so the admin portal stays current without a page refresh.
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    var checkNewOrders = /*#__PURE__*/function () {
+      var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+        var _res$data$total, _orders$0$id, _orders$, res, orders, total, latestId, previous, newOrders, _t3;
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.p = _context3.n) {
+            case 0:
+              _context3.p = 0;
+              _context3.n = 1;
+              return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/orders');
+            case 1:
+              res = _context3.v;
+              orders = res.data.data || [];
+              total = (_res$data$total = res.data.total) !== null && _res$data$total !== void 0 ? _res$data$total : orders.length;
+              latestId = (_orders$0$id = (_orders$ = orders[0]) === null || _orders$ === void 0 ? void 0 : _orders$.id) !== null && _orders$0$id !== void 0 ? _orders$0$id : null;
+              previous = lastOrderSnapshot.current;
+              if (previous && (total > previous.total || latestId !== previous.latestId)) {
+                newOrders = Math.max(total - previous.total, latestId !== previous.latestId ? 1 : 0);
+                addNotification('New Orders Received', "".concat(newOrders, " new customer ").concat(newOrders === 1 ? 'purchase' : 'purchases', " detected."), 'order');
+                fetchStats();
+                setLiveRefreshKey(function (key) {
+                  return key + 1;
+                });
+              }
+              lastOrderSnapshot.current = {
+                total: total,
+                latestId: latestId
+              };
+              _context3.n = 3;
+              break;
+            case 2:
+              _context3.p = 2;
+              _t3 = _context3.v;
+              console.error("Poll failed", _t3);
+            case 3:
+              return _context3.a(2);
+          }
+        }, _callee3, null, [[0, 2]]);
+      }));
+      return function checkNewOrders() {
+        return _ref5.apply(this, arguments);
+      };
+    }();
+    if ((user === null || user === void 0 ? void 0 : user.role) === "admin") {
+      var interval = setInterval(checkNewOrders, 10000);
+      checkNewOrders();
+      return function () {
+        return clearInterval(interval);
+      };
+    }
+  }, [user, range]);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    if (!user || user.role !== "admin") {
+      navigate({
+        to: "/auth"
+      });
+    }
+  }, [user]);
+  var handleLogout = function handleLogout() {
+    setUser(null);
+    navigate({
+      to: "/"
+    });
+  };
+  if (!user || user.role !== "admin") return null;
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "min-h-screen bg-[#F8FAFC]",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("header", {
+      className: "h-16 bg-white border-b border-slate-200 sticky top-0 z-40 px-8 flex items-center justify-between",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "flex items-center gap-4",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_19__.Link, {
+          to: "/",
+          className: "flex items-center gap-4 group",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "w-11 h-11 rounded-2xl bg-[#E64A8D] grid place-items-center text-white shadow-sm transition-all group-hover:shadow-md group-hover:-translate-y-0.5",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
+              className: "h-6 w-6"
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+            className: "font-display font-bold text-slate-800 text-2xl tracking-tight",
+            children: "LittleReads"
+          })]
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex items-center gap-6",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "relative",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+            onClick: function onClick() {
+              return setIsNotificationsOpen(!isNotificationsOpen);
+            },
+            className: "relative text-slate-400 hover:text-slate-600 transition-colors p-2 hover:bg-slate-50 rounded-xl",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_20__["default"], {
+              className: "h-5 w-5"
+            }), notifications.some(function (n) {
+              return !n.read;
+            }) && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 border-2 border-white animate-pulse"
+            })]
+          }), isNotificationsOpen && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "fixed inset-0 z-10",
+              onClick: function onClick() {
+                return setIsNotificationsOpen(false);
+              }
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "absolute right-0 mt-3 w-80 bg-white rounded-[2rem] shadow-lift border border-slate-100 p-2 animate-in slide-in-from-top-2 duration-200 z-20",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "px-5 py-4 border-b border-slate-50 flex items-center justify-between",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
+                  children: "Live Feed"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                  onClick: function onClick() {
+                    return setNotifications(notifications.map(function (n) {
+                      return _objectSpread(_objectSpread({}, n), {}, {
+                        read: true
+                      });
+                    }));
+                  },
+                  className: "text-[9px] font-bold text-[#E64A8D] hover:underline uppercase",
+                  children: "Clear All"
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "max-h-[400px] overflow-y-auto custom-scrollbar py-2",
+                children: notifications.length > 0 ? notifications.map(function (n) {
+                  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("px-4 py-3 rounded-2xl transition-all cursor-default mb-1 mx-1", n.read ? "opacity-60" : "bg-slate-50 shadow-sm"),
+                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                      className: "flex gap-3",
+                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-8 h-8 rounded-xl grid place-items-center shrink-0", n.type === 'order' ? "bg-emerald-50 text-emerald-500" : n.type === 'inventory' ? "bg-blue-50 text-blue-500" : "bg-slate-100 text-slate-400"),
+                        children: n.type === 'order' ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                          className: "w-4 h-4"
+                        }) : n.type === 'inventory' ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"], {
+                          className: "w-4 h-4"
+                        }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_22__["default"], {
+                          className: "w-4 h-4"
+                        })
+                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                          className: "text-xs font-bold text-slate-800",
+                          children: n.title
+                        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                          className: "text-[10px] text-slate-500 font-medium leading-relaxed mt-0.5",
+                          children: n.message
+                        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                          className: "text-[9px] font-bold text-slate-300 uppercase mt-2 tracking-tighter",
+                          children: n.time
+                        })]
+                      })]
+                    })
+                  }, n.id);
+                }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "py-12 text-center",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_20__["default"], {
+                    className: "w-8 h-8 text-slate-200 mx-auto mb-2"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-[10px] font-bold text-slate-400 uppercase tracking-widest",
+                    children: "No New Alerts"
+                  })]
+                })
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "p-4 bg-slate-50 rounded-[1.5rem] mt-2 text-center",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                  onClick: function onClick() {
+                    setTab("orders");
+                    setIsNotificationsOpen(false);
+                  },
+                  className: "text-[10px] font-black text-slate-400 hover:text-slate-600 uppercase tracking-widest transition-colors",
+                  children: "View All Activity Log"
+                })
+              })]
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "h-8 w-px bg-slate-200"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "relative",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+            onClick: function onClick() {
+              return setIsProfileOpen(!isProfileOpen);
+            },
+            className: "flex items-center gap-3 hover:bg-slate-50 p-1 rounded-full transition-all group pr-2",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "text-right hidden sm:block",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-xs font-bold text-slate-800 leading-none",
+                children: user.name
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-[10px] font-bold text-[#E64A8D] uppercase mt-1",
+                children: "System Admin"
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-9 h-9 rounded-full bg-slate-100 border border-slate-200 grid place-items-center font-bold text-slate-600 text-sm group-hover:border-[#E64A8D]/30 transition-colors overflow-hidden",
+              children: user.profile_image ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                src: user.profile_image,
+                className: "w-full h-full object-cover",
+                alt: "Profile"
+              }) : user.name.charAt(0)
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_23__["default"], {
+              className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-4 w-4 text-slate-400 transition-transform duration-300", isProfileOpen && "rotate-180")
+            })]
+          }), isProfileOpen && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "fixed inset-0 z-10",
+              onClick: function onClick() {
+                return setIsProfileOpen(false);
+              }
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-lift border border-slate-100 p-2 animate-in slide-in-from-top-2 duration-200 z-20",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "px-4 py-3 border-b border-slate-50 mb-1",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
+                  children: "Signed in as"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-xs font-bold text-slate-800 truncate",
+                  children: user.email
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+                onClick: function onClick() {
+                  setTab("profile");
+                  setIsProfileOpen(false);
+                },
+                className: "w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-50 text-xs font-bold text-slate-600 transition-colors group",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_24__["default"], {
+                  className: "h-4 w-4 text-slate-400 group-hover:text-[#4A90B3]"
+                }), "Account Profile"]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+                onClick: handleLogout,
+                className: "w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-rose-50 text-xs font-bold text-rose-500 transition-colors group",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_25__["default"], {
+                  className: "h-4 w-4 text-rose-400 group-hover:text-rose-500"
+                }), "Sign Out"]
+              })]
+            })]
+          })]
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("aside", {
+        className: "w-64 bg-white border-r border-slate-200 h-[calc(100vh-64px)] sticky top-16 p-4 hidden md:block",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "mb-6 pt-2"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("nav", {
+          className: "space-y-1",
+          children: NAV.map(function (n) {
+            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+              onClick: function onClick() {
+                return setTab(n.id);
+              },
+              className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all", tab === n.id ? "bg-[#FFF0F6] text-[#E64A8D]" : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"),
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(n.icon, {
+                className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-5 w-5", tab === n.id ? "text-[#E64A8D]" : "text-slate-400")
+              }), n.label]
+            }, n.id);
+          })
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "absolute bottom-8 left-4 right-4",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_19__.Link, {
+            to: "/",
+            className: "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-all",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"], {
+              className: "h-5 w-5"
+            }), "Storefront"]
+          })
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("main", {
+        className: "flex-1 p-8",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "max-w-6xl mx-auto",
+          children: [tab === "dashboard" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Dashboard, {
+            data: dashboardData,
+            onInventoryClick: function onInventoryClick() {
+              return setTab("books");
+            }
+          }), tab === "books" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Books, {
+            refreshKey: liveRefreshKey,
+            onAddClick: function onAddClick() {
+              setEditingBook(null);
+              setNewBook({
+                title: "",
+                author: "",
+                description: "",
+                price: "",
+                stock_quantity: "",
+                genre: "Bedtime Stories",
+                age_group_category: "4-6",
+                learning_category: "Reading",
+                image_url: "",
+                image_file: null
+              });
+              setIsAddModalOpen(true);
+            },
+            onEditClick: function onEditClick(book) {
+              setEditingBook(book);
+              setNewBook({
+                title: book.title,
+                author: book.author,
+                description: book.description,
+                price: book.price.toString(),
+                stock_quantity: book.stock_quantity.toString(),
+                genre: book.genre,
+                age_group_category: book.age_group_category || "4-6",
+                learning_category: book.learning_category || "Reading",
+                image_url: book.image_path,
+                image_file: null
+              });
+              setIsAddModalOpen(true);
+            }
+          }), tab === "orders" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Orders, {
+            refreshKey: liveRefreshKey,
+            onDataChanged: fetchStats
+          }), tab === "tracking" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(TrackingAdmin, {
+            refreshKey: liveRefreshKey,
+            onDataChanged: fetchStats
+          }), tab === "reports" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Reports, {
+            data: dashboardData,
+            range: range,
+            onRangeChange: setRange
+          }), tab === "customers" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Customers, {}), tab === "profile" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Profile, {})]
+        })
+      })]
+    }), isAddModalOpen && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300",
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300 max-h-[90vh] flex flex-col border border-white/20",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "px-10 py-8 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-20",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+              className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
+              children: editingBook ? 'Edit Book Details' : 'List a New Book'
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-slate-500 text-sm font-medium mt-1",
+              children: editingBook ? 'Update the information for this book' : 'Provide book details to begin selling on LittleReads'
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+            onClick: function onClick() {
+              return setIsAddModalOpen(false);
+            },
+            className: "w-12 h-12 rounded-2xl hover:bg-slate-50 grid place-items-center text-slate-400 hover:text-slate-600 transition-all",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_26__["default"], {
+              className: "h-6 w-6"
+            })
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "flex-1 overflow-y-auto custom-scrollbar",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
+            className: "p-10 space-y-8",
+            onSubmit: handleAddBook,
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "grid sm:grid-cols-2 gap-8",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Book Title"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  required: true,
+                  value: newBook.title,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      title: e.target.value
+                    }));
+                  },
+                  placeholder: "e.g. The Brave Little Seed",
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all placeholder:text-slate-300"
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Author Name"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  required: true,
+                  value: newBook.author,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      author: e.target.value
+                    }));
+                  },
+                  placeholder: "e.g. Oakley Green",
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all placeholder:text-slate-300"
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Genre"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+                  value: newBook.genre,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      genre: e.target.value
+                    }));
+                  },
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Bedtime Stories"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Adventure"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Educational"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Nature"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Fantasy"
+                  })]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Age Group"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+                  value: newBook.age_group_category,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      age_group_category: e.target.value
+                    }));
+                  },
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    value: "0-3",
+                    children: "0\u20133 years"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    value: "4-6",
+                    children: "4\u20136 years"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    value: "7-9",
+                    children: "7\u20139 years"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    value: "10-12",
+                    children: "10\u201312 years"
+                  })]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Learning Category"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+                  value: newBook.learning_category,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      learning_category: e.target.value
+                    }));
+                  },
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Reading"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Math"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Science"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Imagination"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                    children: "Emotions"
+                  })]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Price (PHP)"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  required: true,
+                  value: newBook.price,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      price: e.target.value
+                    }));
+                  },
+                  type: "number",
+                  placeholder: "0.00",
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Stock Quantity"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  required: true,
+                  value: newBook.stock_quantity,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      stock_quantity: e.target.value
+                    }));
+                  },
+                  type: "number",
+                  placeholder: "0",
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2.5",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: ["Cover Image URL ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                    className: "normal-case font-medium",
+                    children: "(Optional)"
+                  })]
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  value: newBook.image_url,
+                  onChange: function onChange(e) {
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      image_url: e.target.value
+                    }));
+                  },
+                  placeholder: "https://example.com/image.jpg",
+                  className: "w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
+                })]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-3",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
+                className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                children: ["Cover Image Upload ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                  className: "text-red-400",
+                  children: "*"
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "relative group",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  type: "file",
+                  accept: "image/*",
+                  required: !editingBook,
+                  onChange: function onChange(e) {
+                    var _e$target$files;
+                    return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                      image_file: ((_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0]) || null
+                    }));
+                  },
+                  className: "absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "w-full h-32 border-2 border-dashed rounded-[2rem] flex flex-col items-center justify-center transition-all ".concat(newBook.image_file ? 'border-[#E64A8D] bg-pink-50' : 'border-slate-200 bg-slate-50 group-hover:bg-white group-hover:border-[#E64A8D]'),
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                    className: "w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center mb-2 group-hover:scale-110 transition-transform",
+                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_27__["default"], {
+                      className: "h-5 w-5 text-slate-400 group-hover:text-[#E64A8D]"
+                    })
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-xs font-black text-slate-400 uppercase tracking-widest group-hover:text-[#E64A8D]",
+                    children: newBook.image_file ? newBook.image_file.name : "Browse Files or Drop Here"
+                  })]
+                })]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2.5",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                children: "Book Description"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("textarea", {
+                value: newBook.description,
+                onChange: function onChange(e) {
+                  return setNewBook(_objectSpread(_objectSpread({}, newBook), {}, {
+                    description: e.target.value
+                  }));
+                },
+                rows: 4,
+                placeholder: "Describe the story, key themes, and target age group...",
+                className: "w-full p-6 rounded-[2rem] bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all resize-none"
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "pt-6 flex gap-4",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                type: "button",
+                onClick: function onClick() {
+                  setIsAddModalOpen(false);
+                  setEditingBook(null);
+                },
+                className: "flex-1 h-14 rounded-2xl border border-slate-200 text-sm font-bold text-slate-500 hover:bg-slate-50 transition-colors",
+                children: editingBook ? 'Cancel' : 'Discard Draft'
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                type: "submit",
+                className: "flex-2 px-10 h-14 rounded-2xl bg-[#E64A8D] text-white font-bold shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all active:scale-[0.98]",
+                children: editingBook ? 'Update Details' : 'Confirm & List Book'
+              })]
+            })]
+          })
+        })]
+      })
+    })]
+  });
+}
+function Stat(_ref6) {
+  var label = _ref6.label,
+    value = _ref6.value,
+    change = _ref6.change,
+    Icon = _ref6.icon,
+    tone = _ref6.tone;
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "bg-white rounded-2xl p-6 border border-slate-100 shadow-sm",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex items-start justify-between mb-4",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-12 h-12 rounded-xl grid place-items-center shadow-inner", tone),
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Icon, {
+          className: "h-6 w-6"
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_28__["default"], {
+          className: "h-3 w-3"
+        }), change]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+      className: "text-2xl font-display font-bold text-slate-800",
+      children: value
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+      className: "text-xs font-bold text-slate-400 uppercase tracking-wider mt-1",
+      children: label
+    })]
+  });
+}
+function Dashboard(_ref7) {
+  var _ref8, _data$stock_units;
+  var data = _ref7.data,
+    onInventoryClick = _ref7.onInventoryClick;
+  var stats = (data === null || data === void 0 ? void 0 : data.stats) || {
+    total_revenue: {
+      value: 0,
+      change: "0%"
+    },
+    total_orders: {
+      value: 0,
+      change: "0%"
+    },
+    daily_orders: {
+      value: 0,
+      change: "0%"
+    },
+    pending_ship: {
+      value: 0,
+      change: "0%"
+    },
+    low_stock: {
+      value: 0,
+      change: "0%"
+    }
+  };
+  var handleStatusCheck = function handleStatusCheck() {
+    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.promise(new Promise(function (resolve) {
+      return setTimeout(resolve, 1000);
+    }), {
+      loading: 'Checking system status...',
+      success: 'All systems are operational and online!',
+      error: 'Connection issues detected.'
+    });
+  };
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "space-y-8 animate-in fade-in duration-500",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex items-center justify-between",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          className: "text-2xl font-display font-bold text-slate-800",
+          children: "Operational Overview"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm font-medium",
+          children: "Real-time performance metrics for LittleReads"
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex gap-2",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          onClick: handleStatusCheck,
+          className: "px-3 py-1 rounded-full bg-emerald-100 text-emerald-600 text-[10px] font-bold uppercase flex items-center gap-1.5 hover:bg-emerald-200 transition-colors",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+            className: "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+          }), "Store Online"]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          onClick: onInventoryClick,
+          className: "px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-[10px] font-bold uppercase hover:bg-pink-200 transition-colors",
+          children: [(_ref8 = (_data$stock_units = data === null || data === void 0 ? void 0 : data.stock_units) !== null && _data$stock_units !== void 0 ? _data$stock_units : data === null || data === void 0 ? void 0 : data.book_count) !== null && _ref8 !== void 0 ? _ref8 : 0, " Total Products"]
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
+        label: "Total Revenue",
+        value: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(stats.total_revenue.value),
+        change: stats.total_revenue.change,
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"],
+        tone: "bg-pink-50 text-pink-600"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
+        label: "Total Orders",
+        value: stats.total_orders.value,
+        change: stats.total_orders.change,
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"],
+        tone: "bg-emerald-50 text-emerald-600"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
+        label: "Pending Ship",
+        value: stats.pending_ship.value,
+        change: stats.pending_ship.change,
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"],
+        tone: "bg-amber-50 text-amber-600"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Stat, {
+        label: "Low Stock",
+        value: stats.low_stock.value,
+        change: stats.low_stock.change,
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_30__["default"],
+        tone: "bg-rose-50 text-rose-600"
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid lg:grid-cols-3 gap-6",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "lg:col-span-2 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex items-center justify-between mb-8",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+            className: "font-display text-lg font-bold text-slate-800",
+            children: "Weekly Revenue"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex gap-2",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+              onClick: function onClick() {
+                sonner__WEBPACK_IMPORTED_MODULE_6__.toast.info("Preparing weekly revenue export...");
+                setTimeout(function () {
+                  return window.print();
+                }, 500);
+              },
+              className: "h-8 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600 transition-colors",
+              children: "Export PDF"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+              className: "h-8 px-3 rounded-lg bg-slate-50 border-none outline-none text-[10px] font-bold text-slate-600 cursor-pointer hover:bg-slate-100 transition-colors",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                children: "Last 7 Days"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                children: "Previous Week"
+              })]
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(SalesChart, {
+          data: data === null || data === void 0 ? void 0 : data.weekly_revenue
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "bg-white rounded-3xl p-8 border border-slate-100 shadow-sm",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+          className: "font-display text-lg font-bold text-slate-800 mb-6",
+          children: "Inventory Status"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "space-y-6",
+          children: data !== null && data !== void 0 && data.inventory_status && data.inventory_status.length > 0 ? data.inventory_status.map(function (b) {
+            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center gap-4 group",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "w-10 h-12 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-50 group-hover:border-pink-100 transition-colors",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                  src: b.cover,
+                  alt: "",
+                  className: "w-full h-full object-cover transition-transform group-hover:scale-110"
+                })
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "flex-1 min-w-0",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "font-bold text-xs text-slate-800 truncate group-hover:text-[#E64A8D] transition-colors",
+                  children: b.title
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "flex items-center gap-1.5 mt-0.5",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-1 h-1 rounded-full", b.stock < 10 ? "bg-rose-500 animate-pulse" : b.stock < 20 ? "bg-amber-500" : "bg-emerald-500")
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                    className: "text-[10px] font-bold text-slate-400 uppercase tracking-tighter",
+                    children: [b.stock, " units left"]
+                  })]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "w-12 h-1.5 rounded-full bg-slate-50 overflow-hidden",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                  className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-full rounded-full transition-all duration-[2000ms] ease-out", b.stock < 10 ? "bg-rose-500" : b.stock < 20 ? "bg-amber-500" : "bg-emerald-500"),
+                  style: {
+                    width: "".concat(Math.min(b.stock / 50 * 100, 100), "%")
+                  }
+                })
+              })]
+            }, b.id);
+          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "py-20 text-center border-2 border-dashed border-slate-50 rounded-2xl",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-slate-400 font-bold italic text-sm",
+              children: "Stock levels are healthy"
+            })
+          })
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+          onClick: onInventoryClick,
+          className: "w-full mt-8 py-3 rounded-xl border border-transparent hover:border-slate-100 text-[10px] font-bold text-slate-400 hover:text-slate-700 uppercase tracking-widest transition-all",
+          children: "View full inventory"
+        })]
+      })]
+    })]
+  });
+}
+function SalesChart(_ref9) {
+  var data = _ref9.data;
+  var chartData = data || [{
+    day: "MON",
+    revenue: 0
+  }, {
+    day: "TUE",
+    revenue: 0
+  }, {
+    day: "WED",
+    revenue: 0
+  }, {
+    day: "THU",
+    revenue: 0
+  }, {
+    day: "FRI",
+    revenue: 0
+  }, {
+    day: "SAT",
+    revenue: 0
+  }, {
+    day: "SUN",
+    revenue: 0
+  }];
+  var max = Math.max.apply(Math, _toConsumableArray(chartData.map(function (d) {
+    return d.revenue;
+  })).concat([1000]));
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+    className: "h-64 flex items-end justify-between gap-4",
+    children: chartData.map(function (d, i) {
+      return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex-1 flex flex-col items-center gap-3 group relative",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "absolute -top-8 bg-slate-800 text-white text-[10px] font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap",
+          children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(d.revenue)
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "w-full rounded-t-xl bg-gradient-to-t from-[#E64A8D] to-[#FFB7D6] transition-all hover:scale-x-105",
+          style: {
+            height: "".concat(d.revenue / max * 100, "%")
+          }
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+          className: "text-[10px] font-bold text-slate-400 uppercase tracking-tighter",
+          children: d.day
+        })]
+      }, i);
+    })
+  });
+}
+function Books(_ref0) {
+  var onAddClick = _ref0.onAddClick,
+    onEditClick = _ref0.onEditClick,
+    _ref0$refreshKey = _ref0.refreshKey,
+    refreshKey = _ref0$refreshKey === void 0 ? 0 : _ref0$refreshKey;
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
+    _useState20 = _slicedToArray(_useState19, 2),
+    q = _useState20[0],
+    setQ = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("All"),
+    _useState22 = _slicedToArray(_useState21, 2),
+    genreFilter = _useState22[0],
+    setGenreFilter = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
+    _useState24 = _slicedToArray(_useState23, 2),
+    books = _useState24[0],
+    setBooks = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
+    _useState26 = _slicedToArray(_useState25, 2),
+    loading = _useState26[0],
+    setLoading = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("active"),
+    _useState28 = _slicedToArray(_useState27, 2),
+    viewMode = _useState28[0],
+    setViewMode = _useState28[1];
+  var fetchBooks = /*#__PURE__*/function () {
+    var _ref1 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+      var response, _t4;
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.p = _context4.n) {
+          case 0:
+            setLoading(true);
+            _context4.p = 1;
+            _context4.n = 2;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/books', {
+              params: {
+                q: q,
+                genre: genreFilter === "All" ? "" : genreFilter,
+                archived_only: viewMode === "archived"
+              }
+            });
+          case 2:
+            response = _context4.v;
+            setBooks(response.data.data);
+            _context4.n = 4;
+            break;
+          case 3:
+            _context4.p = 3;
+            _t4 = _context4.v;
+            console.error("Failed to fetch books", _t4);
+          case 4:
+            _context4.p = 4;
+            setLoading(false);
+            return _context4.f(4);
+          case 5:
+            return _context4.a(2);
+        }
+      }, _callee4, null, [[1, 3, 4, 5]]);
+    }));
+    return function fetchBooks() {
+      return _ref1.apply(this, arguments);
+    };
+  }();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    fetchBooks();
+  }, [q, genreFilter, viewMode, refreshKey]);
+  var handleExportCSV = function handleExportCSV() {
+    if (books.length === 0) {
+      sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("No inventory data to export");
+      return;
+    }
+    var headers = ["ID", "Title", "Author", "Genre", "Price", "Stock"];
+    var rows = books.map(function (b) {
+      return [b.id, b.title, b.author, b.genre, b.price, b.stock_quantity];
+    });
+    var csvContent = [headers].concat(_toConsumableArray(rows)).map(function (e) {
+      return e.join(",");
+    }).join("\n");
+    var blob = new Blob([csvContent], {
+      type: 'text/csv;charset=utf-8;'
+    });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", "LittleReads_Inventory_".concat(new Date().toISOString().split('T')[0], ".csv"));
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Inventory CSV exported successfully!");
+  };
+  var handleArchive = /*#__PURE__*/function () {
+    var _ref10 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(id) {
+      var _t5;
+      return _regenerator().w(function (_context5) {
+        while (1) switch (_context5.p = _context5.n) {
+          case 0:
+            _context5.p = 0;
+            _context5.n = 1;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default()["delete"]("/api/books/".concat(id));
+          case 1:
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book moved to archive");
+            fetchBooks();
+            _context5.n = 3;
+            break;
+          case 2:
+            _context5.p = 2;
+            _t5 = _context5.v;
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to archive book");
+          case 3:
+            return _context5.a(2);
+        }
+      }, _callee5, null, [[0, 2]]);
+    }));
+    return function handleArchive(_x2) {
+      return _ref10.apply(this, arguments);
+    };
+  }();
+  var handleRestore = /*#__PURE__*/function () {
+    var _ref11 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(id) {
+      var _t6;
+      return _regenerator().w(function (_context6) {
+        while (1) switch (_context6.p = _context6.n) {
+          case 0:
+            _context6.p = 0;
+            _context6.n = 1;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().post("/api/books/".concat(id, "/restore"));
+          case 1:
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book restored to inventory");
+            fetchBooks();
+            _context6.n = 3;
+            break;
+          case 2:
+            _context6.p = 2;
+            _t6 = _context6.v;
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to restore book");
+          case 3:
+            return _context6.a(2);
+        }
+      }, _callee6, null, [[0, 2]]);
+    }));
+    return function handleRestore(_x3) {
+      return _ref11.apply(this, arguments);
+    };
+  }();
+  var handlePermanentDelete = /*#__PURE__*/function () {
+    var _ref12 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(id) {
+      var _t7;
+      return _regenerator().w(function (_context7) {
+        while (1) switch (_context7.p = _context7.n) {
+          case 0:
+            if (confirm("Are you sure? This will permanently delete the book and its image.")) {
+              _context7.n = 1;
+              break;
+            }
+            return _context7.a(2);
+          case 1:
+            _context7.p = 1;
+            _context7.n = 2;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default()["delete"]("/api/books/".concat(id, "/force-delete"));
+          case 2:
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Book permanently deleted");
+            fetchBooks();
+            _context7.n = 4;
+            break;
+          case 3:
+            _context7.p = 3;
+            _t7 = _context7.v;
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to delete book");
+          case 4:
+            return _context7.a(2);
+        }
+      }, _callee7, null, [[1, 3]]);
+    }));
+    return function handlePermanentDelete(_x4) {
+      return _ref12.apply(this, arguments);
+    };
+  }();
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "space-y-6 animate-in slide-in-from-bottom-4 duration-500",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex items-center justify-between",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          className: "text-2xl font-display font-bold text-slate-800",
+          children: viewMode === "active" ? "Book Inventory" : "Archived Books"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm font-medium",
+          children: viewMode === "active" ? "Manage and list books for sale" : "Review and manage archived listings"
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex items-center gap-3",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          onClick: function onClick() {
+            return setViewMode(viewMode === "active" ? "archived" : "active");
+          },
+          className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-10 px-4 rounded-xl text-xs font-bold flex items-center gap-2 transition-all border", viewMode === "archived" ? "bg-amber-50 border-amber-200 text-amber-600 shadow-sm" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"),
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_31__["default"], {
+            className: "h-4 w-4"
+          }), viewMode === "active" ? "View Archive" : "Back to Inventory"]
+        }), viewMode === "active" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          onClick: onAddClick,
+          className: "h-10 px-4 rounded-xl bg-[#E64A8D] text-white text-xs font-bold flex items-center gap-2 hover:bg-[#D43D7B] transition-all",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_27__["default"], {
+            className: "h-4 w-4"
+          }), "Sell a New Book"]
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "p-4 border-b border-slate-100 bg-slate-50/50 flex items-center gap-4",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "relative flex-1 max-w-md",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_32__["default"], {
+            className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+            value: q,
+            onChange: function onChange(e) {
+              return setQ(e.target.value);
+            },
+            placeholder: "Filter by title, author, or genre...",
+            className: "w-full h-10 pl-11 pr-4 rounded-lg bg-white border border-slate-200 outline-none text-sm font-medium focus:ring-2 ring-[#4A90B3]/10"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex gap-2",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+            value: genreFilter,
+            onChange: function onChange(e) {
+              return setGenreFilter(e.target.value);
+            },
+            className: "h-10 px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 outline-none hover:bg-slate-50 transition-colors cursor-pointer",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              value: "All",
+              children: "All Genres"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              children: "Bedtime Stories"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              children: "Adventure"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              children: "Educational"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              children: "Nature"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              children: "Fantasy"
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+            onClick: handleExportCSV,
+            className: "h-10 px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors",
+            children: "Export CSV"
+          })]
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "overflow-x-auto",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("table", {
+          className: "w-full text-sm",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("thead", {
+            className: "bg-slate-50 border-b border-slate-200",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+              className: "text-left text-[10px] uppercase tracking-widest text-slate-400 font-bold",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4",
+                children: "Product Details"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4",
+                children: "Genre"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4 text-right",
+                children: "Price"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4 text-center",
+                children: "Stock"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4",
+                children: "Status"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4 text-right",
+                children: "Actions"
+              })]
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tbody", {
+            className: "divide-y divide-slate-100",
+            children: loading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("td", {
+                colSpan: 6,
+                className: "px-6 py-20 text-center text-slate-400 italic",
+                children: ["Loading ", viewMode, "..."]
+              })
+            }) : books.length > 0 ? books.map(function (b) {
+              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+                className: "hover:bg-slate-50 transition-colors group",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "flex items-center gap-4",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                      className: "w-10 h-12 rounded-md bg-slate-100 overflow-hidden shadow-sm group-hover:scale-105 transition-transform",
+                      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                        src: b.image_path,
+                        alt: "",
+                        className: "w-full h-full object-cover"
+                      })
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                        className: "font-bold text-slate-800 leading-tight",
+                        children: b.title
+                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                        className: "text-[10px] font-bold text-slate-400 mt-0.5 uppercase",
+                        children: ["ID: ", b.id]
+                      })]
+                    })]
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                    className: "px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-tight",
+                    children: b.genre
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4 text-right font-bold text-slate-700",
+                  children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(b.price)
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4 text-center font-medium text-slate-600",
+                  children: b.stock_quantity
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4",
+                  children: viewMode === "active" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "flex items-center gap-2",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-1.5 h-1.5 rounded-full", b.stock_quantity > 10 ? "bg-emerald-500" : "bg-rose-500")
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("text-[10px] font-bold uppercase tracking-tight", b.stock_quantity > 10 ? "text-emerald-600" : "text-rose-600"),
+                      children: b.stock_quantity > 10 ? "Available" : "Critical"
+                    })]
+                  }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                    className: "px-2.5 py-1 rounded-md bg-rose-50 text-rose-600 text-[10px] font-bold uppercase tracking-tight",
+                    children: "Archived"
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4 text-right",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                    className: "flex items-center justify-end gap-2",
+                    children: viewMode === "active" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                        onClick: function onClick() {
+                          return onEditClick(b);
+                        },
+                        className: "w-8 h-8 rounded-lg bg-[#4A90B3]/10 text-[#4A90B3] hover:bg-[#4A90B3] hover:text-white transition-all grid place-items-center",
+                        title: "Edit Book",
+                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_33__["default"], {
+                          className: "h-3.5 w-3.5"
+                        })
+                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                        onClick: function onClick() {
+                          return handleArchive(b.id);
+                        },
+                        className: "w-8 h-8 rounded-lg bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white transition-all grid place-items-center",
+                        title: "Archive Book",
+                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_31__["default"], {
+                          className: "h-3.5 w-3.5"
+                        })
+                      })]
+                    }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                        onClick: function onClick() {
+                          return handleRestore(b.id);
+                        },
+                        className: "w-8 h-8 rounded-lg bg-emerald-50 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-all grid place-items-center",
+                        title: "Restore Book",
+                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_34__["default"], {
+                          className: "h-3.5 w-3.5"
+                        })
+                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                        onClick: function onClick() {
+                          return handlePermanentDelete(b.id);
+                        },
+                        className: "w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-rose-600 hover:text-white transition-all grid place-items-center",
+                        title: "Permanent Delete",
+                        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_35__["default"], {
+                          className: "h-3.5 w-3.5"
+                        })
+                      })]
+                    })
+                  })
+                })]
+              }, b.id);
+            }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("td", {
+                colSpan: 6,
+                className: "px-6 py-20 text-center text-slate-400 italic",
+                children: ["No ", viewMode, " books found"]
+              })
+            })
+          })]
+        })
+      })]
+    })]
+  });
+}
+var ORDERS = [];
+function Orders(_ref13) {
+  var _ref13$refreshKey = _ref13.refreshKey,
+    refreshKey = _ref13$refreshKey === void 0 ? 0 : _ref13$refreshKey,
+    onDataChanged = _ref13.onDataChanged;
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
+    _useState30 = _slicedToArray(_useState29, 2),
+    orders = _useState30[0],
+    setOrders = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
+    _useState32 = _slicedToArray(_useState31, 2),
+    loading = _useState32[0],
+    setLoading = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
+    _useState34 = _slicedToArray(_useState33, 2),
+    search = _useState34[0],
+    setSearch = _useState34[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("All"),
+    _useState36 = _slicedToArray(_useState35, 2),
+    statusFilter = _useState36[0],
+    setStatusFilter = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
+    _useState38 = _slicedToArray(_useState37, 2),
+    actionMenu = _useState38[0],
+    setActionMenu = _useState38[1];
+  var fetchOrders = /*#__PURE__*/function () {
+    var _ref14 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
+      var response, _t8;
+      return _regenerator().w(function (_context8) {
+        while (1) switch (_context8.p = _context8.n) {
+          case 0:
+            setLoading(true);
+            _context8.p = 1;
+            _context8.n = 2;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/orders', {
+              params: {
+                search: search,
+                status: statusFilter
+              }
+            });
+          case 2:
+            response = _context8.v;
+            setOrders(response.data.data);
+            _context8.n = 4;
+            break;
+          case 3:
+            _context8.p = 3;
+            _t8 = _context8.v;
+            console.error("Failed to fetch orders", _t8);
+          case 4:
+            _context8.p = 4;
+            setLoading(false);
+            return _context8.f(4);
+          case 5:
+            return _context8.a(2);
+        }
+      }, _callee8, null, [[1, 3, 4, 5]]);
+    }));
+    return function fetchOrders() {
+      return _ref14.apply(this, arguments);
+    };
+  }();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    fetchOrders();
+  }, [search, statusFilter, refreshKey]);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    setActionMenu(null);
+  }, [search, statusFilter, refreshKey]);
+  var openActionMenu = function openActionMenu(order, button) {
+    var rect = button.getBoundingClientRect();
+    var menuWidth = 224;
+    setActionMenu(function (prev) {
+      var _prev$order;
+      return (prev === null || prev === void 0 || (_prev$order = prev.order) === null || _prev$order === void 0 ? void 0 : _prev$order.id) === order.id ? null : {
+        order: order,
+        top: rect.bottom + 8,
+        left: Math.max(16, rect.right - menuWidth)
+      };
+    });
+  };
+  var updateStatus = /*#__PURE__*/function () {
+    var _ref15 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(id, status) {
+      var _t9;
+      return _regenerator().w(function (_context9) {
+        while (1) switch (_context9.p = _context9.n) {
+          case 0:
+            _context9.p = 0;
+            setActionMenu(null);
+            _context9.n = 1;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().patch("/api/admin/orders/".concat(id, "/status"), {
+              status: status
+            });
+          case 1:
+            fetchOrders();
+            onDataChanged === null || onDataChanged === void 0 || onDataChanged();
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Order ".concat(id, " updated to ").concat(status));
+            _context9.n = 3;
+            break;
+          case 2:
+            _context9.p = 2;
+            _t9 = _context9.v;
+            alert("Failed to update status");
+          case 3:
+            return _context9.a(2);
+        }
+      }, _callee9, null, [[0, 2]]);
+    }));
+    return function updateStatus(_x5, _x6) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "space-y-6 animate-in slide-in-from-bottom-4 duration-500",
+    children: [actionMenu && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+        type: "button",
+        "aria-label": "Close actions",
+        className: "fixed inset-0 z-[80] cursor-default bg-transparent",
+        onClick: function onClick() {
+          return setActionMenu(null);
+        }
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "fixed w-56 bg-white rounded-[1.25rem] shadow-2xl border border-slate-100 py-3 z-[90] animate-in fade-in zoom-in-95 duration-150",
+        style: {
+          top: actionMenu.top,
+          left: actionMenu.left
+        },
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "px-5 pb-2 mb-2 border-b border-slate-50",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+            className: "text-[9px] font-black text-slate-300 uppercase tracking-[0.15em]",
+            children: "Dispatch Actions"
+          })
+        }), [{
+          label: "Mark as Pending",
+          val: "Pending",
+          color: "hover:text-amber-500"
+        }, {
+          label: "In Preparation",
+          val: "In Preparation",
+          color: "hover:text-indigo-500"
+        }, {
+          label: "Out for Delivery",
+          val: "Out for Delivery",
+          color: "hover:text-blue-500"
+        }, {
+          label: "Mark as Completed",
+          val: "Completed",
+          color: "hover:text-emerald-500"
+        }].map(function (action, idx) {
+          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+            onClick: function onClick() {
+              return updateStatus(actionMenu.order.id, action.val);
+            },
+            className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-full text-left px-5 py-2.5 text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition-colors", action.color),
+            children: action.label
+          }, idx);
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "h-px bg-slate-50 my-1"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+          className: "w-full text-left px-5 py-2.5 text-[11px] font-bold text-rose-500 hover:bg-rose-50 transition-colors",
+          onClick: function onClick() {
+            return updateStatus(actionMenu.order.id, "Cancelled");
+          },
+          children: "Cancel Order"
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex flex-col md:flex-row md:items-center justify-between gap-6",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
+          children: "Order Management"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm font-medium mt-1",
+          children: "Review and fulfill customer purchase requests"
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex items-center gap-3 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "relative",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_32__["default"], {
+            className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+            value: search,
+            onChange: function onChange(e) {
+              return setSearch(e.target.value);
+            },
+            placeholder: "Search by ID or Name...",
+            className: "h-11 pl-11 pr-4 w-64 rounded-xl bg-slate-50 border-transparent outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-2 ring-pink-50 transition-all"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "h-6 w-px bg-slate-200"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+          value: statusFilter,
+          onChange: function onChange(e) {
+            return setStatusFilter(e.target.value);
+          },
+          className: "h-11 px-4 pr-10 rounded-xl bg-transparent border-none outline-none text-xs font-black text-slate-500 uppercase tracking-widest cursor-pointer",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+            value: "All",
+            children: "All Orders"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+            children: "Pending"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+            children: "In Preparation"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+            children: "Out for Delivery"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+            children: "Completed"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+            children: "Cancelled"
+          })]
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "bg-white rounded-[2rem] border border-slate-200 overflow-hidden shadow-sm",
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "overflow-x-auto",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("table", {
+          className: "w-full text-sm text-left border-collapse",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("thead", {
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+              className: "bg-slate-50/50 border-b border-slate-100",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
+                children: "Transaction ID"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
+                children: "Customer"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
+                children: "Purchase Date"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
+                children: "Amount"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-center",
+                children: "Method"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]",
+                children: "Status"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-right",
+                children: "Actions"
+              })]
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tbody", {
+            className: "divide-y divide-slate-50",
+            children: loading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                colSpan: 7,
+                className: "px-8 py-32 text-center text-slate-400 font-bold animate-pulse",
+                children: "Synchronizing transactions..."
+              })
+            }) : orders.length > 0 ? orders.map(function (o) {
+              var _o$user, _o$user2, _o$user3, _actionMenu$order;
+              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+                className: "group hover:bg-slate-50/50 transition-all duration-300",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-8 py-6",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+                    className: "font-mono text-xs font-bold text-[#4A90B3] bg-blue-50/50 px-2.5 py-1 rounded-lg",
+                    children: ["#LR-", o.id.toString().padStart(6, '0')]
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-6",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "flex items-center gap-3",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                      className: "w-9 h-9 rounded-full bg-slate-100 grid place-items-center font-black text-slate-400 text-[10px] uppercase",
+                      children: ((_o$user = o.user) === null || _o$user === void 0 || (_o$user = _o$user.name) === null || _o$user === void 0 ? void 0 : _o$user.substring(0, 1)) || "G"
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                        className: "font-bold text-slate-800 leading-none",
+                        children: ((_o$user2 = o.user) === null || _o$user2 === void 0 ? void 0 : _o$user2.name) || "Guest Customer"
+                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                        className: "text-[10px] text-slate-400 font-bold mt-1 uppercase tracking-tight",
+                        children: (_o$user3 = o.user) === null || _o$user3 === void 0 ? void 0 : _o$user3.email
+                      })]
+                    })]
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-6 text-xs font-bold text-slate-500",
+                  children: new Date(o.created_at).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-6 font-bold text-slate-900",
+                  children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(o.total)
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-6 text-center",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                    className: "text-[9px] font-black text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100 uppercase",
+                    children: o.payment_method
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-6",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatusBadge, {
+                    status: o.status
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-8 py-6 text-right",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                    type: "button",
+                    onClick: function onClick(event) {
+                      return openActionMenu(o, event.currentTarget);
+                    },
+                    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-9 h-9 rounded-xl inline-flex items-center justify-center transition-all", (actionMenu === null || actionMenu === void 0 || (_actionMenu$order = actionMenu.order) === null || _actionMenu$order === void 0 ? void 0 : _actionMenu$order.id) === o.id ? "text-[#E64A8D] bg-pink-50" : "text-slate-300 hover:text-[#E64A8D] hover:bg-pink-50"),
+                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_36__["default"], {
+                      className: "h-5 w-5"
+                    })
+                  })
+                })]
+              }, o.id);
+            }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                colSpan: 7,
+                className: "px-8 py-32 text-center",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "flex flex-col items-center gap-4",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                    className: "w-20 h-20 rounded-[2rem] bg-slate-50 grid place-items-center text-slate-200",
+                    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                      className: "h-10 w-10"
+                    })
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "space-y-1",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                      className: "text-slate-800 font-bold",
+                      children: "No Records Found"
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                      className: "text-slate-400 text-sm",
+                      children: "We couldn't find any orders matching your filters."
+                    })]
+                  })]
+                })
+              })
+            })
+          })]
+        })
+      })
+    })]
+  });
+}
+function StatusBadge(_ref16) {
+  var status = _ref16.status;
+  var styles = {
+    "Pending": "bg-amber-50 text-amber-600 border-amber-100",
+    "Order Confirmed": "bg-amber-50 text-amber-600 border-amber-100",
+    "Confirmed": "bg-sky-50 text-sky-600 border-sky-100",
+    "Packed": "bg-purple-50 text-purple-600 border-purple-100",
+    "Shipped": "bg-cyan-50 text-cyan-600 border-cyan-100",
+    "In Transit": "bg-blue-50 text-blue-600 border-blue-100",
+    "In Preparation": "bg-indigo-50 text-indigo-600 border-indigo-100",
+    "Out for Delivery": "bg-blue-50 text-blue-600 border-blue-100",
+    "Delivered": "bg-emerald-50 text-emerald-600 border-emerald-100",
+    "Completed": "bg-emerald-50 text-emerald-600 border-emerald-100",
+    "Cancelled": "bg-rose-50 text-rose-600 border-rose-100"
+  };
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider border", styles[status] || "bg-slate-50 text-slate-500 border-slate-100"),
+    children: status
+  });
+}
+function Customers() {
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
+    _useState40 = _slicedToArray(_useState39, 2),
+    customers = _useState40[0],
+    setCustomers = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
+    _useState42 = _slicedToArray(_useState41, 2),
+    loading = _useState42[0],
+    setLoading = _useState42[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    var fetchCustomers = /*#__PURE__*/function () {
+      var _ref17 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
+        var response, _t0;
+        return _regenerator().w(function (_context0) {
+          while (1) switch (_context0.p = _context0.n) {
+            case 0:
+              _context0.p = 0;
+              _context0.n = 1;
+              return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/customers');
+            case 1:
+              response = _context0.v;
+              setCustomers(response.data.data);
+              _context0.n = 3;
+              break;
+            case 2:
+              _context0.p = 2;
+              _t0 = _context0.v;
+              console.error("Failed to fetch customers", _t0);
+            case 3:
+              _context0.p = 3;
+              setLoading(false);
+              return _context0.f(3);
+            case 4:
+              return _context0.a(2);
+          }
+        }, _callee0, null, [[0, 2, 3, 4]]);
+      }));
+      return function fetchCustomers() {
+        return _ref17.apply(this, arguments);
+      };
+    }();
+    fetchCustomers();
+  }, []);
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "space-y-6 animate-in slide-in-from-bottom-4 duration-500",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+        className: "text-2xl font-display font-bold text-slate-800",
+        children: "Customer Management"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+        className: "text-slate-500 text-sm font-medium",
+        children: "View and manage registered shoppers"
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm",
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "overflow-x-auto",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("table", {
+          className: "w-full text-sm text-left",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("thead", {
+            className: "bg-slate-50 border-b border-slate-200",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+              className: "text-[10px] uppercase tracking-widest text-slate-400 font-bold",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4",
+                children: "Shopper"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4",
+                children: "Contact Info"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4",
+                children: "Address"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4",
+                children: "Joined Date"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("th", {
+                className: "px-6 py-4 text-right",
+                children: "Actions"
+              })]
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tbody", {
+            className: "divide-y divide-slate-100",
+            children: loading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                colSpan: 5,
+                className: "px-6 py-20 text-center text-slate-400",
+                children: "Loading customers..."
+              })
+            }) : customers.length > 0 ? customers.map(function (c) {
+              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+                className: "hover:bg-slate-50 transition-colors",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "flex items-center gap-3",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                      className: "w-8 h-8 rounded-full bg-[#4A90B3]/10 text-[#4A90B3] grid place-items-center font-bold text-xs uppercase",
+                      children: c.name.substring(0, 1)
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                      className: "font-bold text-slate-800",
+                      children: c.name
+                    })]
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("td", {
+                  className: "px-6 py-4",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-slate-600 font-medium",
+                    children: c.email
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-[10px] text-slate-400 font-bold uppercase",
+                    children: c.phone || "No Phone"
+                  })]
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4 text-slate-500 font-medium",
+                  children: c.address || "No Address Provided"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4 text-slate-400 font-bold text-[10px] uppercase",
+                  children: new Date(c.created_at).toLocaleDateString()
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                  className: "px-6 py-4 text-right",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                    className: "text-[10px] font-bold text-[#4A90B3] hover:underline uppercase",
+                    children: "Details"
+                  })
+                })]
+              }, c.id);
+            }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", {
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", {
+                colSpan: 5,
+                className: "px-6 py-20 text-center text-slate-400 font-bold italic",
+                children: "No customers registered yet"
+              })
+            })
+          })]
+        })
+      })
+    })]
+  });
+}
+function TrackingAdmin(_ref18) {
+  var _selectedOrder$delive, _selectedOrder$delive2, _selectedOrder$delive3;
+  var _ref18$refreshKey = _ref18.refreshKey,
+    refreshKey = _ref18$refreshKey === void 0 ? 0 : _ref18$refreshKey,
+    onDataChanged = _ref18.onDataChanged;
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
+    _useState44 = _slicedToArray(_useState43, 2),
+    orders = _useState44[0],
+    setOrders = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
+    _useState46 = _slicedToArray(_useState45, 2),
+    selectedOrder = _useState46[0],
+    setSelectedOrder = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
+    _useState48 = _slicedToArray(_useState47, 2),
+    loading = _useState48[0],
+    setLoading = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0),
+    _useState50 = _slicedToArray(_useState49, 2),
+    stage = _useState50[0],
+    setStage = _useState50[1];
+  var stages = [{
+    label: "Pending",
+    icon: lucide_react__WEBPACK_IMPORTED_MODULE_37__["default"],
+    status: "Pending"
+  }, {
+    label: "Packed",
+    icon: lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"],
+    status: "Packed"
+  }, {
+    label: "Shipped",
+    icon: lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"],
+    status: "Shipped"
+  }, {
+    label: "In Transit",
+    icon: lucide_react__WEBPACK_IMPORTED_MODULE_38__["default"],
+    status: "In Transit"
+  }, {
+    label: "Out for Delivery",
+    icon: lucide_react__WEBPACK_IMPORTED_MODULE_39__["default"],
+    status: "Out for Delivery"
+  }, {
+    label: "Delivered",
+    icon: lucide_react__WEBPACK_IMPORTED_MODULE_40__["default"],
+    status: "Completed"
+  }];
+  var fetchOrders = /*#__PURE__*/function () {
+    var _ref19 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
+      var res, freshOrders, orderToSelect, _t1;
+      return _regenerator().w(function (_context1) {
+        while (1) switch (_context1.p = _context1.n) {
+          case 0:
+            _context1.p = 0;
+            _context1.n = 1;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().get('/api/admin/orders');
+          case 1:
+            res = _context1.v;
+            freshOrders = res.data.data || [];
+            setOrders(freshOrders);
+            if (freshOrders.length > 0) {
+              orderToSelect = selectedOrder ? freshOrders.find(function (order) {
+                return order.id === selectedOrder.id;
+              }) || freshOrders[0] : freshOrders[0];
+              handleSelectOrder(orderToSelect);
+            } else {
+              setSelectedOrder(null);
+            }
+            _context1.n = 3;
+            break;
+          case 2:
+            _context1.p = 2;
+            _t1 = _context1.v;
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to fetch orders");
+          case 3:
+            _context1.p = 3;
+            setLoading(false);
+            return _context1.f(3);
+          case 4:
+            return _context1.a(2);
+        }
+      }, _callee1, null, [[0, 2, 3, 4]]);
+    }));
+    return function fetchOrders() {
+      return _ref19.apply(this, arguments);
+    };
+  }();
+  var handleSelectOrder = /*#__PURE__*/function () {
+    var _ref20 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(order) {
+      var res, currentStage, _t10;
+      return _regenerator().w(function (_context10) {
+        while (1) switch (_context10.p = _context10.n) {
+          case 0:
+            _context10.p = 0;
+            _context10.n = 1;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().get("/api/orders/".concat(order.id));
+          case 1:
+            res = _context10.v;
+            setSelectedOrder(res.data);
+            currentStage = stages.findIndex(function (s) {
+              return s.status === res.data.status;
+            });
+            setStage(currentStage !== -1 ? currentStage : 0);
+            _context10.n = 3;
+            break;
+          case 2:
+            _context10.p = 2;
+            _t10 = _context10.v;
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to load order details");
+          case 3:
+            return _context10.a(2);
+        }
+      }, _callee10, null, [[0, 2]]);
+    }));
+    return function handleSelectOrder(_x7) {
+      return _ref20.apply(this, arguments);
+    };
+  }();
+  var handleSyncStatus = /*#__PURE__*/function () {
+    var _ref21 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
+      var newStatus, _t11;
+      return _regenerator().w(function (_context11) {
+        while (1) switch (_context11.p = _context11.n) {
+          case 0:
+            if (selectedOrder) {
+              _context11.n = 1;
+              break;
+            }
+            return _context11.a(2);
+          case 1:
+            newStatus = stages[stage].status;
+            _context11.p = 2;
+            _context11.n = 3;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().patch("/api/admin/orders/".concat(selectedOrder.id, "/status"), {
+              status: newStatus
+            });
+          case 3:
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Order ".concat(selectedOrder.id, " updated to ").concat(newStatus));
+            fetchOrders();
+            onDataChanged === null || onDataChanged === void 0 || onDataChanged();
+            _context11.n = 5;
+            break;
+          case 4:
+            _context11.p = 4;
+            _t11 = _context11.v;
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to sync tracking status");
+          case 5:
+            return _context11.a(2);
+        }
+      }, _callee11, null, [[2, 4]]);
+    }));
+    return function handleSyncStatus() {
+      return _ref21.apply(this, arguments);
+    };
+  }();
+  var handlePrintWaybill = function handlePrintWaybill() {
+    if (!selectedOrder) {
+      sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Please select an order first");
+      return;
+    }
+    window.print();
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    fetchOrders();
+  }, [refreshKey]);
+  if (loading) return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "h-96 flex flex-col items-center justify-center gap-4 animate-pulse",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "w-12 h-12 rounded-full bg-slate-100 grid place-items-center text-slate-300",
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_38__["default"], {
+        className: "h-6 w-6"
+      })
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+      className: "text-xs font-bold text-slate-400 uppercase tracking-widest",
+      children: "Initialising Logistics Node..."
+    })]
+  });
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "space-y-8 animate-in fade-in duration-700",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex items-center justify-between",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
+          children: "Dispatch & Logistics"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm font-medium mt-1",
+          children: "Real-time delivery tracking and courier management"
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex gap-4",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+          className: "h-11 px-6 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 outline-none focus:ring-4 ring-pink-50 transition-all",
+          onChange: function onChange(e) {
+            var order = orders.find(function (o) {
+              return o.id.toString() === e.target.value;
+            });
+            if (order) handleSelectOrder(order);
+          },
+          value: (selectedOrder === null || selectedOrder === void 0 ? void 0 : selectedOrder.id) || "",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+            value: "",
+            disabled: true,
+            children: "Select Order to Track"
+          }), orders.map(function (o) {
+            var _o$user4;
+            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("option", {
+              value: o.id,
+              children: ["Order #", o.id, " \u2014 ", (_o$user4 = o.user) === null || _o$user4 === void 0 ? void 0 : _o$user4.name]
+            }, o.id);
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+          onClick: handlePrintWaybill,
+          className: "h-11 px-6 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors",
+          children: "Print Waybill"
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid lg:grid-cols-3 gap-8",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "lg:col-span-2 space-y-8",
+        children: selectedOrder ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "bg-white rounded-[2.5rem] p-1 border border-slate-100 shadow-soft overflow-hidden",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "bg-slate-50/50 p-8 flex items-center gap-6",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-16 h-16 rounded-2xl bg-white shadow-sm border border-slate-100 grid place-items-center text-[#E64A8D]",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                className: "h-8 w-8"
+              })
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex-1",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "flex items-center gap-3 mb-1",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+                  className: "px-2 py-0.5 rounded-md bg-pink-100 text-[#E64A8D] text-[10px] font-black uppercase tracking-wider",
+                  children: ["LR-", selectedOrder.id]
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                  className: "w-1 h-1 rounded-full bg-slate-300"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                  className: "text-xs font-bold text-slate-400",
+                  children: selectedOrder.payment_method
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("h3", {
+                className: "text-xl font-bold text-slate-800",
+                children: [(_selectedOrder$delive = selectedOrder.delivery_info) === null || _selectedOrder$delive === void 0 ? void 0 : _selectedOrder$delive.full_name, " \xB7 ", (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(selectedOrder.total)]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-sm font-medium text-slate-500 truncate max-w-md",
+                children: (_selectedOrder$delive2 = selectedOrder.delivery_info) === null || _selectedOrder$delive2 === void 0 ? void 0 : _selectedOrder$delive2.address
+              })]
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "p-10",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center justify-between mb-10",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
+                className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em]",
+                children: "Update Dispatch Stage"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+                className: "text-[10px] font-bold text-[#E64A8D] bg-pink-50 px-2 py-1 rounded-md uppercase",
+                children: ["Current: ", selectedOrder.status]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "relative mb-16",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "absolute top-5 left-0 right-0 h-1 bg-slate-100 -translate-y-1/2 z-0 rounded-full overflow-hidden",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                  className: "h-full bg-gradient-to-r from-[#E64A8D] to-[#FFB7D6] transition-all duration-1000 ease-out",
+                  style: {
+                    width: "".concat(stage / (stages.length - 1) * 100, "%")
+                  }
+                })
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "flex justify-between relative z-10",
+                children: stages.map(function (s, i) {
+                  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+                    onClick: function onClick() {
+                      return setStage(i);
+                    },
+                    className: "flex flex-col items-center gap-4 group",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("w-10 h-10 rounded-xl grid place-items-center transition-all duration-500", i <= stage ? "bg-[#E64A8D] text-white shadow-lift" : "bg-white border-2 border-slate-100 text-slate-300 group-hover:border-pink-200"),
+                      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(s.icon, {
+                        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-5 w-5", i <= stage ? "animate-in zoom-in" : "")
+                      })
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("text-[9px] font-black uppercase tracking-widest transition-colors", i <= stage ? "text-slate-800" : "text-slate-300 group-hover:text-slate-400"),
+                      children: s.label
+                    })]
+                  }, s.label);
+                })
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "grid sm:grid-cols-2 gap-8",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-3",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Current Location"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "relative",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_39__["default"], {
+                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                    placeholder: "e.g. Sorting Center, Hub Name",
+                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
+                  })]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-3",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Dispatch Note"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "relative",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"], {
+                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                    placeholder: "e.g. Package received at hub",
+                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
+                  })]
+                })]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+              onClick: handleSyncStatus,
+              className: "w-full mt-10 h-16 rounded-2xl bg-[#E64A8D] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center justify-center gap-3 group",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_38__["default"], {
+                className: "h-5 w-5 group-hover:rotate-12 transition-transform"
+              }), "Sync Tracking Updates"]
+            })]
+          })]
+        }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "bg-white rounded-[2.5rem] h-96 border border-dashed border-slate-200 grid place-items-center text-center p-12",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "space-y-4",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-16 h-16 rounded-full bg-slate-50 grid place-items-center text-slate-300 mx-auto",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"], {
+                className: "h-8 w-8"
+              })
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+              className: "font-bold text-slate-400",
+              children: "No Orders Available for Dispatch"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-xs text-slate-400 max-w-xs mx-auto",
+              children: "Please wait for new customer orders or check your inventory management system."
+            })]
+          })
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "space-y-8",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-soft",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
+            className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-6",
+            children: "Assigned Courier"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-12 h-12 rounded-xl bg-white shadow-sm border border-slate-100 grid place-items-center text-slate-600 font-bold uppercase",
+              children: "JD"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-sm font-bold text-slate-800",
+                children: "Juan Dela Cruz"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-xs font-medium text-slate-500",
+                children: "LR Delivery Partner"
+              })]
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "mt-6 space-y-3",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center justify-between text-xs",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "font-bold text-slate-400",
+                children: "Rider ID"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "font-mono font-bold text-slate-600",
+                children: "RID-99283"
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center justify-between text-xs",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "font-bold text-slate-400",
+                children: "Phone"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "font-bold text-slate-800",
+                children: "0912 345 6789"
+              })]
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "bg-white rounded-[2.5rem] h-80 relative overflow-hidden border border-slate-100 shadow-soft",
+          children: [selectedOrder !== null && selectedOrder !== void 0 && (_selectedOrder$delive3 = selectedOrder.delivery_info) !== null && _selectedOrder$delive3 !== void 0 && _selectedOrder$delive3.latitude ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_leaflet__WEBPACK_IMPORTED_MODULE_41__.MapContainer, {
+            center: [selectedOrder.delivery_info.latitude, selectedOrder.delivery_info.longitude],
+            zoom: 14,
+            className: "h-full w-full z-0",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_42__.TileLayer, {
+              url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+              attribution: "\xA9 <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_43__.Marker, {
+              position: [selectedOrder.delivery_info.latitude, selectedOrder.delivery_info.longitude],
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_44__.Popup, {
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "p-1",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-[10px] font-black text-[#E64A8D] uppercase mb-1",
+                    children: "Customer Location"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-xs font-bold text-slate-800",
+                    children: selectedOrder.delivery_info.full_name
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-[9px] text-slate-500 mt-1 leading-tight",
+                    children: selectedOrder.delivery_info.address
+                  })]
+                })
+              })
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(RecenterMap, {
+              lat: selectedOrder.delivery_info.latitude,
+              lng: selectedOrder.delivery_info.longitude
+            })]
+          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "absolute inset-0 bg-slate-100 flex flex-col items-center justify-center p-8 text-center gap-4",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-12 h-12 rounded-full bg-white shadow-sm grid place-items-center text-slate-300",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_39__["default"], {
+                className: "h-6 w-6"
+              })
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-xs font-bold text-slate-400 italic",
+              children: "Tracking node offline. Waiting for customer location telemetry..."
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/90 backdrop-blur-md shadow-soft z-10 border border-white",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
+              children: "Active Hub"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-xs font-bold text-slate-800",
+              children: "LittleReads Fulfillment Hub"
+            })]
+          })]
+        })]
+      })]
+    })]
+  });
+}
+function RecenterMap(_ref22) {
+  var lat = _ref22.lat,
+    lng = _ref22.lng;
+  var map = (0,react_leaflet__WEBPACK_IMPORTED_MODULE_45__.useMap)();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    map.setView([lat, lng], 14);
+  }, [lat, lng]);
+  return null;
+}
+function Reports(_ref23) {
+  var data = _ref23.data,
+    range = _ref23.range,
+    onRangeChange = _ref23.onRangeChange;
+  var reports = (data === null || data === void 0 ? void 0 : data.reports) || {
+    monthly_profit: 0,
+    units_dispatched: 0,
+    avg_ticket: 0,
+    ltv_ratio: "0.0x",
+    categories: []
+  };
+  var weeklyRevenue = (data === null || data === void 0 ? void 0 : data.weekly_revenue) || [];
+  var handleExportCSV = function handleExportCSV() {
+    var rows = [["LittleReads Analytics Report"], ["Range", range.toUpperCase()], ["Generated at", new Date().toLocaleString()], [], ["Metric", "Value"], ["Net Profit", reports.monthly_profit], ["Units Dispatched", reports.units_dispatched], ["Average Ticket", reports.avg_ticket], ["LTV Ratio", reports.ltv_ratio], [], ["Category Performance"], ["Genre", "Units Sold", "Revenue"]];
+    reports.categories.forEach(function (c) {
+      rows.push([c.name, c.sales, c.revenue]);
+    });
+    var csvString = rows.map(function (row) {
+      return row.join(",");
+    }).join("\n");
+    var blob = new Blob([csvString], {
+      type: 'text/csv;charset=utf-8;'
+    });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", "LittleReads_Report_".concat(range, "_").concat(new Date().toISOString().split('T')[0], ".csv"));
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("CSV Report exported successfully!");
+  };
+  var handleGeneratePDF = function handleGeneratePDF() {
+    sonner__WEBPACK_IMPORTED_MODULE_6__.toast.info("Preparing print view...");
+    setTimeout(function () {
+      window.print();
+    }, 500);
+  };
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "space-y-8 animate-in fade-in duration-700",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex flex-col lg:flex-row lg:items-center justify-between gap-6",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex items-center gap-2 mb-1",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"], {
+            className: "h-5 w-5 text-[#E64A8D]"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+            className: "text-[10px] font-black text-[#E64A8D] uppercase tracking-[0.3em]",
+            children: "Executive Summary"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          className: "text-4xl font-display font-bold text-slate-900 tracking-tight",
+          children: "Business Intelligence"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm font-medium",
+          children: "Strategic insights and fiscal performance monitoring"
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "flex flex-wrap items-center gap-3",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "relative group",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+            value: range,
+            onChange: function onChange(e) {
+              return onRangeChange(e.target.value);
+            },
+            className: "h-12 pl-6 pr-12 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 outline-none focus:ring-4 ring-pink-50 focus:border-[#E64A8D] transition-all appearance-none cursor-pointer shadow-soft hover:shadow-md",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              value: "today",
+              children: "Today"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              value: "week",
+              children: "Last 7 Days"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              value: "month",
+              children: "Last 30 Days"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+              value: "year",
+              children: "Last Year"
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_23__["default"], {
+            className: "absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none group-hover:text-[#E64A8D] transition-colors"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          onClick: handleGeneratePDF,
+          className: "h-12 px-6 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all flex items-center gap-2",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_46__["default"], {
+            className: "h-4 w-4 text-[#E64A8D]"
+          }), "Fiscal Report"]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          onClick: handleExportCSV,
+          className: "h-12 px-6 rounded-2xl bg-[#E64A8D] text-white text-xs font-bold shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center gap-2",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"], {
+            className: "h-4 w-4"
+          }), "Export Intelligence"]
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
+        label: "Net Profit",
+        value: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(reports.monthly_profit),
+        change: "+18.4%",
+        trend: "up",
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"],
+        description: "Monthly reconciled profit"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
+        label: "Inventory Velocity",
+        value: reports.units_dispatched,
+        change: "+11.0%",
+        trend: "up",
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"],
+        description: "Units dispatched this month"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
+        label: "Avg. Transaction",
+        value: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(reports.avg_ticket),
+        change: "+4.2%",
+        trend: "up",
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"],
+        description: "Average basket value"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(StatCard, {
+        label: "LTV Index",
+        value: reports.ltv_ratio,
+        change: "+6.5%",
+        trend: "up",
+        icon: lucide_react__WEBPACK_IMPORTED_MODULE_15__["default"],
+        description: "Lifetime value multiplier"
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid lg:grid-cols-3 gap-8",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "lg:col-span-2 bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-soft",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex items-center justify-between mb-10",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+              className: "text-xl font-display font-bold text-slate-800",
+              children: "Revenue Trajectory"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-slate-400 text-sm font-medium mt-1",
+              children: "Rolling 7-day fiscal performance"
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "flex items-center gap-4",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center gap-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "w-3 h-3 rounded-full bg-[#E64A8D]"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
+                children: "Revenue"
+              })]
+            })
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "h-[300px] w-full",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_47__.ResponsiveContainer, {
+            width: "100%",
+            height: "100%",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(recharts__WEBPACK_IMPORTED_MODULE_48__.AreaChart, {
+              data: weeklyRevenue,
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("defs", {
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("linearGradient", {
+                  id: "colorRev",
+                  x1: "0",
+                  y1: "0",
+                  x2: "0",
+                  y2: "1",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
+                    offset: "5%",
+                    stopColor: "#E64A8D",
+                    stopOpacity: 0.1
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
+                    offset: "95%",
+                    stopColor: "#E64A8D",
+                    stopOpacity: 0
+                  })]
+                })
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_49__.CartesianGrid, {
+                strokeDasharray: "3 3",
+                vertical: false,
+                stroke: "#F1F5F9"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_50__.XAxis, {
+                dataKey: "day",
+                axisLine: false,
+                tickLine: false,
+                tick: {
+                  fontSize: 10,
+                  fontWeight: 700,
+                  fill: '#94A3B8'
+                },
+                dy: 10
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_51__.YAxis, {
+                hide: true
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_52__.Tooltip, {
+                contentStyle: {
+                  borderRadius: '16px',
+                  border: 'none',
+                  boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
+                  fontSize: '12px',
+                  fontWeight: '700'
+                }
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(recharts__WEBPACK_IMPORTED_MODULE_53__.Area, {
+                type: "monotone",
+                dataKey: "revenue",
+                stroke: "#E64A8D",
+                strokeWidth: 4,
+                fillOpacity: 1,
+                fill: "url(#colorRev)"
+              })]
+            })
+          })
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "bg-slate-900 rounded-[2.5rem] p-10 text-white relative overflow-hidden flex flex-col justify-between",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "absolute top-0 right-0 p-10 opacity-10 pointer-events-none",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"], {
+            className: "w-48 h-48"
+          })
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "relative z-10",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+            className: "text-xl font-display font-bold mb-2",
+            children: "Market Share"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+            className: "text-slate-400 text-sm font-medium mb-8",
+            children: "Revenue distribution by genre"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "space-y-6",
+            children: reports.categories.slice(0, 4).map(function (c, i) {
+              var maxRevenue = Math.max.apply(Math, _toConsumableArray(reports.categories.map(function (cat) {
+                return cat.revenue;
+              })));
+              var pct = c.revenue / maxRevenue * 100;
+              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-2",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "flex justify-between items-end text-xs font-bold",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                    className: "text-slate-300",
+                    children: c.name
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+                    children: [Math.round(pct), "%"]
+                  })]
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                  className: "h-1.5 w-full bg-white/10 rounded-full overflow-hidden",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                    className: "h-full bg-[#E64A8D] rounded-full transition-all duration-1000",
+                    style: {
+                      width: "".concat(pct, "%")
+                    }
+                  })
+                })]
+              }, c.name);
+            })
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "relative z-10 pt-10 mt-10 border-t border-white/10",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex items-center justify-between",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1",
+                children: "Total Fiscal Volume"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-2xl font-bold",
+                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(reports.monthly_profit)
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-12 h-12 rounded-2xl bg-white/5 grid place-items-center",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"], {
+                className: "h-6 w-6 text-[#E64A8D]"
+              })
+            })]
+          })
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-soft",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "flex items-center justify-between mb-10",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+            className: "text-xl font-display font-bold text-slate-800",
+            children: "Vertical Performance"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+            className: "text-slate-400 text-sm font-medium mt-1",
+            children: "Detailed metric analysis per book category"
+          })]
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "grid md:grid-cols-2 lg:grid-cols-4 gap-8",
+        children: reports.categories.map(function (c) {
+          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-soft hover:-translate-y-1 transition-all cursor-default",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4",
+              children: c.name
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-1",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                className: "text-lg font-bold text-slate-800",
+                children: [c.sales, " Units"]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-xs font-bold text-[#E64A8D]",
+                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(c.revenue)
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "mt-6 flex items-center gap-1 text-[9px] font-black text-emerald-600 bg-emerald-50 w-fit px-2 py-0.5 rounded-md",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_28__["default"], {
+                className: "h-2.5 w-2.5"
+              }), "ACTIVE GROWTH"]
+            })]
+          }, c.name);
+        })
+      })]
+    })]
+  });
+}
+function StatCard(_ref24) {
+  var label = _ref24.label,
+    value = _ref24.value,
+    change = _ref24.change,
+    trend = _ref24.trend,
+    Icon = _ref24.icon,
+    description = _ref24.description;
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "bg-white rounded-[2rem] p-8 border border-slate-100 shadow-soft group hover:shadow-lift transition-all",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex items-start justify-between mb-6",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 grid place-items-center text-slate-400 group-hover:bg-[#E64A8D]/10 group-hover:text-[#E64A8D] group-hover:border-[#E64A8D]/20 transition-all",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Icon, {
+          className: "h-6 w-6"
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("flex items-center gap-1 text-[10px] font-black px-3 py-1 rounded-full border shadow-sm", trend === "up" ? "text-emerald-600 bg-emerald-50 border-emerald-100" : "text-rose-600 bg-rose-50 border-rose-100"),
+        children: [trend === "up" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_28__["default"], {
+          className: "h-3 w-3"
+        }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"], {
+          className: "h-3 w-3 rotate-180"
+        }), change]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+        className: "text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1",
+        children: label
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+        className: "text-3xl font-display font-bold text-slate-900 tracking-tight mb-2",
+        children: value
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+        className: "text-[10px] font-medium text-slate-400 leading-relaxed",
+        children: description
+      })]
+    })]
+  });
+}
+function Profile() {
+  var _useStore2 = (0,_lib_store__WEBPACK_IMPORTED_MODULE_4__.useStore)(),
+    user = _useStore2.user,
+    setUser = _useStore2.setUser;
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState52 = _slicedToArray(_useState51, 2),
+    isEditing = _useState52[0],
+    setIsEditing = _useState52[1];
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
+      name: (user === null || user === void 0 ? void 0 : user.name) || "",
+      email: (user === null || user === void 0 ? void 0 : user.email) || "",
+      current_password: "",
+      new_password: "",
+      new_password_confirmation: ""
+    }),
+    _useState54 = _slicedToArray(_useState53, 2),
+    formData = _useState54[0],
+    setFormData = _useState54[1];
+  var fileInputRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+  var handleImageUpload = /*#__PURE__*/function () {
+    var _ref25 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12(e) {
+      var _e$target$files2;
+      var file, formData, res, _t12;
+      return _regenerator().w(function (_context12) {
+        while (1) switch (_context12.p = _context12.n) {
+          case 0:
+            file = (_e$target$files2 = e.target.files) === null || _e$target$files2 === void 0 ? void 0 : _e$target$files2[0];
+            if (file) {
+              _context12.n = 1;
+              break;
+            }
+            return _context12.a(2);
+          case 1:
+            formData = new FormData();
+            formData.append('image', file);
+            _context12.p = 2;
+            _context12.n = 3;
+            return axios__WEBPACK_IMPORTED_MODULE_2___default().post('/api/user/profile-image', formData, {
+              headers: {
+                'Content-Type': 'multipart/form-data'
+              }
+            });
+          case 3:
+            res = _context12.v;
+            setUser(res.data.user);
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Profile image updated permanently!");
+            _context12.n = 5;
+            break;
+          case 4:
+            _context12.p = 4;
+            _t12 = _context12.v;
+            sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to upload image. Please try again.");
+          case 5:
+            return _context12.a(2);
+        }
+      }, _callee12, null, [[2, 4]]);
+    }));
+    return function handleImageUpload(_x8) {
+      return _ref25.apply(this, arguments);
+    };
+  }();
+  var handleUpdate = /*#__PURE__*/function () {
+    var _ref26 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(e) {
+      return _regenerator().w(function (_context13) {
+        while (1) switch (_context13.n) {
+          case 0:
+            e.preventDefault();
+            try {
+              if (user) {
+                setUser(_objectSpread(_objectSpread({}, user), {}, {
+                  name: formData.name,
+                  email: formData.email
+                }));
+              }
+              sonner__WEBPACK_IMPORTED_MODULE_6__.toast.success("Profile updated successfully!");
+              setIsEditing(false);
+            } catch (err) {
+              sonner__WEBPACK_IMPORTED_MODULE_6__.toast.error("Failed to update profile");
+            }
+          case 1:
+            return _context13.a(2);
+        }
+      }, _callee13);
+    }));
+    return function handleUpdate(_x9) {
+      return _ref26.apply(this, arguments);
+    };
+  }();
+  if (!user) return null;
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "space-y-8 animate-in fade-in duration-700",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "flex items-center justify-between",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
+          children: "Account Profile"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm font-medium mt-1",
+          children: "Manage your administrative credentials and preferences"
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+        onClick: function onClick() {
+          return setIsEditing(!isEditing);
+        },
+        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_5__.cn)("h-11 px-6 rounded-xl text-xs font-bold transition-all", isEditing ? "bg-slate-100 text-slate-600" : "bg-[#E64A8D] text-white shadow-soft hover:bg-[#D43D7B]"),
+        children: isEditing ? "Cancel Changes" : "Edit Profile"
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid lg:grid-cols-3 gap-8",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "lg:col-span-1 space-y-8",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-soft text-center space-y-6",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "relative w-32 h-32 mx-auto",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "w-full h-full rounded-full bg-slate-50 border-4 border-white shadow-md grid place-items-center text-4xl font-black text-slate-300 overflow-hidden",
+              children: user.profile_image ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                src: user.profile_image,
+                className: "w-full h-full object-cover",
+                alt: "Profile"
+              }) : user.name.charAt(0)
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+              type: "file",
+              ref: fileInputRef,
+              onChange: handleImageUpload,
+              className: "hidden",
+              accept: "image/*"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+              onClick: function onClick() {
+                var _fileInputRef$current;
+                return (_fileInputRef$current = fileInputRef.current) === null || _fileInputRef$current === void 0 ? void 0 : _fileInputRef$current.click();
+              },
+              className: "absolute bottom-0 right-0 w-10 h-10 rounded-full bg-[#4A90B3] text-white border-4 border-white shadow-lg grid place-items-center hover:scale-110 transition-transform",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_54__["default"], {
+                className: "h-4 w-4"
+              })
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+              className: "text-xl font-bold text-slate-800",
+              children: user.name
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-xs font-bold text-[#E64A8D] uppercase tracking-wider mt-1",
+              children: "System Administrator"
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "pt-4 grid grid-cols-2 gap-4",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "p-4 bg-slate-50 rounded-2xl",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1",
+                children: "Status"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-xs font-bold text-emerald-600",
+                children: "Active"
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "p-4 bg-slate-50 rounded-2xl",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1",
+                children: "Role"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "text-xs font-bold text-slate-600",
+                children: "Admin"
+              })]
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "bg-[#1E293B] rounded-[2.5rem] p-8 text-white space-y-6 relative overflow-hidden",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "absolute top-0 right-0 p-8 opacity-10 pointer-events-none",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_22__["default"], {
+              className: "w-32 h-32"
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
+            className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em]",
+            children: "Security Health"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "space-y-4 relative z-10",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center gap-3",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_37__["default"], {
+                className: "h-5 w-5 text-emerald-400"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "text-sm font-medium",
+                children: "2FA Enabled"
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center gap-3",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_37__["default"], {
+                className: "h-5 w-5 text-emerald-400"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "text-sm font-medium",
+                children: "Verified Identity"
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center gap-3 opacity-50",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_30__["default"], {
+                className: "h-5 w-5 text-amber-400"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "text-sm font-medium",
+                children: "Last Login: 2h ago"
+              })]
+            })]
+          })]
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "lg:col-span-2",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-soft",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
+            onSubmit: handleUpdate,
+            className: "space-y-10",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "grid md:grid-cols-2 gap-8",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-3",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Full Name"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "relative",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_24__["default"], {
+                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                    disabled: !isEditing,
+                    value: formData.name,
+                    onChange: function onChange(e) {
+                      return setFormData(_objectSpread(_objectSpread({}, formData), {}, {
+                        name: e.target.value
+                      }));
+                    },
+                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all disabled:opacity-60"
+                  })]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "space-y-3",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                  className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                  children: "Email Address"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "relative",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_55__["default"], {
+                    className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                    disabled: !isEditing,
+                    type: "email",
+                    value: formData.email,
+                    onChange: function onChange(e) {
+                      return setFormData(_objectSpread(_objectSpread({}, formData), {}, {
+                        email: e.target.value
+                      }));
+                    },
+                    className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all disabled:opacity-60"
+                  })]
+                })]
+              })]
+            }), isEditing && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-10 animate-in slide-in-from-top-4 duration-500",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                className: "h-px bg-slate-100 w-full"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h4", {
+                  className: "text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-8",
+                  children: "Update Password"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "grid md:grid-cols-2 gap-8",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "space-y-3",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                      className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                      children: "New Password"
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                      className: "relative",
+                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_56__["default"], {
+                        className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
+                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                        type: "password",
+                        className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
+                      })]
+                    })]
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "space-y-3",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                      className: "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1",
+                      children: "Confirm New Password"
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                      className: "relative",
+                      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_56__["default"], {
+                        className: "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]"
+                      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                        type: "password",
+                        className: "w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all"
+                      })]
+                    })]
+                  })]
+                })]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "pt-4 flex flex-col sm:flex-row gap-4",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "flex-1 p-6 bg-slate-50 rounded-[2rem] border border-slate-100 flex items-center gap-4",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                  className: "w-10 h-10 rounded-xl bg-white shadow-sm grid place-items-center text-slate-400",
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_46__["default"], {
+                    className: "h-5 w-5"
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-[10px] font-black text-slate-400 uppercase tracking-widest",
+                    children: "Account Created"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-sm font-bold text-slate-700",
+                    children: user.created_at ? new Intl.DateTimeFormat('en-US', {
+                      month: 'long',
+                      day: 'numeric',
+                      year: 'numeric'
+                    }).format(new Date(user.created_at)) : "N/A"
+                  })]
+                })]
+              }), isEditing && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                type: "submit",
+                className: "h-20 px-10 rounded-[2rem] bg-[#E64A8D] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center justify-center gap-3",
+                children: "Save Profile Changes"
+              })]
+            })]
+          })
+        })
+      })]
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/pages/auth/AuthPage.tsx":
+/*!**********************************************!*\
+  !*** ./resources/js/pages/auth/AuthPage.tsx ***!
+  \**********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Route": () => (/* binding */ Route)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../lib/store */ "./resources/js/lib/store.tsx");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-left.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/book-open.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/user.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/mail.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/lock.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-right.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var sonner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! sonner */ "./node_modules/sonner/dist/index.mjs");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+
+
+
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.createFileRoute)("/auth")({
+  head: function head() {
+    return {
+      meta: [{
+        title: "Join LittleReads"
+      }]
+    };
+  },
+  component: AuthPage
+});
+function AuthPage() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("login"),
+    _useState2 = _slicedToArray(_useState, 2),
+    mode = _useState2[0],
+    setMode = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_2__.useStore)(),
+    setUser = _useStore.setUser;
+  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.useNavigate)();
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
+      first_name: "",
+      last_name: "",
+      email: "",
+      password: "",
+      password_confirmation: ""
+    }),
+    _useState6 = _slicedToArray(_useState5, 2),
+    formData = _useState6[0],
+    setFormData = _useState6[1];
+  var handleChange = function handleChange(e) {
+    var _e$target = e.target,
+      name = _e$target.name,
+      value = _e$target.value;
+    setFormData(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, name, value));
+    });
+  };
+  var handleSubmit = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(e) {
+      var endpoint, payload, response, _error$response, _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            e.preventDefault();
+            if (!(mode === 'register' && formData.password !== formData.password_confirmation)) {
+              _context.n = 1;
+              break;
+            }
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error("Passwords do not match");
+            return _context.a(2);
+          case 1:
+            setLoading(true);
+            _context.p = 2;
+            endpoint = mode === "login" ? "/api/login" : "/api/register";
+            payload = mode === "login" ? {
+              email: formData.email,
+              password: formData.password
+            } : {
+              name: "".concat(formData.first_name, " ").concat(formData.last_name),
+              email: formData.email,
+              password: formData.password
+            };
+            _context.n = 3;
+            return axios__WEBPACK_IMPORTED_MODULE_3___default().post(endpoint, payload);
+          case 3:
+            response = _context.v;
+            if (response.data.user) {
+              setUser(_objectSpread(_objectSpread({}, response.data.user), {}, {
+                token: response.data.token
+              }));
+              if (response.data.user.role === "admin") {
+                navigate({
+                  to: "/adminpage"
+                });
+              } else {
+                navigate({
+                  to: "/"
+                });
+              }
+            }
+            _context.n = 5;
+            break;
+          case 4:
+            _context.p = 4;
+            _t = _context.v;
+            setUser(null);
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error(((_error$response = _t.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || "Authentication failed. Please try again.");
+          case 5:
+            _context.p = 5;
+            setLoading(false);
+            return _context.f(5);
+          case 6:
+            return _context.a(2);
+        }
+      }, _callee, null, [[2, 4, 5, 6]]);
+    }));
+    return function handleSubmit(_x) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "min-h-screen bg-[#E0F2FE] flex items-center justify-center p-6 relative overflow-hidden",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("style", {
+      children: "\n        @keyframes slime-1 {\n          0%, 100% { transform: translate(0, 0) scale(1); }\n          33% { transform: translate(30px, -50px) scale(1.1); }\n          66% { transform: translate(-20px, 20px) scale(0.9); }\n        }\n        @keyframes slime-2 {\n          0%, 100% { transform: translate(0, 0) scale(1); }\n          33% { transform: translate(-50px, 30px) scale(0.9); }\n          66% { transform: translate(40px, -20px) scale(1.2); }\n        }\n        @keyframes slime-3 {\n          0%, 100% { transform: translate(0, 0) scale(1.1); }\n          33% { transform: translate(20px, 40px) scale(1); }\n          66% { transform: translate(-40px, -30px) scale(0.8); }\n        }\n        .slime-blob {\n          filter: blur(80px);\n          mix-blend-mode: multiply;\n        }\n      "
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "absolute inset-0 z-0 bg-[#E0F2FE]",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#BAE6FD] slime-blob animate-[slime-1_10s_infinite_ease-in-out]"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#7DD3FC] slime-blob animate-[slime-2_15s_infinite_ease-in-out] opacity-60",
+        style: {
+          animationDelay: '2s'
+        }
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "absolute top-1/4 left-1/3 w-[50%] h-[50%] rounded-full bg-[#0EA5E9] slime-blob animate-[slime-3_12s_infinite_ease-in-out] opacity-40",
+        style: {
+          animationDelay: '4s'
+        }
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "absolute bottom-1/4 right-1/3 w-[40%] h-[40%] rounded-full bg-[#38BDF8] slime-blob animate-[slime-1_18s_infinite_ease-in-out] opacity-50",
+        style: {
+          animationDelay: '1s'
+        }
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "w-full max-w-[480px] bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_32px_64px_-15px_rgba(0,0,0,0.3)] p-12 border border-white/20 animate-in fade-in zoom-in duration-500 relative z-10",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_7__.Link, {
+        to: "/",
+        className: "absolute left-10 top-10 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors group",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
+          className: "h-4 w-4 transition-transform group-hover:-translate-x-1"
+        }), "Back to Home"]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "text-center mb-10",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "inline-flex w-14 h-14 bg-[#0EA5E9] rounded-2xl items-center justify-center text-white mb-6 shadow-xl ring-8 ring-sky-50",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            size: 28
+          })
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          className: "text-3xl font-display font-bold text-slate-900 tracking-tight",
+          children: "LittleReads"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm font-medium mt-2",
+          children: mode === 'login' ? 'Welcome back! Please enter your details.' : 'Create an account to join our community.'
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
+        onSubmit: handleSubmit,
+        className: "space-y-6",
+        children: [mode === 'register' && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "grid grid-cols-2 gap-4",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "space-y-2",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+              className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
+              children: "First Name"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "relative",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
+                className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
+                size: 16
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                name: "first_name",
+                value: formData.first_name,
+                onChange: handleChange,
+                required: true,
+                className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
+              })]
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "space-y-2",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+              className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
+              children: "Last Name"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "relative",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
+                className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
+                size: 16
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                name: "last_name",
+                value: formData.last_name,
+                onChange: handleChange,
+                required: true,
+                className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
+              })]
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "space-y-2",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+            className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
+            children: "Email Address"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "relative",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
+              className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
+              size: 16
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+              name: "email",
+              type: "email",
+              value: formData.email,
+              onChange: handleChange,
+              required: true,
+              placeholder: "name@example.com",
+              className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "space-y-2",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+            className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
+            children: "Password"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "relative",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
+              className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
+              size: 16
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+              name: "password",
+              type: "password",
+              value: formData.password,
+              onChange: handleChange,
+              required: true,
+              placeholder: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+              className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
+            })]
+          })]
+        }), mode === 'register' && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "space-y-2 animate-in slide-in-from-top-2 duration-300",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+            className: "block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1",
+            children: "Confirm Password"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "relative",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
+              className: "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300",
+              size: 16
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+              name: "password_confirmation",
+              type: "password",
+              value: formData.password_confirmation,
+              onChange: handleChange,
+              required: true,
+              placeholder: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+              className: "w-full h-12 pl-12 pr-5 bg-slate-50 border border-slate-200/60 rounded-xl text-slate-700 font-bold text-sm outline-none focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-50 transition-all"
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          disabled: loading,
+          type: "submit",
+          className: "w-full h-14 bg-[#0EA5E9] text-white rounded-xl font-bold text-sm shadow-lg hover:bg-[#0284C7] active:scale-[0.98] transition-all flex items-center justify-center gap-3 mt-6 disabled:opacity-50",
+          children: [loading ? "Please wait..." : mode === 'login' ? "Access Account" : "Register Now", !loading && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
+            size: 18
+          })]
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+        className: "text-center mt-10 text-xs text-slate-400 font-bold uppercase tracking-wider",
+        children: [mode === 'login' ? "New to LittleReads?" : "Member of the community?", ' ', (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+          type: "button",
+          onClick: function onClick() {
+            return setMode(mode === 'login' ? 'register' : 'login');
+          },
+          className: "text-[#0EA5E9] hover:text-[#0284C7] hover:underline underline-offset-4 decoration-2 transition-colors",
+          children: mode === 'login' ? 'Create an account' : 'Sign in instead'
+        })]
+      })]
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/pages/user/CartPage.tsx":
+/*!**********************************************!*\
+  !*** ./resources/js/pages/user/CartPage.tsx ***!
+  \**********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Route": () => (/* binding */ Route)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../lib/store */ "./resources/js/lib/store.tsx");
+/* harmony import */ var _lib_books__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../lib/books */ "./resources/js/lib/books.ts");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-bag.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/minus.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/plus.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/trash-2.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/arrow-right.js");
+
+
+
+
+
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_3__.createFileRoute)("/cart")({
+  head: function head() {
+    return {
+      meta: [{
+        title: "Your cart — LittleReads"
+      }, {
+        name: "description",
+        content: "Review your selected books before checkout."
+      }]
+    };
+  },
+  component: CartPage
+});
+function CartPage() {
+  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_1__.useStore)(),
+    cart = _useStore.cart,
+    setQty = _useStore.setQty,
+    removeFromCart = _useStore.removeFromCart,
+    cartTotal = _useStore.cartTotal;
+  var shipping = cartTotal > 999 || cartTotal === 0 ? 0 : 79;
+  var total = cartTotal + shipping;
+  if (cart.length === 0) {
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "max-w-3xl mx-auto px-6 py-24 text-center",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "w-24 h-24 mx-auto rounded-full bg-primary-soft grid place-items-center mb-6",
+        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          className: "h-10 w-10"
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+        className: "font-display text-3xl font-bold",
+        children: "Your cart is empty"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+        className: "text-muted-foreground mt-2 mb-6",
+        children: "Let's find a story to take home."
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+        to: "/search",
+        search: {
+          q: ""
+        },
+        className: "inline-flex h-12 px-7 items-center rounded-full bg-primary text-primary-foreground font-bold shadow-lift hover:scale-105 transition-transform",
+        children: "Browse books"
+      })]
+    });
+  }
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "max-w-7xl mx-auto px-6 py-10",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("h1", {
+      className: "font-display text-4xl font-bold mb-8",
+      children: ["Your cart ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+        className: "text-muted-foreground font-medium text-2xl",
+        children: ["(", cart.length, ")"]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid lg:grid-cols-[1fr_380px] gap-8 items-start",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "bg-card rounded-3xl shadow-soft overflow-hidden",
+        children: cart.map(function (c, i) {
+          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "p-5 flex gap-5 items-center ".concat(i > 0 ? "border-t border-border/60" : ""),
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+              to: "/product/$id",
+              params: {
+                id: c.book.id
+              },
+              className: "shrink-0",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                src: c.book.cover,
+                alt: c.book.title,
+                className: "w-24 h-28 rounded-2xl object-cover shadow-soft"
+              })
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex-1 min-w-0",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+                to: "/product/$id",
+                params: {
+                  id: c.book.id
+                },
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+                  className: "font-display font-semibold text-lg line-clamp-1 hover:text-gradient",
+                  children: c.book.title
+                })
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                className: "text-xs text-muted-foreground",
+                children: ["by ", c.book.author]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "font-display font-bold text-lg mt-1.5",
+                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(c.book.price)
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center bg-secondary rounded-full h-10",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                onClick: function onClick() {
+                  return setQty(c.book.id, c.qty - 1);
+                },
+                className: "w-10 h-10 grid place-items-center hover:bg-primary/20 rounded-l-full",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"], {
+                  className: "h-3.5 w-3.5"
+                })
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                value: c.qty,
+                onChange: function onChange(e) {
+                  return setQty(c.book.id, +e.target.value || 1);
+                },
+                className: "w-12 text-center bg-transparent outline-none font-bold text-sm"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                onClick: function onClick() {
+                  return setQty(c.book.id, c.qty + 1);
+                },
+                className: "w-10 h-10 grid place-items-center hover:bg-primary/20 rounded-r-full",
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
+                  className: "h-3.5 w-3.5"
+                })
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "font-display font-bold text-lg w-24 text-right hidden md:block",
+              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(c.book.price * c.qty)
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+              onClick: function onClick() {
+                return removeFromCart(c.book.id);
+              },
+              className: "w-10 h-10 grid place-items-center rounded-full hover:bg-destructive/10 hover:text-destructive transition",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
+                className: "h-4 w-4"
+              })
+            })]
+          }, c.book.id);
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("aside", {
+        className: "bg-card rounded-3xl p-7 shadow-card sticky top-28",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
+          className: "font-display text-xl font-bold mb-4",
+          children: "Order summary"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "space-y-3 text-sm",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex justify-between",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "text-muted-foreground",
+              children: "Subtotal"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-semibold",
+              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(cartTotal)
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex justify-between",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "text-muted-foreground",
+              children: "Shipping"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-semibold",
+              children: shipping === 0 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "text-success",
+                children: "FREE"
+              }) : (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(shipping)
+            })]
+          }), cartTotal < 999 && cartTotal > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+            className: "text-xs text-muted-foreground bg-butter/30 rounded-xl p-2.5",
+            children: ["Add ", (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(999 - cartTotal), " more for free shipping \u2728"]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "border-t border-border pt-3 flex justify-between items-end",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-display font-semibold",
+              children: "Total"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-display text-2xl font-bold text-gradient",
+              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_2__.peso)(total)
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+          to: "/checkout",
+          className: "mt-6 w-full h-13 py-4 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lift",
+          children: ["Checkout ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            className: "h-4 w-4"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.Link, {
+          to: "/search",
+          search: {
+            q: ""
+          },
+          className: "mt-3 block text-center text-sm font-semibold text-muted-foreground hover:text-foreground",
+          children: "Continue shopping"
+        })]
+      })]
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/pages/user/CheckoutPage.tsx":
+/*!**************************************************!*\
+  !*** ./resources/js/pages/user/CheckoutPage.tsx ***!
+  \**************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Route": () => (/* binding */ Route)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../lib/store */ "./resources/js/lib/store.tsx");
+/* harmony import */ var _lib_books__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../lib/books */ "./resources/js/lib/books.ts");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/banknote.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/smartphone.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-right.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/search.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/crosshair.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/map-pin.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/check.js");
+/* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../lib/utils */ "./resources/js/lib/utils.ts");
+/* harmony import */ var sonner__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! sonner */ "./node_modules/sonner/dist/index.mjs");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/MapContainer.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/TileLayer.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Marker.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Popup.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/hooks.js");
+/* harmony import */ var leaflet_dist_leaflet_css__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! leaflet/dist/leaflet.css */ "./node_modules/leaflet/dist/leaflet.css");
+/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! leaflet */ "./node_modules/leaflet/dist/leaflet-src.js");
+/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(leaflet__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! leaflet/dist/images/marker-icon.png */ "./node_modules/leaflet/dist/images/marker-icon.png");
+/* harmony import */ var leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! leaflet/dist/images/marker-shadow.png */ "./node_modules/leaflet/dist/images/marker-shadow.png");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+var _excluded = ["label", "className"];
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var DefaultIcon = leaflet__WEBPACK_IMPORTED_MODULE_8___default().icon({
+  iconUrl: leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_9__["default"],
+  shadowUrl: leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_10__["default"],
+  iconSize: [25, 41],
+  iconAnchor: [12, 41]
+});
+(leaflet__WEBPACK_IMPORTED_MODULE_8___default().Marker.prototype.options.icon) = DefaultIcon;
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_11__.createFileRoute)("/checkout")({
+  head: function head() {
+    return {
+      meta: [{
+        title: "Checkout — LittleReads"
+      }, {
+        name: "description",
+        content: "Complete your order with COD, GCash, or PayMaya."
+      }]
+    };
+  },
+  component: Checkout
+});
+var PAY = [{
+  id: "cod",
+  label: "Cash on Delivery",
+  desc: "Pay when your books arrive",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"]
+}, {
+  id: "gcash",
+  label: "GCash",
+  desc: "Fast and secure mobile payment",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"]
+}];
+var DEFAULT_CENTER = [14.5995, 120.9842];
+function Checkout() {
+  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_2__.useStore)(),
+    cart = _useStore.cart,
+    cartTotal = _useStore.cartTotal,
+    clearCart = _useStore.clearCart,
+    user = _useStore.user,
+    setUser = _useStore.setUser;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("gcash"),
+    _useState2 = _slicedToArray(_useState, 2),
+    pay = _useState2[0],
+    setPay = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    isSubmitting = _useState4[0],
+    setIsSubmitting = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    isLocating = _useState6[0],
+    setIsLocating = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState8 = _slicedToArray(_useState7, 2),
+    isSearching = _useState8[0],
+    setIsSearching = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
+      full_name: (user === null || user === void 0 ? void 0 : user.name) || "",
+      phone: (user === null || user === void 0 ? void 0 : user.phone) || "",
+      address: (user === null || user === void 0 ? void 0 : user.address) || "",
+      notes: "",
+      latitude: null,
+      longitude: null
+    }),
+    _useState0 = _slicedToArray(_useState9, 2),
+    delivery = _useState0[0],
+    setDelivery = _useState0[1];
+  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_14__.useNavigate)();
+  var shipping = cartTotal > 999 ? 0 : 79;
+  var total = cartTotal + shipping;
+  var selectedPosition = delivery.latitude && delivery.longitude ? [delivery.latitude, delivery.longitude] : null;
+  var updateLocation = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(lat, lng) {
+      var shouldReverseGeocode,
+        response,
+        data,
+        _args = arguments,
+        _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            shouldReverseGeocode = _args.length > 2 && _args[2] !== undefined ? _args[2] : true;
+            setDelivery(function (prev) {
+              return _objectSpread(_objectSpread({}, prev), {}, {
+                latitude: lat,
+                longitude: lng
+              });
+            });
+            if (shouldReverseGeocode) {
+              _context.n = 1;
+              break;
+            }
+            return _context.a(2);
+          case 1:
+            _context.p = 1;
+            _context.n = 2;
+            return fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=".concat(lat, "&lon=").concat(lng));
+          case 2:
+            response = _context.v;
+            _context.n = 3;
+            return response.json();
+          case 3:
+            data = _context.v;
+            if (data !== null && data !== void 0 && data.display_name) {
+              setDelivery(function (prev) {
+                return _objectSpread(_objectSpread({}, prev), {}, {
+                  address: data.display_name,
+                  latitude: lat,
+                  longitude: lng
+                });
+              });
+            }
+            _context.n = 5;
+            break;
+          case 4:
+            _context.p = 4;
+            _t = _context.v;
+          case 5:
+            return _context.a(2);
+        }
+      }, _callee, null, [[1, 4]]);
+    }));
+    return function updateLocation(_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  var findAddressOnMap = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+      var query, response, results, lat, lng, _t2;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            if (delivery.address.trim()) {
+              _context2.n = 1;
+              break;
+            }
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Please enter a delivery address first.");
+            return _context2.a(2);
+          case 1:
+            setIsSearching(true);
+            _context2.p = 2;
+            query = encodeURIComponent(delivery.address);
+            _context2.n = 3;
+            return fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ph&q=".concat(query));
+          case 3:
+            response = _context2.v;
+            _context2.n = 4;
+            return response.json();
+          case 4:
+            results = _context2.v;
+            if (results !== null && results !== void 0 && results.length) {
+              _context2.n = 5;
+              break;
+            }
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Delivery address was not verified. Pick the exact pin on the map.");
+            return _context2.a(2);
+          case 5:
+            lat = Number(results[0].lat);
+            lng = Number(results[0].lon);
+            setDelivery(function (prev) {
+              return _objectSpread(_objectSpread({}, prev), {}, {
+                address: results[0].display_name || prev.address,
+                latitude: lat,
+                longitude: lng
+              });
+            });
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.success("Delivery location verified.");
+            _context2.n = 7;
+            break;
+          case 6:
+            _context2.p = 6;
+            _t2 = _context2.v;
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Delivery address was not verified. Pick the exact pin on the map.");
+          case 7:
+            _context2.p = 7;
+            setIsSearching(false);
+            return _context2.f(7);
+          case 8:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[2, 6, 7, 8]]);
+    }));
+    return function findAddressOnMap() {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  var useCurrentLocation = function useCurrentLocation() {
+    if (!navigator.geolocation) {
+      sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Location is not available on this browser.");
+      return;
+    }
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(function (position) {
+      updateLocation(position.coords.latitude, position.coords.longitude);
+      sonner__WEBPACK_IMPORTED_MODULE_5__.toast.success("Delivery location verified.");
+      setIsLocating(false);
+    }, function () {
+      sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Location permission was denied.");
+      setIsLocating(false);
+    }, {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 5000
+    });
+  };
+  var placeOrder = /*#__PURE__*/function () {
+    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(e) {
+      var response, _error$response, _error$response2, _error$response3, _t3;
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.p = _context3.n) {
+          case 0:
+            e.preventDefault();
+            if (!isSubmitting) {
+              _context3.n = 1;
+              break;
+            }
+            return _context3.a(2);
+          case 1:
+            if (user !== null && user !== void 0 && user.token) {
+              _context3.n = 2;
+              break;
+            }
+            setUser(null);
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Please log in again before placing your order.");
+            navigate({
+              to: "/auth"
+            });
+            return _context3.a(2);
+          case 2:
+            if (!(!delivery.latitude || !delivery.longitude)) {
+              _context3.n = 3;
+              break;
+            }
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Delivery address was not verified. Choose the exact location on the map.");
+            return _context3.a(2);
+          case 3:
+            setIsSubmitting(true);
+            _context3.p = 4;
+            _context3.n = 5;
+            return axios__WEBPACK_IMPORTED_MODULE_6___default().post("/api/checkout", {
+              payment_method: pay,
+              full_name: delivery.full_name,
+              phone: delivery.phone,
+              address: delivery.address,
+              notes: delivery.notes,
+              latitude: delivery.latitude,
+              longitude: delivery.longitude,
+              items: cart.map(function (item) {
+                return {
+                  book_id: item.book.id,
+                  quantity: item.qty
+                };
+              })
+            }, {
+              headers: {
+                Authorization: "Bearer ".concat(user.token)
+              }
+            });
+          case 5:
+            response = _context3.v;
+            clearCart();
+            _context3.n = 6;
+            return axios__WEBPACK_IMPORTED_MODULE_6___default()["delete"]("/api/cart", {
+              headers: {
+                Authorization: "Bearer ".concat(user.token)
+              }
+            })["catch"](function () {});
+          case 6:
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.success("Order placed! Tracking is now live.");
+            navigate({
+              to: "/tracking",
+              search: {
+                order: response.data.order_id
+              }
+            });
+            _context3.n = 9;
+            break;
+          case 7:
+            _context3.p = 7;
+            _t3 = _context3.v;
+            if (!(((_error$response = _t3.response) === null || _error$response === void 0 ? void 0 : _error$response.status) === 401 || ((_error$response2 = _t3.response) === null || _error$response2 === void 0 || (_error$response2 = _error$response2.data) === null || _error$response2 === void 0 ? void 0 : _error$response2.message) === "Unauthenticated.")) {
+              _context3.n = 8;
+              break;
+            }
+            setUser(null);
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error("Please log in again before placing your order.");
+            navigate({
+              to: "/auth"
+            });
+            return _context3.a(2);
+          case 8:
+            sonner__WEBPACK_IMPORTED_MODULE_5__.toast.error(((_error$response3 = _t3.response) === null || _error$response3 === void 0 || (_error$response3 = _error$response3.data) === null || _error$response3 === void 0 ? void 0 : _error$response3.message) || "Unable to place order. Please try again.");
+          case 9:
+            _context3.p = 9;
+            setIsSubmitting(false);
+            return _context3.f(9);
+          case 10:
+            return _context3.a(2);
+        }
+      }, _callee3, null, [[4, 7, 9, 10]]);
+    }));
+    return function placeOrder(_x3) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  if (cart.length === 0) {
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "max-w-3xl mx-auto px-6 py-20 text-center",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+        className: "font-display text-2xl",
+        children: "Your cart is empty."
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_15__.Link, {
+        to: "/search",
+        search: {
+          q: ""
+        },
+        className: "mt-6 inline-flex h-12 px-7 items-center rounded-full bg-primary text-primary-foreground font-bold",
+        children: "Shop books"
+      })]
+    });
+  }
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
+    onSubmit: placeOrder,
+    className: "max-w-7xl mx-auto px-6 py-10",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("nav", {
+      className: "flex items-center gap-1 text-xs text-muted-foreground mb-4",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_15__.Link, {
+        to: "/cart",
+        className: "hover:text-foreground",
+        children: "Cart"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"], {
+        className: "h-3 w-3"
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+        className: "text-foreground font-semibold",
+        children: "Checkout"
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+      className: "font-display text-4xl font-bold mb-8",
+      children: "Checkout"
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "grid lg:grid-cols-[1fr_400px] gap-8 items-start",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "space-y-6",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
+          className: "bg-card rounded-3xl p-7 shadow-soft",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
+            className: "font-display text-xl font-bold mb-5",
+            children: "Delivery details"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "grid sm:grid-cols-2 gap-4",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
+              label: "Full name",
+              required: true,
+              value: delivery.full_name,
+              onChange: function onChange(e) {
+                return setDelivery(_objectSpread(_objectSpread({}, delivery), {}, {
+                  full_name: e.target.value
+                }));
+              }
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
+              label: "Mobile number",
+              required: true,
+              value: delivery.phone,
+              onChange: function onChange(e) {
+                return setDelivery(_objectSpread(_objectSpread({}, delivery), {}, {
+                  phone: e.target.value
+                }));
+              }
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
+              className: "sm:col-span-2",
+              label: "Delivery address",
+              required: true,
+              value: delivery.address,
+              onChange: function onChange(e) {
+                return setDelivery(_objectSpread(_objectSpread({}, delivery), {}, {
+                  address: e.target.value
+                }));
+              }
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "sm:col-span-2 flex flex-wrap gap-3",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+                type: "button",
+                onClick: findAddressOnMap,
+                disabled: isSearching,
+                className: "h-11 px-5 rounded-2xl bg-sky-500 text-white text-xs font-bold inline-flex items-center gap-2 hover:bg-sky-600 transition-colors disabled:opacity-60",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"], {
+                  className: "h-4 w-4"
+                }), isSearching ? "Searching..." : "Find on map"]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+                type: "button",
+                onClick: useCurrentLocation,
+                disabled: isLocating,
+                className: "h-11 px-5 rounded-2xl bg-secondary text-foreground text-xs font-bold inline-flex items-center gap-2 hover:bg-secondary/80 transition-colors disabled:opacity-60",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_18__["default"], {
+                  className: "h-4 w-4"
+                }), isLocating ? "Locating..." : "Use my location"]
+              }), selectedPosition && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+                className: "h-11 px-4 rounded-2xl bg-emerald-50 text-emerald-600 text-xs font-bold inline-flex items-center gap-2",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_19__["default"], {
+                  className: "h-4 w-4"
+                }), "Location verified"]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "sm:col-span-2 h-[340px] overflow-hidden rounded-3xl border border-border bg-secondary",
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(DeliveryMap, {
+                position: selectedPosition,
+                onPick: function onPick(lat, lng) {
+                  return updateLocation(lat, lng);
+                }
+              })
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Field, {
+              className: "sm:col-span-2",
+              label: "Order notes",
+              value: delivery.notes,
+              onChange: function onChange(e) {
+                return setDelivery(_objectSpread(_objectSpread({}, delivery), {}, {
+                  notes: e.target.value
+                }));
+              }
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
+          className: "bg-card rounded-3xl p-7 shadow-soft",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
+            className: "font-display text-xl font-bold mb-5",
+            children: "Payment method"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "space-y-3",
+            children: PAY.map(function (p) {
+              return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
+                className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all", pay === p.id ? "border-primary bg-primary-soft/40 shadow-soft" : "border-border hover:border-primary/40"),
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  type: "radio",
+                  name: "pay",
+                  value: p.id,
+                  checked: pay === p.id,
+                  onChange: function onChange() {
+                    return setPay(p.id);
+                  },
+                  className: "sr-only"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                  className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("w-12 h-12 rounded-2xl grid place-items-center", pay === p.id ? "bg-primary text-primary-foreground" : "bg-secondary"),
+                  children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(p.icon, {
+                    className: "h-5 w-5"
+                  })
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "flex-1",
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "font-display font-semibold",
+                    children: p.label
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                    className: "text-xs text-muted-foreground",
+                    children: p.desc
+                  })]
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                  className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("w-6 h-6 rounded-full border-2 grid place-items-center", pay === p.id ? "border-primary bg-primary" : "border-border"),
+                  children: pay === p.id && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_20__["default"], {
+                    className: "h-3.5 w-3.5 text-primary-foreground"
+                  })
+                })]
+              }, p.id);
+            })
+          })]
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("aside", {
+        className: "bg-card rounded-3xl p-7 shadow-card sticky top-28",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
+          className: "font-display text-xl font-bold mb-4",
+          children: "Order summary"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "space-y-3 max-h-64 overflow-y-auto pr-1",
+          children: cart.map(function (c) {
+            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex gap-3 items-center text-sm",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                src: c.book.cover,
+                alt: "",
+                className: "w-12 h-14 rounded-lg object-cover"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "flex-1 min-w-0",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "font-semibold line-clamp-1",
+                  children: c.book.title
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                  className: "text-xs text-muted-foreground",
+                  children: ["Qty ", c.qty]
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                className: "font-bold text-sm",
+                children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(c.book.price * c.qty)
+              })]
+            }, c.book.id);
+          })
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "mt-5 space-y-2 text-sm border-t border-border pt-4",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex justify-between",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "text-muted-foreground",
+              children: "Subtotal"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-semibold",
+              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(cartTotal)
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex justify-between",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "text-muted-foreground",
+              children: "Shipping"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-semibold",
+              children: shipping === 0 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "text-success",
+                children: "FREE"
+              }) : (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(shipping)
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "flex justify-between items-end pt-2 border-t border-border",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-display font-semibold",
+              children: "Total"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "font-display text-2xl font-bold text-gradient",
+              children: (0,_lib_books__WEBPACK_IMPORTED_MODULE_3__.peso)(total)
+            })]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+          type: "submit",
+          disabled: isSubmitting,
+          className: "mt-6 w-full h-13 py-4 rounded-full bg-primary text-primary-foreground font-bold hover:scale-[1.02] transition-transform shadow-lift disabled:opacity-60 disabled:hover:scale-100",
+          children: isSubmitting ? "Placing order..." : "Place order"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-[11px] text-center text-muted-foreground mt-3",
+          children: "By placing this order you agree to our Terms."
+        })]
+      })]
+    })]
+  });
+}
+function Field(_ref4) {
+  var label = _ref4.label,
+    className = _ref4.className,
+    props = _objectWithoutProperties(_ref4, _excluded);
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
+    className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_4__.cn)("block", className),
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+      className: "block text-xs font-bold text-muted-foreground mb-1.5 uppercase tracking-wider",
+      children: label
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", _objectSpread(_objectSpread({}, props), {}, {
+      className: "w-full h-12 px-4 rounded-2xl bg-secondary/60 border border-transparent focus:bg-card focus:border-primary outline-none text-sm font-medium transition-all"
+    }))]
+  });
+}
+function DeliveryMap(_ref5) {
+  var position = _ref5.position,
+    onPick = _ref5.onPick;
+  var center = position !== null && position !== void 0 ? position : DEFAULT_CENTER;
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_leaflet__WEBPACK_IMPORTED_MODULE_21__.MapContainer, {
+    center: center,
+    zoom: position ? 16 : 12,
+    className: "h-full w-full",
+    scrollWheelZoom: true,
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_22__.TileLayer, {
+      attribution: "\xA9 <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+      url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(MapClickHandler, {
+      onPick: onPick
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(RecenterMap, {
+      center: center,
+      zoom: position ? 16 : 12
+    }), position && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_23__.Marker, {
+      position: position,
+      draggable: true,
+      eventHandlers: {
+        dragend: function dragend(event) {
+          var marker = event.target;
+          var next = marker.getLatLng();
+          onPick(next.lat, next.lng);
+        }
+      },
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_24__.Popup, {
+        children: "Delivery location"
+      })
+    })]
+  });
+}
+function MapClickHandler(_ref6) {
+  var onPick = _ref6.onPick;
+  (0,react_leaflet__WEBPACK_IMPORTED_MODULE_25__.useMapEvents)({
+    click: function click(event) {
+      return onPick(event.latlng.lat, event.latlng.lng);
+    }
+  });
+  return null;
+}
+function RecenterMap(_ref7) {
+  var center = _ref7.center,
+    zoom = _ref7.zoom;
+  var map = (0,react_leaflet__WEBPACK_IMPORTED_MODULE_25__.useMap)();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    map.setView(center, zoom);
+  }, [center[0], center[1], zoom]);
+  return null;
+}
+
+/***/ }),
+
+/***/ "./resources/js/pages/user/CustomerAccountPage.tsx":
+/*!*********************************************************!*\
+  !*** ./resources/js/pages/user/CustomerAccountPage.tsx ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Route": () => (/* binding */ Route)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../lib/store */ "./resources/js/lib/store.tsx");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/camera.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/log-out.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/user.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/save.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/key-round.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/eye-off.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/eye.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var sonner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! sonner */ "./node_modules/sonner/dist/index.mjs");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+
+
+
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.createFileRoute)("/customeraccountpage")({
+  head: function head() {
+    return {
+      meta: [{
+        title: "My Profile — LittleReads"
+      }]
+    };
+  },
+  component: CustomerAccountPage
+});
+function CustomerAccountPage() {
+  var _user$name, _nameParts$, _user$sex, _user$phone, _user$address;
+  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_1__.useStore)(),
+    user = _useStore.user,
+    setUser = _useStore.setUser;
+  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.useNavigate)();
+  var fileRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(null);
+  var nameParts = ((_user$name = user === null || user === void 0 ? void 0 : user.name) !== null && _user$name !== void 0 ? _user$name : "").split(" ");
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)((_nameParts$ = nameParts[0]) !== null && _nameParts$ !== void 0 ? _nameParts$ : ""),
+    _useState2 = _slicedToArray(_useState, 2),
+    firstName = _useState2[0],
+    setFirstName = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(nameParts.length === 3 ? nameParts[1] : ""),
+    _useState4 = _slicedToArray(_useState3, 2),
+    middleName = _useState4[0],
+    setMiddleName = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(nameParts.length >= 2 ? nameParts[nameParts.length - 1] : ""),
+    _useState6 = _slicedToArray(_useState5, 2),
+    lastName = _useState6[0],
+    setLastName = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)((_user$sex = user === null || user === void 0 ? void 0 : user.sex) !== null && _user$sex !== void 0 ? _user$sex : ""),
+    _useState8 = _slicedToArray(_useState7, 2),
+    sex = _useState8[0],
+    setSex = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)((_user$phone = user === null || user === void 0 ? void 0 : user.phone) !== null && _user$phone !== void 0 ? _user$phone : ""),
+    _useState0 = _slicedToArray(_useState9, 2),
+    phone = _useState0[0],
+    setPhone = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)((_user$address = user === null || user === void 0 ? void 0 : user.address) !== null && _user$address !== void 0 ? _user$address : ""),
+    _useState10 = _slicedToArray(_useState1, 2),
+    address = _useState10[0],
+    setAddress = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState12 = _slicedToArray(_useState11, 2),
+    profileSaving = _useState12[0],
+    setProfileSaving = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
+    _useState14 = _slicedToArray(_useState13, 2),
+    currentPassword = _useState14[0],
+    setCurrentPassword = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
+    _useState16 = _slicedToArray(_useState15, 2),
+    newPassword = _useState16[0],
+    setNewPassword = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
+    _useState18 = _slicedToArray(_useState17, 2),
+    confirmPassword = _useState18[0],
+    setConfirmPassword = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState20 = _slicedToArray(_useState19, 2),
+    showCurrent = _useState20[0],
+    setShowCurrent = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    showNew = _useState22[0],
+    setShowNew = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState24 = _slicedToArray(_useState23, 2),
+    showConfirm = _useState24[0],
+    setShowConfirm = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState26 = _slicedToArray(_useState25, 2),
+    pwSaving = _useState26[0],
+    setPwSaving = _useState26[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(function () {
+    if (!user) navigate({
+      to: "/auth"
+    });
+  }, [user]);
+  if (!user) return null;
+  var handleLogout = function handleLogout() {
+    setUser(null);
+    navigate({
+      to: "/"
+    });
+  };
+  var handleProfileSave = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(e) {
+      var fullName, res, _ref2, _err$response$data$me, _err$response, _err$response2, msg, _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            e.preventDefault();
+            fullName = [firstName, middleName, lastName].filter(Boolean).join(" ");
+            setProfileSaving(true);
+            _context.p = 1;
+            _context.n = 2;
+            return axios__WEBPACK_IMPORTED_MODULE_3___default().put("/api/user/profile", {
+              name: fullName,
+              sex: sex || null,
+              phone: phone || null,
+              address: address || null
+            });
+          case 2:
+            res = _context.v;
+            setUser(_objectSpread(_objectSpread({}, user), res.data.user));
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.success("Profile saved!");
+            _context.n = 4;
+            break;
+          case 3:
+            _context.p = 3;
+            _t = _context.v;
+            msg = (_ref2 = (_err$response$data$me = _t === null || _t === void 0 || (_err$response = _t.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) !== null && _err$response$data$me !== void 0 ? _err$response$data$me : _t === null || _t === void 0 || (_err$response2 = _t.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.errors) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.phone) === null || _err$response2 === void 0 ? void 0 : _err$response2[0]) !== null && _ref2 !== void 0 ? _ref2 : "Failed to save profile.";
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error(msg);
+          case 4:
+            _context.p = 4;
+            setProfileSaving(false);
+            return _context.f(4);
+          case 5:
+            return _context.a(2);
+        }
+      }, _callee, null, [[1, 3, 4, 5]]);
+    }));
+    return function handleProfileSave(_x) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  var handlePasswordChange = /*#__PURE__*/function () {
+    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(e) {
+      var _err$response$data$me2, _err$response3, _t2;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            e.preventDefault();
+            if (!(newPassword !== confirmPassword)) {
+              _context2.n = 1;
+              break;
+            }
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error("New passwords don't match.");
+            return _context2.a(2);
+          case 1:
+            setPwSaving(true);
+            _context2.p = 2;
+            _context2.n = 3;
+            return axios__WEBPACK_IMPORTED_MODULE_3___default().post("/api/user/change-password", {
+              current_password: currentPassword,
+              password: newPassword,
+              password_confirmation: confirmPassword
+            });
+          case 3:
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.success("Password changed!");
+            setCurrentPassword("");
+            setNewPassword("");
+            setConfirmPassword("");
+            _context2.n = 5;
+            break;
+          case 4:
+            _context2.p = 4;
+            _t2 = _context2.v;
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error((_err$response$data$me2 = _t2 === null || _t2 === void 0 || (_err$response3 = _t2.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) !== null && _err$response$data$me2 !== void 0 ? _err$response$data$me2 : "Failed to change password.");
+          case 5:
+            _context2.p = 5;
+            setPwSaving(false);
+            return _context2.f(5);
+          case 6:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[2, 4, 5, 6]]);
+    }));
+    return function handlePasswordChange(_x2) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var handleProfileImage = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(e) {
+      var _e$target$files;
+      var file, formData, res, _t3;
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.p = _context3.n) {
+          case 0:
+            file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
+            if (file) {
+              _context3.n = 1;
+              break;
+            }
+            return _context3.a(2);
+          case 1:
+            formData = new FormData();
+            formData.append("image", file);
+            _context3.p = 2;
+            _context3.n = 3;
+            return axios__WEBPACK_IMPORTED_MODULE_3___default().post("/api/user/profile-image", formData, {
+              headers: {
+                "Content-Type": "multipart/form-data"
+              }
+            });
+          case 3:
+            res = _context3.v;
+            setUser(_objectSpread(_objectSpread({}, user), res.data.user));
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.success("Profile picture updated!");
+            _context3.n = 5;
+            break;
+          case 4:
+            _context3.p = 4;
+            _t3 = _context3.v;
+            sonner__WEBPACK_IMPORTED_MODULE_4__.toast.error("Failed to upload image.");
+          case 5:
+            return _context3.a(2);
+        }
+      }, _callee3, null, [[2, 4]]);
+    }));
+    return function handleProfileImage(_x3) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  var inputClass = "w-full h-12 px-4 rounded-2xl bg-sky-50 border border-sky-100 outline-none text-sm font-semibold text-slate-700 focus:bg-white focus:ring-4 ring-sky-100 transition-all placeholder:text-slate-300";
+  var labelClass = "text-[10px] font-black uppercase tracking-[0.18em] text-sky-400 ml-1";
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "min-h-screen bg-[#F0F9FF] pb-24",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "bg-white border-b border-sky-100 shadow-sm",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "max-w-3xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center gap-6",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "relative shrink-0",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "w-24 h-24 rounded-full bg-gradient-to-tr from-[#0EA5E9] to-sky-300 grid place-items-center text-white text-3xl font-display font-bold shadow-md overflow-hidden",
+            children: user.profile_image ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+              src: user.profile_image,
+              className: "w-full h-full object-cover",
+              alt: "Profile"
+            }) : user.name.charAt(0).toUpperCase()
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+            onClick: function onClick() {
+              var _fileRef$current;
+              return (_fileRef$current = fileRef.current) === null || _fileRef$current === void 0 ? void 0 : _fileRef$current.click();
+            },
+            className: "absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#0EA5E9] text-white grid place-items-center shadow-md hover:bg-[#0284C7] transition-colors border-2 border-white",
+            title: "Change profile picture",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
+              className: "w-4 h-4"
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+            ref: fileRef,
+            type: "file",
+            accept: "image/*",
+            className: "hidden",
+            onChange: handleProfileImage
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex-1 text-center sm:text-left",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+            className: "font-display text-3xl font-bold text-slate-800",
+            children: user.name
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+            className: "text-slate-400 text-sm font-medium mt-1",
+            children: user.email
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+            className: "inline-block mt-2 px-3 py-1 rounded-full bg-sky-100 text-[#0EA5E9] text-[10px] font-black uppercase tracking-wider",
+            children: [user.role, " member"]
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+          onClick: handleLogout,
+          className: "shrink-0 h-10 px-5 rounded-full bg-rose-50 text-rose-500 text-sm font-bold flex items-center gap-2 hover:bg-rose-100 transition-colors",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
+            className: "h-4 w-4"
+          }), "Log out"]
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "max-w-3xl mx-auto px-6 pb-4 flex items-center gap-2 text-xs text-slate-400 font-medium",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
+          to: "/",
+          className: "hover:text-[#0EA5E9] transition-colors",
+          children: "Home"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+          children: "/"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+          className: "text-slate-600",
+          children: "My Profile"
+        })]
+      })]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+      className: "max-w-3xl mx-auto px-6 mt-8 space-y-6",
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
+        className: "bg-white rounded-3xl border border-sky-100 shadow-sm overflow-hidden",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "px-8 py-5 border-b border-sky-50 flex items-center gap-3",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "w-8 h-8 rounded-xl bg-sky-50 text-[#0EA5E9] grid place-items-center",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
+              className: "w-4 h-4"
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
+            className: "font-display font-bold text-slate-800 text-lg",
+            children: "Personal Information"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
+          onSubmit: handleProfileSave,
+          className: "p-8 space-y-6",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "grid sm:grid-cols-3 gap-5",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                className: labelClass,
+                children: "First Name"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                value: firstName,
+                onChange: function onChange(e) {
+                  return setFirstName(e.target.value);
+                },
+                placeholder: "e.g. Joshua",
+                className: inputClass,
+                required: true
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
+                className: labelClass,
+                children: ["Middle Name ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                  className: "normal-case font-medium text-slate-300",
+                  children: "(Optional)"
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                value: middleName,
+                onChange: function onChange(e) {
+                  return setMiddleName(e.target.value);
+                },
+                placeholder: "e.g. Santos",
+                className: inputClass
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                className: labelClass,
+                children: "Last Name"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                value: lastName,
+                onChange: function onChange(e) {
+                  return setLastName(e.target.value);
+                },
+                placeholder: "e.g. Adante",
+                className: inputClass,
+                required: true
+              })]
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "grid sm:grid-cols-2 gap-5",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                className: labelClass,
+                children: "Sex"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", {
+                value: sex,
+                onChange: function onChange(e) {
+                  return setSex(e.target.value);
+                },
+                className: inputClass + " appearance-none cursor-pointer",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                  value: "",
+                  children: "Select sex"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                  value: "male",
+                  children: "Male"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                  value: "female",
+                  children: "Female"
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", {
+                  value: "prefer_not_to_say",
+                  children: "Prefer not to say"
+                })]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                className: labelClass,
+                children: "Phone Number"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                value: phone,
+                onChange: function onChange(e) {
+                  return setPhone(e.target.value);
+                },
+                placeholder: "e.g. 09171234567",
+                className: inputClass,
+                type: "tel"
+              })]
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "space-y-2",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+              className: labelClass,
+              children: "Email Address"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+              value: user.email,
+              readOnly: true,
+              className: inputClass + " opacity-50 cursor-not-allowed"
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "space-y-2",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+              className: labelClass,
+              children: "Delivery Address"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("textarea", {
+              value: address,
+              onChange: function onChange(e) {
+                return setAddress(e.target.value);
+              },
+              placeholder: "e.g. 123 Sampaguita St., Barangay Uno, Manila",
+              rows: 3,
+              className: "w-full px-4 py-3 rounded-2xl bg-sky-50 border border-sky-100 outline-none text-sm font-semibold text-slate-700 focus:bg-white focus:ring-4 ring-sky-100 transition-all resize-none placeholder:text-slate-300"
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "flex justify-end",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+              type: "submit",
+              disabled: profileSaving,
+              className: "h-11 px-8 rounded-full bg-[#0EA5E9] text-white text-sm font-bold flex items-center gap-2 hover:bg-[#0284C7] transition-colors shadow-sm disabled:opacity-60",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
+                className: "h-4 w-4"
+              }), profileSaving ? "Saving…" : "Save Profile"]
+            })
+          })]
+        })]
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", {
+        className: "bg-white rounded-3xl border border-sky-100 shadow-sm overflow-hidden",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "px-8 py-5 border-b border-sky-50 flex items-center gap-3",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "w-8 h-8 rounded-xl bg-sky-50 text-[#0EA5E9] grid place-items-center",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
+              className: "w-4 h-4"
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h2", {
+            className: "font-display font-bold text-slate-800 text-lg",
+            children: "Change Password"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", {
+          onSubmit: handlePasswordChange,
+          className: "p-8 space-y-5",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "space-y-2",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+              className: labelClass,
+              children: "Current Password"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "relative",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                type: showCurrent ? "text" : "password",
+                value: currentPassword,
+                onChange: function onChange(e) {
+                  return setCurrentPassword(e.target.value);
+                },
+                placeholder: "Enter current password",
+                className: inputClass + " pr-12",
+                required: true
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                type: "button",
+                onClick: function onClick() {
+                  return setShowCurrent(!showCurrent);
+                },
+                className: "absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600",
+                children: showCurrent ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
+                  className: "w-4 h-4"
+                }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                  className: "w-4 h-4"
+                })
+              })]
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "grid sm:grid-cols-2 gap-5",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                className: labelClass,
+                children: "New Password"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "relative",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  type: showNew ? "text" : "password",
+                  value: newPassword,
+                  onChange: function onChange(e) {
+                    return setNewPassword(e.target.value);
+                  },
+                  placeholder: "Min. 8 characters",
+                  className: inputClass + " pr-12",
+                  minLength: 8,
+                  required: true
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                  type: "button",
+                  onClick: function onClick() {
+                    return setShowNew(!showNew);
+                  },
+                  className: "absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600",
+                  children: showNew ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
+                    className: "w-4 h-4"
+                  }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                    className: "w-4 h-4"
+                  })
+                })]
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "space-y-2",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", {
+                className: labelClass,
+                children: "Confirm New Password"
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                className: "relative",
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
+                  type: showConfirm ? "text" : "password",
+                  value: confirmPassword,
+                  onChange: function onChange(e) {
+                    return setConfirmPassword(e.target.value);
+                  },
+                  placeholder: "Repeat new password",
+                  className: inputClass + " pr-12",
+                  required: true
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                  type: "button",
+                  onClick: function onClick() {
+                    return setShowConfirm(!showConfirm);
+                  },
+                  className: "absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600",
+                  children: showConfirm ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"], {
+                    className: "w-4 h-4"
+                  }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"], {
+                    className: "w-4 h-4"
+                  })
+                })]
+              })]
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "flex justify-end",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
+              type: "submit",
+              disabled: pwSaving,
+              className: "h-11 px-8 rounded-full bg-[#0EA5E9] text-white text-sm font-bold flex items-center gap-2 hover:bg-[#0284C7] transition-colors shadow-sm disabled:opacity-60",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"], {
+                className: "h-4 w-4"
+              }), pwSaving ? "Saving…" : "Change Password"]
+            })
+          })]
+        })]
+      })]
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/pages/user/FavoritesPage.tsx":
+/*!***************************************************!*\
+  !*** ./resources/js/pages/user/FavoritesPage.tsx ***!
+  \***************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Route": () => (/* binding */ Route)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../lib/store */ "./resources/js/lib/store.tsx");
+/* harmony import */ var _components_BookCard__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../components/BookCard */ "./resources/js/components/BookCard.tsx");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-right.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/heart.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-bag.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+
+
+
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.createFileRoute)("/favorites")({
+  head: function head() {
+    return {
+      meta: [{
+        title: "My Favorites — LittleReads"
+      }]
+    };
+  },
+  component: FavoritesPage
+});
+function FavoritesPage() {
+  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_2__.useStore)(),
+    favorites = _useStore.favorites;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
+    _useState2 = _slicedToArray(_useState, 2),
+    books = _useState2[0],
+    setBooks = _useState2[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    axios__WEBPACK_IMPORTED_MODULE_4___default().get('/api/books').then(function (res) {
+      var mapped = res.data.data.map(function (b) {
+        return _objectSpread(_objectSpread({}, b), {}, {
+          id: String(b.id),
+          cover: b.image_path || '',
+          price: parseFloat(b.price),
+          rating: 5,
+          ageGroup: b.age_group_category || '4-6',
+          learning: b.learning_category || 'Reading'
+        });
+      });
+      setBooks(mapped);
+    })["catch"](console.error);
+  }, []);
+  var favBooks = books.filter(function (b) {
+    return favorites.includes(b.id);
+  });
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "min-h-screen bg-[#F0F9FF] pb-20",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "bg-white border-b border-sky-100 shadow-sm",
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "max-w-7xl mx-auto px-6 py-10",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("nav", {
+          className: "flex items-center gap-1 text-xs text-slate-400 mb-3",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+            to: "/",
+            className: "hover:text-sky-500 transition-colors",
+            children: "Home"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
+            className: "h-3 w-3"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+            className: "text-slate-700 font-semibold",
+            children: "My Favorites"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex items-center gap-4",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "w-12 h-12 rounded-2xl bg-sky-50 text-[#0EA5E9] grid place-items-center",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
+              className: "h-6 w-6"
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+              className: "font-display text-3xl font-bold text-slate-800",
+              children: "My Favorites"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+              className: "text-slate-500 text-sm mt-0.5",
+              children: [favBooks.length, " ", favBooks.length === 1 ? 'book' : 'books', " saved"]
+            })]
+          })]
+        })]
+      })
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "max-w-7xl mx-auto px-6 mt-8",
+      children: favBooks.length === 0 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "bg-white rounded-3xl border border-sky-100 shadow-sm p-8 text-center py-24",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "w-20 h-20 rounded-full bg-sky-50 grid place-items-center mx-auto mb-6",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
+            className: "h-10 w-10 text-sky-200"
+          })
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "font-display text-2xl font-bold text-slate-800",
+          children: "No favorites yet"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm mt-2 max-w-sm mx-auto",
+          children: "Tap the heart icon on any book to save it here."
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+          to: "/search",
+          search: {
+            q: ""
+          },
+          className: "inline-flex items-center gap-2 mt-6 h-11 px-8 rounded-full bg-[#0EA5E9] text-white text-sm font-bold hover:bg-[#0284C7] transition-colors shadow-sm",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            className: "h-4 w-4"
+          }), " Browse Books"]
+        })]
+      }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "grid grid-cols-2 md:grid-cols-4 gap-5",
+        children: favBooks.map(function (b) {
+          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_BookCard__WEBPACK_IMPORTED_MODULE_3__.BookCard, {
+            book: b
+          }, b.id);
+        })
+      })
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/pages/user/MyOrdersPage.tsx":
+/*!**************************************************!*\
+  !*** ./resources/js/pages/user/MyOrdersPage.tsx ***!
+  \**************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Route": () => (/* binding */ Route)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var _lib_store__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../lib/store */ "./resources/js/lib/store.tsx");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/useNavigate.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-right.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/package.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/clock.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/shopping-bag.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_3__);
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+
+
+
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_4__.createFileRoute)("/myorders")({
+  head: function head() {
+    return {
+      meta: [{
+        title: "My Orders — LittleReads"
+      }]
+    };
+  },
+  component: MyOrdersPage
+});
+function MyOrdersPage() {
+  var _useStore = (0,_lib_store__WEBPACK_IMPORTED_MODULE_1__.useStore)(),
+    user = _useStore.user;
+  var navigate = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_5__.useNavigate)();
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState2 = _slicedToArray(_useState, 2),
+    orders = _useState2[0],
+    setOrders = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(true),
+    _useState4 = _slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(function () {
+    if (!user) {
+      navigate({
+        to: "/auth"
+      });
+      return;
+    }
+    axios__WEBPACK_IMPORTED_MODULE_3___default().get('/api/orders').then(function (res) {
+      return setOrders(res.data);
+    })["catch"](function () {})["finally"](function () {
+      return setLoading(false);
+    });
+  }, [user]);
+  if (!user) return null;
+  function formatOrderDate(iso) {
+    if (!iso) return "—";
+    return new Date(iso).toLocaleString("en-PH", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true
+    });
+  }
+  var statusColors = {
+    Placed: "bg-yellow-100 text-yellow-700",
+    Packed: "bg-blue-100 text-blue-700",
+    Shipped: "bg-indigo-100 text-indigo-700",
+    "In Transit": "bg-purple-100 text-purple-700",
+    "Out for Delivery": "bg-sky-100 text-[#0EA5E9]",
+    Delivered: "bg-green-100 text-green-700"
+  };
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+    className: "min-h-screen bg-[#F0F9FF] pb-20",
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "bg-white border-b border-sky-100 shadow-sm",
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "max-w-4xl mx-auto px-6 py-10",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("nav", {
+          className: "flex items-center gap-1 text-xs text-slate-400 mb-3",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+            to: "/",
+            className: "hover:text-sky-500 transition-colors",
+            children: "Home"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
+            className: "h-3 w-3"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+            className: "text-slate-700 font-semibold",
+            children: "My Orders"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex items-center gap-4",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+            className: "w-12 h-12 rounded-2xl bg-sky-50 text-[#0EA5E9] grid place-items-center",
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"], {
+              className: "h-6 w-6"
+            })
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+              className: "font-display text-3xl font-bold text-slate-800",
+              children: "My Orders"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-slate-500 text-sm mt-0.5",
+              children: "Track and manage your purchases"
+            })]
+          })]
+        })]
+      })
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      className: "max-w-4xl mx-auto px-6 mt-8",
+      children: loading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "text-center py-24 text-slate-400",
+        children: "Loading orders\u2026"
+      }) : orders.length > 0 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+        className: "space-y-4",
+        children: orders.map(function (order) {
+          var _order$placed_at, _statusColors$order$s, _order$items;
+          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "bg-white rounded-3xl border border-sky-100 shadow-sm p-6",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center justify-between mb-4",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                  className: "text-xs font-bold text-slate-400 uppercase tracking-widest",
+                  children: ["Order #LR-", String(order.id).padStart(7, '0')]
+                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                  className: "text-sm text-slate-500 mt-0.5",
+                  children: formatOrderDate((_order$placed_at = order.placed_at) !== null && _order$placed_at !== void 0 ? _order$placed_at : order.created_at)
+                })]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+                className: "px-3 py-1 rounded-full text-xs font-bold ".concat((_statusColors$order$s = statusColors[order.status]) !== null && _statusColors$order$s !== void 0 ? _statusColors$order$s : "bg-sky-100 text-[#0EA5E9]"),
+                children: order.status
+              })]
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+              className: "divide-y divide-slate-50",
+              children: (_order$items = order.items) === null || _order$items === void 0 ? void 0 : _order$items.map(function (item) {
+                var _item$book, _item$book$title, _item$book2;
+                return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                  className: "flex items-center gap-4 py-3",
+                  children: [((_item$book = item.book) === null || _item$book === void 0 ? void 0 : _item$book.cover_image) && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                    src: item.book.cover_image,
+                    className: "w-12 h-16 rounded-xl object-cover shadow-sm"
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                    className: "flex-1",
+                    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+                      className: "font-bold text-slate-800 text-sm",
+                      children: (_item$book$title = (_item$book2 = item.book) === null || _item$book2 === void 0 ? void 0 : _item$book2.title) !== null && _item$book$title !== void 0 ? _item$book$title : "Book"
+                    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                      className: "text-xs text-slate-500",
+                      children: ["Qty: ", item.quantity]
+                    })]
+                  }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                    className: "font-bold text-slate-700 text-sm",
+                    children: ["\u20B1", Number(item.unit_price).toLocaleString()]
+                  })]
+                }, item.id);
+              })
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+              className: "flex items-center justify-between mt-4 pt-4 border-t border-slate-50",
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+                className: "text-sm font-bold text-slate-800",
+                children: ["Total: \u20B1", Number(order.total).toLocaleString()]
+              }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+                to: "/tracking",
+                search: {
+                  order: order.id
+                },
+                className: "flex items-center gap-2 h-9 px-4 rounded-full bg-[#0EA5E9] text-white text-xs font-bold hover:bg-[#0284C7] transition-colors",
+                children: ["Track Order ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"], {
+                  className: "h-3.5 w-3.5"
+                })]
+              })]
+            })]
+          }, order.id);
+        })
+      }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: "bg-white rounded-3xl border border-sky-100 shadow-sm p-8 text-center py-24",
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          className: "w-20 h-20 rounded-full bg-sky-50 grid place-items-center mx-auto mb-6",
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"], {
+            className: "h-10 w-10 text-sky-200"
+          })
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "font-display text-2xl font-bold text-slate-800",
+          children: "No orders yet"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+          className: "text-slate-500 text-sm mt-2 max-w-sm mx-auto",
+          children: "Your reading journey hasn't started yet. Browse our collection and place your first order!"
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_6__.Link, {
+          to: "/search",
+          className: "inline-flex items-center gap-2 mt-6 h-11 px-8 rounded-full bg-[#0EA5E9] text-white text-sm font-bold hover:bg-[#0284C7] transition-colors shadow-sm",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
+            className: "h-4 w-4"
+          }), " Browse Books"]
+        })]
+      })
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/pages/user/TrackingPage.tsx":
+/*!**************************************************!*\
+  !*** ./resources/js/pages/user/TrackingPage.tsx ***!
+  \**************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Route": () => (/* binding */ Route)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/fileRoute.js");
+/* harmony import */ var _tanstack_react_router__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @tanstack/react-router */ "./node_modules/@tanstack/react-router/dist/esm/link.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/check-circle-2.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/package.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/truck.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/map-pin.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/home.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/chevron-right.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/navigation.js");
+/* harmony import */ var lucide_react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! lucide-react */ "./node_modules/lucide-react/dist/esm/icons/clock.js");
+/* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../lib/utils */ "./resources/js/lib/utils.ts");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/hooks.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/MapContainer.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/TileLayer.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Marker.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Popup.js");
+/* harmony import */ var react_leaflet__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! react-leaflet */ "./node_modules/react-leaflet/lib/Polyline.js");
+/* harmony import */ var leaflet_dist_leaflet_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! leaflet/dist/leaflet.css */ "./node_modules/leaflet/dist/leaflet.css");
+/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! leaflet */ "./node_modules/leaflet/dist/leaflet-src.js");
+/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(leaflet__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! leaflet/dist/images/marker-icon.png */ "./node_modules/leaflet/dist/images/marker-icon.png");
+/* harmony import */ var leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! leaflet/dist/images/marker-shadow.png */ "./node_modules/leaflet/dist/images/marker-shadow.png");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_7__);
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+
+
+
+
+
+
+
+// Fix leaflet marker icons
+var DefaultIcon = leaflet__WEBPACK_IMPORTED_MODULE_4___default().icon({
+  iconUrl: leaflet_dist_images_marker_icon_png__WEBPACK_IMPORTED_MODULE_5__["default"],
+  shadowUrl: leaflet_dist_images_marker_shadow_png__WEBPACK_IMPORTED_MODULE_6__["default"],
+  iconAnchor: [12, 41]
+});
+(leaflet__WEBPACK_IMPORTED_MODULE_4___default().Marker.prototype.options.icon) = DefaultIcon;
+var riderIcon = leaflet__WEBPACK_IMPORTED_MODULE_4___default().divIcon({
+  className: '',
+  html: "<div style=\"width:44px;height:44px;background:#0EA5E9;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(14,165,233,0.5);border:3px solid white;\">\n    <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"3\" width=\"15\" height=\"13\"/><polygon points=\"16 8 20 8 23 11 23 16 16 16 16 8\"/><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"/></svg>\n  </div>",
+  iconSize: [44, 44],
+  iconAnchor: [22, 22]
+});
+var youIcon = leaflet__WEBPACK_IMPORTED_MODULE_4___default().divIcon({
+  className: '',
+  html: "<div style=\"width:40px;height:40px;background:#EF4444;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(239,68,68,0.5);border:3px solid white;\">\n    <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"white\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z\"/></svg>\n  </div>",
+  iconSize: [40, 40],
+  iconAnchor: [20, 20]
+});
+var warehouseIcon = leaflet__WEBPACK_IMPORTED_MODULE_4___default().divIcon({
+  className: '',
+  html: "<div style=\"background:#0EA5E9;color:white;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.2)\">\uD83D\uDCE6 Warehouse</div>",
+  iconSize: [110, 28],
+  iconAnchor: [55, 14]
+});
+// Interpolate along a list of coords given a 0-1 progress
+function interpolatePath(coords, progress) {
+  if (progress <= 0) return coords[0];
+  if (progress >= 1) return coords[coords.length - 1];
+  var totalSegments = coords.length - 1;
+  var scaledProgress = progress * totalSegments;
+  var segIndex = Math.floor(scaledProgress);
+  var segProgress = scaledProgress - segIndex;
+  var a = coords[Math.min(segIndex, totalSegments - 1)];
+  var b = coords[Math.min(segIndex + 1, totalSegments)];
+  return [a[0] + (b[0] - a[0]) * segProgress, a[1] + (b[1] - a[1]) * segProgress];
+}
+function FlyTo(_ref) {
+  var center = _ref.center;
+  var map = (0,react_leaflet__WEBPACK_IMPORTED_MODULE_8__.useMap)();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    map.flyTo(center, 14, {
+      duration: 1.2
+    });
+  }, [center]);
+  return null;
+}
+var STEPS = [{
+  id: 0,
+  label: "Order Confirmed",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"],
+  statusKey: "Placed"
+}, {
+  id: 1,
+  label: "Packed",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"],
+  statusKey: "Packed"
+}, {
+  id: 2,
+  label: "Shipped",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"],
+  statusKey: "Shipped"
+}, {
+  id: 3,
+  label: "In Transit",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"],
+  statusKey: "In Transit"
+}, {
+  id: 4,
+  label: "Out for Delivery",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"],
+  statusKey: "Out for Delivery"
+}, {
+  id: 5,
+  label: "Delivered",
+  icon: lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"],
+  statusKey: "Delivered"
+}];
+var STATUS_TO_STEP = {
+  "Pending": 0,
+  "Placed": 0,
+  "Order Confirmed": 0,
+  "Confirmed": 0,
+  "Packed": 1,
+  "Shipped": 2,
+  "In Transit": 3,
+  "Out for Delivery": 4,
+  "Delivered": 5,
+  "Completed": 5
+};
+function formatDate(iso) {
+  if (!iso) return "Pending";
+  var d = new Date(iso);
+  return d.toLocaleString("en-PH", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true
+  });
+}
+// Warehouse: LittleReads HQ (Quezon City)
+var WAREHOUSE = [14.6760, 121.0437];
+var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_14__.createFileRoute)("/tracking")({
   head: function head() {
     return {
       meta: [{
@@ -11658,59 +13014,111 @@ var Route = (0,_tanstack_react_router__WEBPACK_IMPORTED_MODULE_3__.createFileRou
       }]
     };
   },
+  validateSearch: function validateSearch(search) {
+    return {
+      order: search.order ? Number(search.order) : undefined
+    };
+  },
   component: Tracking
 });
-var STEPS = [{
-  id: 0,
-  label: "Order Confirmed",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_4__["default"],
-  location: "LittleReads HQ, Quezon City",
-  time: "Apr 30, 9:14 AM"
-}, {
-  id: 1,
-  label: "Packed",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_5__["default"],
-  location: "Warehouse · Pasig",
-  time: "Apr 30, 2:42 PM"
-}, {
-  id: 2,
-  label: "Shipped",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"],
-  location: "Sort Hub · Manila",
-  time: "May 1, 6:20 AM"
-}, {
-  id: 3,
-  label: "In Transit",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"],
-  location: "Regional Hub · Makati",
-  time: "May 1, 11:08 AM"
-}, {
-  id: 4,
-  label: "Out for Delivery",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"],
-  location: "Local Rider · Bel-Air",
-  time: "May 2, 8:30 AM"
-}, {
-  id: 5,
-  label: "Delivered",
-  icon: lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"],
-  location: "Customer address",
-  time: "Pending"
-}];
 function Tracking() {
+  var _STEPS$current$label, _STEPS$current;
+  var _Route$useSearch = Route.useSearch(),
+    orderId = _Route$useSearch.order;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(4),
     _useState2 = _slicedToArray(_useState, 2),
     current = _useState2[0],
     setCurrent = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
+    _useState4 = _slicedToArray(_useState3, 2),
+    orderData = _useState4[0],
+    setOrderData = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(["—", "—", "—", "—", "—", "Pending"]),
+    _useState6 = _slicedToArray(_useState5, 2),
+    stepTimes = _useState6[0],
+    setStepTimes = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
+    _useState8 = _slicedToArray(_useState7, 2),
+    userPos = _useState8[0],
+    setUserPos = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
+    _useState0 = _slicedToArray(_useState9, 2),
+    gpsError = _useState0[0],
+    setGpsError = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true),
+    _useState10 = _slicedToArray(_useState1, 2),
+    locating = _useState10[0],
+    setLocating = _useState10[1];
+  var watchRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+  // Fetch real order data
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    if (!orderId) return;
+    axios__WEBPACK_IMPORTED_MODULE_7___default().get("/api/orders/".concat(orderId)).then(function (res) {
+      var _STATUS_TO_STEP$o$sta;
+      var o = res.data;
+      setOrderData(o);
+      // Determine current step from status
+      var stepIdx = (_STATUS_TO_STEP$o$sta = STATUS_TO_STEP[o.status]) !== null && _STATUS_TO_STEP$o$sta !== void 0 ? _STATUS_TO_STEP$o$sta : 0;
+      setCurrent(stepIdx);
+      // Build step times: step 0 uses placed_at, others use trackingUpdates
+      var times = ["Pending", "Pending", "Pending", "Pending", "Pending", "Pending"];
+      times[0] = formatDate(o.placed_at);
+      if (o.tracking_updates) {
+        var _iterator = _createForOfIteratorHelper(o.tracking_updates),
+          _step;
+        try {
+          for (_iterator.s(); !(_step = _iterator.n()).done;) {
+            var update = _step.value;
+            var idx = STATUS_TO_STEP[update.status];
+            if (idx !== undefined) {
+              times[idx] = formatDate(update.tracked_at);
+            }
+          }
+        } catch (err) {
+          _iterator.e(err);
+        } finally {
+          _iterator.f();
+        }
+      }
+      setStepTimes(times);
+    })["catch"](function () {});
+  }, [orderId]);
+  // Build route from warehouse → user live position
+  var route = userPos ? [WAREHOUSE, [WAREHOUSE[0] - 0.03, WAREHOUSE[1] + 0.04], [userPos[0] + 0.015, userPos[1] - 0.01], userPos] : [WAREHOUSE];
+  var progress = current / (STEPS.length - 1);
+  var riderPos = userPos ? interpolatePath(route, progress) : WAREHOUSE;
+  var mapCenter = userPos !== null && userPos !== void 0 ? userPos : WAREHOUSE;
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    if (!navigator.geolocation) {
+      setGpsError("Geolocation is not supported by your browser.");
+      setLocating(false);
+      return;
+    }
+    watchRef.current = navigator.geolocation.watchPosition(function (pos) {
+      setUserPos([pos.coords.latitude, pos.coords.longitude]);
+      setLocating(false);
+      setGpsError(null);
+    }, function (err) {
+      setGpsError(err.message);
+      setLocating(false);
+    }, {
+      enableHighAccuracy: true,
+      maximumAge: 5000,
+      timeout: 15000
+    });
+    return function () {
+      if (watchRef.current !== null) navigator.geolocation.clearWatch(watchRef.current);
+    };
+  }, []);
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
     className: "max-w-7xl mx-auto px-6 py-10",
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("nav", {
       className: "flex items-center gap-1 text-xs text-muted-foreground mb-4",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_9__.Link, {
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tanstack_react_router__WEBPACK_IMPORTED_MODULE_15__.Link, {
         to: "/",
         className: "hover:text-foreground",
         children: "Home"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"], {
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"], {
         className: "h-3 w-3"
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
         className: "text-foreground font-semibold",
@@ -11719,30 +13127,29 @@ function Tracking() {
     }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
       className: "flex flex-wrap items-end justify-between gap-4 mb-8",
       children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
           className: "text-xs uppercase tracking-[0.2em] text-muted-foreground font-bold",
-          children: "Order #LR-2026-04829"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h1", {
+          children: ["Order ", orderData ? "#LR-".concat(String(orderData.id).padStart(7, '0')) : orderId ? "#LR-".concat(String(orderId).padStart(7, '0')) : '#LR-0000000']
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("h1", {
           className: "font-display text-4xl font-bold mt-1",
-          children: "Out for delivery \uD83D\uDE9A"
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
+          children: [(_STEPS$current$label = (_STEPS$current = STEPS[current]) === null || _STEPS$current === void 0 ? void 0 : _STEPS$current.label) !== null && _STEPS$current$label !== void 0 ? _STEPS$current$label : "Tracking", " ", current === 4 ? "🚚" : current === 5 ? "✅" : "📦"]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
           className: "text-muted-foreground mt-1",
-          children: ["Estimated arrival: ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
-            className: "text-foreground font-semibold",
-            children: "today before 5 PM"
-          })]
+          children: current < 5 ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+            children: ["Estimated arrival: ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "text-foreground font-semibold",
+              children: "today before 5 PM"
+            })]
+          }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+            className: "text-green-600 font-semibold",
+            children: "Your order has been delivered!"
+          })
         })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-        className: "flex gap-2 bg-card rounded-full p-1 shadow-soft",
-        children: [0, 1, 2, 3, 4, 5].map(function (s) {
-          return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", {
-            onClick: function onClick() {
-              return setCurrent(s);
-            },
-            className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_2__.cn)("h-9 px-3 rounded-full text-xs font-bold transition-all", current === s ? "bg-primary text-primary-foreground" : "hover:bg-secondary"),
-            children: ["Stage ", s + 1]
-          }, s);
-        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+        className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_2__.cn)("flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold", locating ? "bg-yellow-50 text-yellow-600" : gpsError ? "bg-red-50 text-red-500" : "bg-green-50 text-green-600"),
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"], {
+          className: "w-3.5 h-3.5"
+        }), locating ? "Getting your location…" : gpsError ? "Location unavailable" : "Live GPS active"]
       })]
     }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: "bg-card rounded-3xl p-6 md:p-8 shadow-card mb-6",
@@ -11762,8 +13169,11 @@ function Tracking() {
             var isCurrent = i === current;
             return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
               className: "flex flex-col items-center text-center",
-              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-                className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_2__.cn)("w-14 h-14 rounded-full grid place-items-center transition-all duration-500", active ? "bg-primary text-primary-foreground shadow-lift" : "bg-secondary text-muted-foreground", isCurrent && "ring-4 ring-primary/30 scale-110 animate-pulse"),
+              children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
+                onClick: function onClick() {
+                  return setCurrent(i);
+                },
+                className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_2__.cn)("w-14 h-14 rounded-full grid place-items-center transition-all duration-500", active ? "bg-primary text-primary-foreground shadow-lift" : "bg-secondary text-muted-foreground", isCurrent && "ring-4 ring-primary/30 scale-110"),
                 children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(s.icon, {
                   className: "h-5 w-5"
                 })
@@ -11772,7 +13182,7 @@ function Tracking() {
                 children: s.label
               }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
                 className: "text-[10px] text-muted-foreground mt-0.5 hidden md:block",
-                children: s.time
+                children: stepTimes[i]
               })]
             }, s.id);
           })
@@ -11783,16 +13193,66 @@ function Tracking() {
       children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
         className: "bg-card rounded-3xl shadow-card overflow-hidden",
         children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-          className: "p-6 border-b border-border/60",
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
-            className: "font-display text-lg font-bold",
-            children: "Live route"
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-            className: "text-xs text-muted-foreground",
-            children: "Updated 2 minutes ago"
+          className: "p-6 border-b border-border/60 flex items-center justify-between",
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", {
+              className: "font-display text-lg font-bold",
+              children: "Live route"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
+              className: "text-xs text-muted-foreground",
+              children: locating ? "Acquiring GPS signal…" : gpsError ? "Using approximate location" : "Updated in real-time"
+            })]
+          }), userPos && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", {
+            className: "flex items-center gap-1.5 text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full",
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {
+              className: "w-2 h-2 rounded-full bg-green-500 animate-pulse"
+            }), "Live"]
           })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(FakeMap, {
-          progress: current / (STEPS.length - 1)
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+          style: {
+            height: 420
+          },
+          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_leaflet__WEBPACK_IMPORTED_MODULE_18__.MapContainer, {
+            center: mapCenter,
+            zoom: 13,
+            style: {
+              height: '100%',
+              width: '100%'
+            },
+            zoomControl: true,
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_19__.TileLayer, {
+              attribution: "\xA9 <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+              url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            }), userPos && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(FlyTo, {
+              center: userPos
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_20__.Marker, {
+              position: WAREHOUSE,
+              icon: warehouseIcon,
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_leaflet__WEBPACK_IMPORTED_MODULE_21__.Popup, {
+                children: ["\uD83D\uDCE6 LittleReads Warehouse", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("br", {}), "Quezon City"]
+              })
+            }), userPos && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_20__.Marker, {
+              position: userPos,
+              icon: youIcon,
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_leaflet__WEBPACK_IMPORTED_MODULE_21__.Popup, {
+                children: ["\uD83D\uDCCD Your location", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("br", {}), "Delivery destination"]
+              })
+            }), userPos && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_20__.Marker, {
+              position: riderPos,
+              icon: riderIcon,
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_21__.Popup, {
+                children: "\uD83D\uDE9A Your package is here!"
+              })
+            }), userPos && route.length > 1 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_leaflet__WEBPACK_IMPORTED_MODULE_22__.Polyline, {
+              positions: route,
+              pathOptions: {
+                color: '#0EA5E9',
+                weight: 4,
+                opacity: 0.7,
+                dashArray: '8 6'
+              }
+            })]
+          })
         })]
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
         className: "bg-card rounded-3xl shadow-card p-6",
@@ -11821,14 +13281,11 @@ function Tracking() {
                 children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
                   className: "font-display font-semibold text-sm",
                   children: s.label
-                }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-                  className: "text-xs text-muted-foreground mt-0.5",
-                  children: s.location
                 }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", {
                   className: "text-[11px] text-muted-foreground/80 mt-1 inline-flex items-center gap-1",
-                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"], {
+                  children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_23__["default"], {
                     className: "h-3 w-3"
-                  }), " ", s.time]
+                  }), " ", stepTimes[realIdx]]
                 })]
               })]
             }, s.id);
@@ -11836,144 +13293,6 @@ function Tracking() {
         })]
       })]
     })]
-  });
-}
-function FakeMap(_ref) {
-  var progress = _ref.progress;
-  // SVG path from warehouse to customer with pin moving along it
-  var pathD = "M 60 280 Q 180 80, 320 220 T 620 80";
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-    className: "relative aspect-[16/10] bg-gradient-to-br from-mint/40 via-primary-soft to-butter/30 overflow-hidden",
-    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", {
-      className: "absolute inset-0 w-full h-full opacity-20",
-      viewBox: "0 0 700 400",
-      preserveAspectRatio: "none",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("defs", {
-        children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("pattern", {
-          id: "grid",
-          width: "40",
-          height: "40",
-          patternUnits: "userSpaceOnUse",
-          children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
-            d: "M 40 0 L 0 0 0 40",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: "0.5"
-          })
-        })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("rect", {
-        width: "100%",
-        height: "100%",
-        fill: "url(#grid)"
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", {
-      className: "absolute inset-0 w-full h-full",
-      viewBox: "0 0 700 400",
-      preserveAspectRatio: "xMidYMid meet",
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
-        d: pathD,
-        fill: "none",
-        stroke: "oklch(0.85 0.03 230)",
-        strokeWidth: "14",
-        strokeLinecap: "round"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", {
-        d: pathD,
-        fill: "none",
-        stroke: "oklch(0.55 0.12 240)",
-        strokeWidth: "4",
-        strokeLinecap: "round",
-        strokeDasharray: "500",
-        strokeDashoffset: 500 - 500 * progress,
-        className: "transition-all duration-1000"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("circle", {
-        cx: "60",
-        cy: "280",
-        r: "10",
-        fill: "oklch(0.55 0.12 240)"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("circle", {
-        cx: "320",
-        cy: "220",
-        r: "8",
-        fill: "oklch(0.7 0.13 155)"
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("circle", {
-        cx: "620",
-        cy: "80",
-        r: "10",
-        fill: "oklch(0.68 0.18 25)"
-      })]
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Pin, {
-      x: "8%",
-      y: "68%",
-      label: "Warehouse",
-      tone: "bg-primary text-primary-foreground"
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Pin, {
-      x: "44%",
-      y: "52%",
-      label: "Sort Hub",
-      tone: "bg-mint"
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Pin, {
-      x: "86%",
-      y: "14%",
-      label: "You",
-      tone: "bg-destructive text-destructive-foreground"
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(RiderPin, {
-      progress: progress
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "absolute top-6 right-10 w-20 h-10 rounded-full bg-card/70 blur-xl"
-    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "absolute bottom-12 left-1/3 w-28 h-12 rounded-full bg-card/60 blur-xl"
-    })]
-  });
-}
-function Pin(_ref2) {
-  var x = _ref2.x,
-    y = _ref2.y,
-    label = _ref2.label,
-    tone = _ref2.tone;
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-    className: "absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center",
-    style: {
-      left: x,
-      top: y
-    },
-    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: (0,_lib_utils__WEBPACK_IMPORTED_MODULE_2__.cn)("h-7 px-3 rounded-full font-bold text-xs grid place-items-center shadow-lift", tone),
-      children: label
-    })
-  });
-}
-function RiderPin(_ref3) {
-  var progress = _ref3.progress;
-  // Approximate position along the bezier — sample
-  // Linear-ish along the 3 anchors
-  var points = [{
-    x: 8,
-    y: 68
-  }, {
-    x: 44,
-    y: 52
-  }, {
-    x: 86,
-    y: 14
-  }];
-  var seg = progress < 0.5 ? 0 : 1;
-  var local = progress < 0.5 ? progress * 2 : (progress - 0.5) * 2;
-  var a = points[seg],
-    b = points[seg + 1];
-  var x = a.x + (b.x - a.x) * local;
-  var y = a.y + (b.y - a.y) * local - Math.sin(progress * Math.PI) * 8;
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-    className: "absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-1000",
-    style: {
-      left: "".concat(x, "%"),
-      top: "".concat(y, "%")
-    },
-    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      className: "w-12 h-12 rounded-full bg-foreground text-background grid place-items-center shadow-lift animate-[float_2s_ease-in-out_infinite]",
-      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"], {
-        className: "h-5 w-5"
-      })
-    })
   });
 }
 
@@ -12082,6 +13401,7 @@ try {
 
 window.axios = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+window.axios.defaults.withCredentials = true;
 
 /**
  * Echo exposes an expressive API for subscribing to channels and listening
@@ -97678,6 +98998,37 @@ const Marker = (0,_react_leaflet_core__WEBPACK_IMPORTED_MODULE_1__.createLayerCo
         } else {
             marker.dragging.disable();
         }
+    }
+});
+
+
+/***/ }),
+
+/***/ "./node_modules/react-leaflet/lib/Polyline.js":
+/*!****************************************************!*\
+  !*** ./node_modules/react-leaflet/lib/Polyline.js ***!
+  \****************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Polyline": () => (/* binding */ Polyline)
+/* harmony export */ });
+/* harmony import */ var _react_leaflet_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @react-leaflet/core */ "./node_modules/@react-leaflet/core/lib/generic.js");
+/* harmony import */ var _react_leaflet_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @react-leaflet/core */ "./node_modules/@react-leaflet/core/lib/element.js");
+/* harmony import */ var _react_leaflet_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @react-leaflet/core */ "./node_modules/@react-leaflet/core/lib/context.js");
+/* harmony import */ var leaflet__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! leaflet */ "./node_modules/leaflet/dist/leaflet-src.js");
+
+
+const Polyline = (0,_react_leaflet_core__WEBPACK_IMPORTED_MODULE_1__.createPathComponent)(function createPolyline({ positions, ...options }, ctx) {
+    const polyline = new leaflet__WEBPACK_IMPORTED_MODULE_0__.Polyline(positions, options);
+    return (0,_react_leaflet_core__WEBPACK_IMPORTED_MODULE_2__.createElementObject)(polyline, (0,_react_leaflet_core__WEBPACK_IMPORTED_MODULE_3__.extendContext)(ctx, {
+        overlayContainer: polyline
+    }));
+}, function updatePolyline(layer, props, prevProps) {
+    if (props.positions !== prevProps.positions) {
+        layer.setLatLngs(props.positions);
     }
 });
 

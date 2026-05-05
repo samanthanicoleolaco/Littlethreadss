@@ -48,6 +48,8 @@ class BookController extends Controller
             'price' => 'required|numeric|min:0',
             'stock_quantity' => 'required|integer|min:0',
             'genre' => 'nullable|string|max:100',
+            'age_group_category' => 'required|string|in:0-3,4-6,7-9,10-12',
+            'learning_category' => 'required|string|in:Reading,Math,Science,Imagination,Emotions',
             'image_url' => 'nullable|string',
             'image_file' => 'nullable|image|max:5120',
         ]);
@@ -79,6 +81,8 @@ class BookController extends Controller
             'price' => 'required|numeric|min:0',
             'stock_quantity' => 'required|integer|min:0',
             'genre' => 'nullable|string|max:100',
+            'age_group_category' => 'required|string|in:0-3,4-6,7-9,10-12',
+            'learning_category' => 'required|string|in:Reading,Math,Science,Imagination,Emotions',
             'image_url' => 'nullable|string',
             'image_file' => 'nullable|image|max:5120',
         ]);

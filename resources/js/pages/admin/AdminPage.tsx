@@ -35,9 +35,9 @@ import {
   Calendar,
   RotateCcw
 } from "lucide-react";
-import { peso, type Book } from "../lib/books";
-import { useStore } from "../lib/store";
-import { cn } from "../lib/utils";
+import { peso, type Book } from "../../lib/books";
+import { useStore } from "../../lib/store";
+import { cn } from "../../lib/utils";
 import { toast } from "sonner";
 import { 
   AreaChart, 
@@ -90,6 +90,8 @@ function Admin() {
   const { user, setUser } = useStore();
   const navigate = useNavigate();
   const [dashboardData, setDashboardData] = useState<any>(null);
+  const [liveRefreshKey, setLiveRefreshKey] = useState(0);
+  const lastOrderSnapshot = useRef<{ total: number; latestId: number | null } | null>(null);
   const [editingBook, setEditingBook] = useState<any>(null);
   const [newBook, setNewBook] = useState({
     title: "",
@@ -98,6 +100,8 @@ function Admin() {
     price: "",
     stock_quantity: "",
     genre: "Bedtime Stories",
+    age_group_category: "4-6",
+    learning_category: "Reading",
     image_url: "",
     image_file: null as File | null
   });
@@ -146,7 +150,7 @@ function Admin() {
       setEditingBook(null);
       setNewBook({
         title: "", author: "", description: "", price: "", stock_quantity: "",
-        genre: "Bedtime Stories", image_url: "", image_file: null
+        genre: "Bedtime Stories", age_group_category: "4-6", learning_category: "Reading", image_url: "", image_file: null
       });
       fetchStats();
       addNotification('Inventory Updated', `${editingBook ? 'Updated' : 'Listed'} "${newBook.title}" successfully.`, 'inventory');
@@ -162,29 +166,35 @@ function Admin() {
     }
   }, [user, range]);
 
-  // Polling for new orders to trigger notifications
+  // Poll for new orders so the admin portal stays current without a page refresh.
   useEffect(() => {
-    let lastOrderCount = 0;
     const checkNewOrders = async () => {
       try {
         const res = await axios.get('/api/admin/orders');
         const orders = res.data.data || [];
-        if (lastOrderCount > 0 && orders.length > lastOrderCount) {
-          const newOrders = orders.length - lastOrderCount;
+        const total = res.data.total ?? orders.length;
+        const latestId = orders[0]?.id ?? null;
+        const previous = lastOrderSnapshot.current;
+
+        if (previous && (total > previous.total || latestId !== previous.latestId)) {
+          const newOrders = Math.max(total - previous.total, latestId !== previous.latestId ? 1 : 0);
           addNotification('New Orders Received', `${newOrders} new customer ${newOrders === 1 ? 'purchase' : 'purchases'} detected.`, 'order');
+          fetchStats();
+          setLiveRefreshKey(key => key + 1);
         }
-        lastOrderCount = orders.length;
+
+        lastOrderSnapshot.current = { total, latestId };
       } catch (err) {
         console.error("Poll failed", err);
       }
     };
 
     if (user?.role === "admin") {
-      const interval = setInterval(checkNewOrders, 30000); // Check every 30s
-      checkNewOrders(); // Initial check
+      const interval = setInterval(checkNewOrders, 10000);
+      checkNewOrders();
       return () => clearInterval(interval);
     }
-  }, [user]);
+  }, [user, range]);
 
   useEffect(() => {
     if (!user || user.role !== "admin") {
@@ -357,11 +367,12 @@ function Admin() {
             {tab === "dashboard" && <Dashboard data={dashboardData} onInventoryClick={() => setTab("books")} />}
             {tab === "books" && (
               <Books 
+                refreshKey={liveRefreshKey}
                 onAddClick={() => {
                   setEditingBook(null);
                   setNewBook({
                     title: "", author: "", description: "", price: "", stock_quantity: "",
-                    genre: "Bedtime Stories", image_url: "", image_file: null
+                    genre: "Bedtime Stories", age_group_category: "4-6", learning_category: "Reading", image_url: "", image_file: null
                   });
                   setIsAddModalOpen(true);
                 }} 
@@ -374,6 +385,8 @@ function Admin() {
                     price: book.price.toString(),
                     stock_quantity: book.stock_quantity.toString(),
                     genre: book.genre,
+                    age_group_category: book.age_group_category || "4-6",
+                    learning_category: book.learning_category || "Reading",
                     image_url: book.image_path,
                     image_file: null
                   });
@@ -381,8 +394,8 @@ function Admin() {
                 }}
               />
             )}
-            {tab === "orders" && <Orders />}
-            {tab === "tracking" && <TrackingAdmin />}
+            {tab === "orders" && <Orders refreshKey={liveRefreshKey} onDataChanged={fetchStats} />}
+            {tab === "tracking" && <TrackingAdmin refreshKey={liveRefreshKey} onDataChanged={fetchStats} />}
             {tab === "reports" && <Reports data={dashboardData} range={range} onRangeChange={setRange} />}
             {tab === "customers" && <Customers />}
             {tab === "profile" && <Profile />}
@@ -431,6 +444,25 @@ function Admin() {
                     </select>
                   </div>
                   <div className="space-y-2.5">
+                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Age Group</label>
+                    <select value={newBook.age_group_category} onChange={e => setNewBook({...newBook, age_group_category: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer">
+                      <option value="0-3">0–3 years</option>
+                      <option value="4-6">4–6 years</option>
+                      <option value="7-9">7–9 years</option>
+                      <option value="10-12">10–12 years</option>
+                    </select>
+                  </div>
+                  <div className="space-y-2.5">
+                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Learning Category</label>
+                    <select value={newBook.learning_category} onChange={e => setNewBook({...newBook, learning_category: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer">
+                      <option>Reading</option>
+                      <option>Math</option>
+                      <option>Science</option>
+                      <option>Imagination</option>
+                      <option>Emotions</option>
+                    </select>
+                  </div>
+                  <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Price (PHP)</label>
                     <input required value={newBook.price} onChange={e => setNewBook({...newBook, price: e.target.value})} type="number" placeholder="0.00" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" />
                   </div>
@@ -439,20 +471,24 @@ function Admin() {
                     <input required value={newBook.stock_quantity} onChange={e => setNewBook({...newBook, stock_quantity: e.target.value})} type="number" placeholder="0" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" />
                   </div>
                   <div className="space-y-2.5">
-                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Cover Image URL</label>
+                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Cover Image URL <span className="normal-case font-medium">(Optional)</span></label>
                     <input value={newBook.image_url} onChange={e => setNewBook({...newBook, image_url: e.target.value})} placeholder="https://example.com/image.jpg" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" />
                   </div>
                 </div>
                 
                 <div className="space-y-3">
-                  <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Asset Upload (Optional)</label>
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Cover Image Upload <span className="text-red-400">*</span></label>
                   <div className="relative group">
                     <input 
-                      type="file" 
+                      type="file"
+                      accept="image/*"
+                      required={!editingBook}
                       onChange={e => setNewBook({...newBook, image_file: e.target.files?.[0] || null})}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
                     />
-                    <div className="w-full h-32 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center bg-slate-50 group-hover:bg-white group-hover:border-[#E64A8D] group-hover:shadow-soft transition-all">
+                    <div className={`w-full h-32 border-2 border-dashed rounded-[2rem] flex flex-col items-center justify-center transition-all ${
+                      newBook.image_file ? 'border-[#E64A8D] bg-pink-50' : 'border-slate-200 bg-slate-50 group-hover:bg-white group-hover:border-[#E64A8D]'
+                    }`}>
                       <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                         <Plus className="h-5 w-5 text-slate-400 group-hover:text-[#E64A8D]" />
                       </div>
@@ -516,6 +552,7 @@ function Stat({ label, value, change, icon: Icon, tone }: any) {
 
 interface DashboardStats {
   total_revenue: { value: number; change: string };
+  total_orders: { value: number; change: string };
   daily_orders: { value: number; change: string };
   pending_ship: { value: number; change: string };
   low_stock: { value: number; change: string };
@@ -532,12 +569,14 @@ interface DashboardData {
   };
   inventory_status: { id: number; title: string; stock: number; cover: string }[];
   book_count: number;
+  stock_units: number;
   weekly_revenue: { day: string; revenue: number }[];
 }
 
 function Dashboard({ data, onInventoryClick }: { data: DashboardData | null, onInventoryClick: () => void }) {
   const stats = data?.stats || {
     total_revenue: { value: 0, change: "0%" },
+    total_orders: { value: 0, change: "0%" },
     daily_orders: { value: 0, change: "0%" },
     pending_ship: { value: 0, change: "0%" },
     low_stock: { value: 0, change: "0%" },
@@ -573,14 +612,14 @@ function Dashboard({ data, onInventoryClick }: { data: DashboardData | null, onI
             onClick={onInventoryClick}
             className="px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-[10px] font-bold uppercase hover:bg-pink-200 transition-colors"
           >
-            {data?.book_count || 0} Books Selling
+            {data?.stock_units ?? data?.book_count ?? 0} Total Products
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Stat label="Total Revenue" value={peso(stats.total_revenue.value)} change={stats.total_revenue.change} icon={TrendingUp} tone="bg-pink-50 text-pink-600" />
-        <Stat label="Daily Orders" value={stats.daily_orders.value} change={stats.daily_orders.change} icon={ShoppingBag} tone="bg-emerald-50 text-emerald-600" />
+        <Stat label="Total Orders" value={stats.total_orders.value} change={stats.total_orders.change} icon={ShoppingBag} tone="bg-emerald-50 text-emerald-600" />
         <Stat label="Pending Ship" value={stats.pending_ship.value} change={stats.pending_ship.change} icon={Truck} tone="bg-amber-50 text-amber-600" />
         <Stat label="Low Stock" value={stats.low_stock.value} change={stats.low_stock.change} icon={AlertTriangle} tone="bg-rose-50 text-rose-600" />
       </div>
@@ -679,7 +718,7 @@ function SalesChart({ data }: { data?: { day: string; revenue: number }[] }) {
   );
 }
 
-function Books({ onAddClick, onEditClick }: { onAddClick: () => void, onEditClick: (book: any) => void }) {
+function Books({ onAddClick, onEditClick, refreshKey = 0 }: { onAddClick: () => void, onEditClick: (book: any) => void, refreshKey?: number }) {
   const [q, setQ] = useState("");
   const [genreFilter, setGenreFilter] = useState("All");
   const [books, setBooks] = useState<any[]>([]);
@@ -706,7 +745,7 @@ function Books({ onAddClick, onEditClick }: { onAddClick: () => void, onEditClic
 
   useEffect(() => {
     fetchBooks();
-  }, [q, genreFilter, viewMode]);
+  }, [q, genreFilter, viewMode, refreshKey]);
 
   const handleExportCSV = () => {
     if (books.length === 0) {
@@ -938,11 +977,12 @@ interface AdminOrder {
 }
 
 const ORDERS: AdminOrder[] = [];
-function Orders() {
+function Orders({ refreshKey = 0, onDataChanged }: { refreshKey?: number, onDataChanged?: () => void }) {
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [actionMenu, setActionMenu] = useState<{ order: any; top: number; left: number } | null>(null);
 
   const fetchOrders = async () => {
     setLoading(true);
@@ -960,12 +1000,33 @@ function Orders() {
 
   useEffect(() => {
     fetchOrders();
-  }, [search, statusFilter]);
+  }, [search, statusFilter, refreshKey]);
+
+  useEffect(() => {
+    setActionMenu(null);
+  }, [search, statusFilter, refreshKey]);
+
+  const openActionMenu = (order: any, button: HTMLButtonElement) => {
+    const rect = button.getBoundingClientRect();
+    const menuWidth = 224;
+
+    setActionMenu(prev => prev?.order?.id === order.id
+      ? null
+      : {
+          order,
+          top: rect.bottom + 8,
+          left: Math.max(16, rect.right - menuWidth),
+        }
+    );
+  };
 
   const updateStatus = async (id: number, status: string) => {
     try {
+      setActionMenu(null);
       await axios.patch(`/api/admin/orders/${id}/status`, { status });
       fetchOrders();
+      onDataChanged?.();
+      toast.success(`Order ${id} updated to ${status}`);
     } catch (error) {
       alert("Failed to update status");
     }
@@ -973,6 +1034,49 @@ function Orders() {
 
   return (
     <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
+      {actionMenu && (
+        <>
+          <button
+            type="button"
+            aria-label="Close actions"
+            className="fixed inset-0 z-[80] cursor-default bg-transparent"
+            onClick={() => setActionMenu(null)}
+          />
+          <div
+            className="fixed w-56 bg-white rounded-[1.25rem] shadow-2xl border border-slate-100 py-3 z-[90] animate-in fade-in zoom-in-95 duration-150"
+            style={{ top: actionMenu.top, left: actionMenu.left }}
+          >
+            <div className="px-5 pb-2 mb-2 border-b border-slate-50">
+              <p className="text-[9px] font-black text-slate-300 uppercase tracking-[0.15em]">Dispatch Actions</p>
+            </div>
+            {[
+              { label: "Mark as Pending", val: "Pending", color: "hover:text-amber-500" },
+              { label: "In Preparation", val: "In Preparation", color: "hover:text-indigo-500" },
+              { label: "Out for Delivery", val: "Out for Delivery", color: "hover:text-blue-500" },
+              { label: "Mark as Completed", val: "Completed", color: "hover:text-emerald-500" },
+            ].map((action, idx) => (
+              <button
+                key={idx}
+                onClick={() => updateStatus(actionMenu.order.id, action.val)}
+                className={cn(
+                  "w-full text-left px-5 py-2.5 text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition-colors",
+                  action.color
+                )}
+              >
+                {action.label}
+              </button>
+            ))}
+            <div className="h-px bg-slate-50 my-1" />
+            <button
+              className="w-full text-left px-5 py-2.5 text-[11px] font-bold text-rose-500 hover:bg-rose-50 transition-colors"
+              onClick={() => updateStatus(actionMenu.order.id, "Cancelled")}
+            >
+              Cancel Order
+            </button>
+          </div>
+        </>
+      )}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-display font-bold text-slate-900 tracking-tight">Order Management</h1>
@@ -995,7 +1099,7 @@ function Orders() {
             onChange={e => setStatusFilter(e.target.value)}
             className="h-11 px-4 pr-10 rounded-xl bg-transparent border-none outline-none text-xs font-black text-slate-500 uppercase tracking-widest cursor-pointer"
           >
-            <option>All Orders</option>
+            <option value="All">All Orders</option>
             <option>Pending</option>
             <option>In Preparation</option>
             <option>Out for Delivery</option>
@@ -1048,37 +1152,19 @@ function Orders() {
                   <td className="px-6 py-6">
                     <StatusBadge status={o.status} />
                   </td>
-                  <td className="px-8 py-6 text-right relative group/action">
-                    <button className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 hover:text-[#E64A8D] hover:bg-pink-50 transition-all">
+                  <td className="px-8 py-6 text-right">
+                    <button
+                      type="button"
+                      onClick={(event) => openActionMenu(o, event.currentTarget)}
+                      className={cn(
+                        "w-9 h-9 rounded-xl inline-flex items-center justify-center transition-all",
+                        actionMenu?.order?.id === o.id
+                          ? "text-[#E64A8D] bg-pink-50"
+                          : "text-slate-300 hover:text-[#E64A8D] hover:bg-pink-50"
+                      )}
+                    >
                       <MoreVertical className="h-5 w-5" />
                     </button>
-                    
-                    <div className="absolute right-8 top-14 w-56 bg-white rounded-[1.25rem] shadow-2xl border border-slate-100 py-3 z-[60] invisible group-hover/action:visible opacity-0 group-hover/action:opacity-100 transition-all translate-y-2 group-hover/action:translate-y-0">
-                      <div className="px-5 pb-2 mb-2 border-b border-slate-50">
-                        <p className="text-[9px] font-black text-slate-300 uppercase tracking-[0.15em]">Dispatch Actions</p>
-                      </div>
-                      {[
-                        { label: "Mark as Pending", val: "Pending", color: "hover:text-amber-500" },
-                        { label: "In Preparation", val: "In Preparation", color: "hover:text-indigo-500" },
-                        { label: "Out for Delivery", val: "Out for Delivery", color: "hover:text-blue-500" },
-                        { label: "Mark as Completed", val: "Completed", color: "hover:text-emerald-500" },
-                      ].map((action, idx) => (
-                        <button 
-                          key={idx}
-                          onClick={() => updateStatus(o.id, action.val)} 
-                          className={cn(
-                            "w-full text-left px-5 py-2.5 text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition-colors",
-                            action.color
-                          )}
-                        >
-                          {action.label}
-                        </button>
-                      ))}
-                      <div className="h-px bg-slate-50 my-1" />
-                      <button className="w-full text-left px-5 py-2.5 text-[11px] font-bold text-rose-500 hover:bg-rose-50 transition-colors" onClick={() => updateStatus(o.id, "Cancelled")}>
-                        Cancel Order
-                      </button>
-                    </div>
                   </td>
                 </tr>
               )) : (
@@ -1107,8 +1193,14 @@ function Orders() {
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     "Pending": "bg-amber-50 text-amber-600 border-amber-100",
+    "Order Confirmed": "bg-amber-50 text-amber-600 border-amber-100",
+    "Confirmed": "bg-sky-50 text-sky-600 border-sky-100",
+    "Packed": "bg-purple-50 text-purple-600 border-purple-100",
+    "Shipped": "bg-cyan-50 text-cyan-600 border-cyan-100",
+    "In Transit": "bg-blue-50 text-blue-600 border-blue-100",
     "In Preparation": "bg-indigo-50 text-indigo-600 border-indigo-100",
     "Out for Delivery": "bg-blue-50 text-blue-600 border-blue-100",
+    "Delivered": "bg-emerald-50 text-emerald-600 border-emerald-100",
     "Completed": "bg-emerald-50 text-emerald-600 border-emerald-100",
     "Cancelled": "bg-rose-50 text-rose-600 border-rose-100",
   };
@@ -1209,14 +1301,14 @@ function Customers() {
     </div>
   );
 }
-function TrackingAdmin() {
+function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number, onDataChanged?: () => void }) {
   const [orders, setOrders] = useState<any[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [stage, setStage] = useState(0);
 
   const stages = [
-    { label: "Confirmed", icon: CheckCircle2, status: "Confirmed" },
+    { label: "Pending", icon: CheckCircle2, status: "Pending" },
     { label: "Packed", icon: Package, status: "Packed" },
     { label: "Shipped", icon: Truck, status: "Shipped" },
     { label: "In Transit", icon: Globe, status: "In Transit" },
@@ -1227,9 +1319,15 @@ function TrackingAdmin() {
   const fetchOrders = async () => {
     try {
       const res = await axios.get('/api/admin/orders');
-      setOrders(res.data.data || []);
-      if (res.data.data?.length > 0 && !selectedOrder) {
-        handleSelectOrder(res.data.data[0]);
+      const freshOrders = res.data.data || [];
+      setOrders(freshOrders);
+      if (freshOrders.length > 0) {
+        const orderToSelect = selectedOrder
+          ? freshOrders.find((order: any) => order.id === selectedOrder.id) || freshOrders[0]
+          : freshOrders[0];
+        handleSelectOrder(orderToSelect);
+      } else {
+        setSelectedOrder(null);
       }
     } catch (err) {
       toast.error("Failed to fetch orders");
@@ -1256,6 +1354,7 @@ function TrackingAdmin() {
       await axios.patch(`/api/admin/orders/${selectedOrder.id}/status`, { status: newStatus });
       toast.success(`Order ${selectedOrder.id} updated to ${newStatus}`);
       fetchOrders();
+      onDataChanged?.();
     } catch (err) {
       toast.error("Failed to sync tracking status");
     }
@@ -1271,7 +1370,7 @@ function TrackingAdmin() {
 
   useEffect(() => {
     fetchOrders();
-  }, []);
+  }, [refreshKey]);
 
   if (loading) return (
     <div className="h-96 flex flex-col items-center justify-center gap-4 animate-pulse">

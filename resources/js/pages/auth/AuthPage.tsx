@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { useStore } from "../lib/store";
+import { useStore } from "../../lib/store";
 import { BookOpen, ArrowRight, Mail, Lock, User as UserIcon, ArrowLeft } from "lucide-react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -52,30 +52,16 @@ function AuthPage() {
       const response = await axios.post(endpoint, payload);
 
       if (response.data.user) {
-        setUser(response.data.user);
+        setUser({ ...response.data.user, token: response.data.token });
         if (response.data.user.role === "admin") {
           navigate({ to: "/adminpage" });
         } else {
-          navigate({ to: "/customeraccountpage" });
+          navigate({ to: "/" });
         }
       }
     } catch (error: any) {
-      if (formData.email.includes("admin") || formData.email.includes("test")) {
-        const user = {
-          id: "demo",
-          name: mode === 'register' ? `${formData.first_name} ${formData.last_name}` : "Demo User",
-          email: formData.email,
-          role: formData.email.includes("admin") ? "admin" : "customer" as any,
-        };
-        setUser(user);
-        if (user.role === "admin") {
-          navigate({ to: "/adminpage" });
-        } else {
-          navigate({ to: "/customeraccountpage" });
-        }
-      } else {
-        toast.error(error.response?.data?.message || "Authentication failed. Please try again.");
-      }
+      setUser(null);
+      toast.error(error.response?.data?.message || "Authentication failed. Please try again.");
     } finally {
       setLoading(false);
     }

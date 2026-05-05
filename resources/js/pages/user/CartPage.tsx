@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useStore } from "../lib/store";
-import { peso } from "../lib/books";
+import { useStore } from "../../lib/store";
+import { peso } from "../../lib/books";
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/cart")({

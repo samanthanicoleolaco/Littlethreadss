@@ -1,18 +1,38 @@
-import { Link, useLocation } from "@tanstack/react-router";
-import { Search, ShoppingCart, Heart, User, Menu, X, BookOpen } from "lucide-react";
-import { useState } from "react";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { Search, ShoppingCart, Heart, User, Menu, X, BookOpen, LogOut, Package, LayoutDashboard, MapPin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "../lib/store";
 import { cn } from "../lib/utils";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [q, setQ] = useState("");
-  const { cart, favorites, user } = useStore();
+  const { cart, favorites, user, setUser } = useStore();
   const location = useLocation();
+  const navigate = useNavigate();
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const isAdminPage = location.pathname === "/adminpage";
   if (isAdminPage) return null;
 
   const cartCount = cart.reduce((acc, item) => acc + item.qty, 0);
+
+  const handleLogout = () => {
+    setUser(null);
+    setProfileOpen(false);
+    navigate({ to: "/" });
+  };
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
 
   return (
     <nav className="sticky top-0 z-50 bg-[#F0F9FF]/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
@@ -67,26 +87,82 @@ export function Navbar() {
             </>
           )}
 
-          <Link
-            to={user ? (user.role === "admin" ? "/adminpage" : "/customeraccountpage") : "/auth"}
-            className={cn(
-              "flex items-center gap-3 pl-2 pr-1 py-1 rounded-full border border-transparent transition-all",
-              !user
-                ? "bg-white shadow-soft border-sky-100 px-4 hover:border-[#0EA5E9] hover:shadow-lift"
-                : "hover:border-sky-200 hover:bg-white hover:shadow-soft"
+          {/* Profile Dropdown */}
+          <div className="relative" ref={dropdownRef}>
+            {user ? (
+              <>
+                <button
+                  onClick={() => setProfileOpen(!profileOpen)}
+                  className="flex items-center gap-3 pl-2 pr-1 py-1 rounded-full border border-transparent hover:border-sky-200 hover:bg-white hover:shadow-soft transition-all"
+                >
+                  <div className="text-right hidden lg:block">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{user.role}</p>
+                    <p className="text-xs font-bold text-slate-800">{user.name.split(' ')[0]}</p>
+                  </div>
+                  <div className="w-9 h-9 rounded-full border bg-sky-50 border-sky-100 text-sky-500 grid place-items-center">
+                    <User className="h-5 w-5" />
+                  </div>
+                </button>
+
+                {profileOpen && (
+                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-lg border border-slate-100 py-2 z-50">
+                    <div className="px-4 py-3 border-b border-slate-100">
+                      <p className="text-xs text-slate-400 font-medium">Hi, little reader!</p>
+                      <p className="text-sm font-bold text-slate-800 truncate">{user.name}</p>
+                    </div>
+                    <Link
+                      to="/customeraccountpage"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors"
+                    >
+                      <User className="h-4 w-4" /> Profile
+                    </Link>
+                    <Link
+                      to="/myorders"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors"
+                    >
+                      <Package className="h-4 w-4" /> My orders
+                    </Link>
+                    <Link
+                      to="/tracking"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors"
+                    >
+                      <MapPin className="h-4 w-4" /> Track order
+                    </Link>
+                    {user.role === "admin" && (
+                      <Link
+                        to="/adminpage"
+                        onClick={() => setProfileOpen(false)}
+                        className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition-colors"
+                      >
+                        <LayoutDashboard className="h-4 w-4" /> Admin dashboard
+                      </Link>
+                    )}
+                    <div className="border-t border-slate-100 mt-1 pt-1">
+                      <button
+                        onClick={handleLogout}
+                        className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-rose-500 hover:bg-rose-50 transition-colors"
+                      >
+                        <LogOut className="h-4 w-4" /> Log out
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <Link
+                to="/auth"
+                className="flex items-center gap-3 pl-2 pr-1 py-1 rounded-full border border-sky-100 bg-white shadow-soft px-4 hover:border-[#0EA5E9] hover:shadow-lift transition-all"
+              >
+                <p className="text-xs font-bold text-slate-800 hidden lg:block">Sign In</p>
+                <div className="w-9 h-9 rounded-full border bg-[#0EA5E9] border-[#0EA5E9] text-white grid place-items-center">
+                  <User className="h-5 w-5" />
+                </div>
+              </Link>
             )}
-          >
-            <div className="text-right hidden lg:block">
-              {user && <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{user.role}</p>}
-              <p className="text-xs font-bold text-slate-800">{user ? user.name.split(' ')[0] : "Sign In"}</p>
-            </div>
-            <div className={cn(
-              "w-9 h-9 rounded-full border grid place-items-center transition-colors",
-              user ? "bg-sky-50 border-sky-100 text-sky-500" : "bg-[#0EA5E9] border-[#0EA5E9] text-white"
-            )}>
-              <User className="h-5 w-5" />
-            </div>
-          </Link>
+          </div>
 
           {/* Mobile Toggle */}
           <button onClick={() => setOpen(!open)} className="md:hidden w-10 h-10 grid place-items-center rounded-xl text-slate-600 hover:bg-white transition-all">

@@ -4,13 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\TrackingService;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $orders = $request->user()->orders()->latest()->get();
+        $orders = $request->user()->orders()->with(['items.book'])->latest()->get();
         return response()->json($orders);
     }
 
@@ -35,11 +36,23 @@ class OrderController extends Controller
     public function updateStatus(Request $request, Order $order)
     {
         $request->validate(['status' => 'required|string']);
-        $order->update(['status' => $request->status]);
-        
+
+        $locationMap = [
+            'Packed'           => 'LittleReads Warehouse, Quezon City',
+            'Shipped'          => 'Sort Hub, Manila',
+            'In Transit'       => 'Regional Hub, Makati',
+            'Out for Delivery' => 'Local Rider, en route',
+            'Delivered'        => 'Customer address',
+        ];
+
+        $location = $locationMap[$request->status] ?? 'LittleReads HQ';
+
+        $tracking = app(TrackingService::class);
+        $tracking->addStatus($order, $request->status, $location);
+
         return response()->json([
             'message' => 'Status updated successfully',
-            'order' => $order
+            'order' => $order->fresh(),
         ]);
     }
 

@@ -38,7 +38,11 @@
             "@php artisan package:discover --ansi"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "@php -r \"$f='vendor/voku/portable-ascii/src/voku/helper/ASCII.php'; $c=file_get_contents($f); $c=str_replace('        bool $replace_single_chars_only = null', '        ?bool $replace_single_chars_only = null', $c); file_put_contents($f, $c);\""
+        ],
+        "post-install-cmd": [
+            "@php -r \"$f='vendor/voku/portable-ascii/src/voku/helper/ASCII.php'; $c=file_get_contents($f); $c=str_replace('        bool $replace_single_chars_only = null', '        ?bool $replace_single_chars_only = null', $c); file_put_contents($f, $c);\""
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""

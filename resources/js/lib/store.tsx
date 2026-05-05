@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import axios from 'axios'
 import type { Book } from './books'
 
 interface CartItem {
@@ -13,6 +14,10 @@ export interface User {
   email: string;
   role: 'customer' | 'admin';
   profile_image?: string;
+  phone?: string;
+  address?: string;
+  sex?: string;
+  token?: string;
   created_at?: string;
 }
 
@@ -23,10 +28,39 @@ interface StoreState {
   addToCart: (book: Book, qty?: number) => void
   removeFromCart: (bookId: string) => void
   setQty: (bookId: string, qty: number) => void
+  clearCart: () => void
   toggleFav: (bookId: string) => void
   setUser: (user: User | null) => void
   cartTotal: number
 }
+
+const applyAuthToken = (token?: string) => {
+  if (token) {
+    axios.defaults.headers.common.Authorization = `Bearer ${token}`;
+  } else {
+    delete axios.defaults.headers.common.Authorization;
+  }
+};
+
+const persistEmptyCart = () => {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const raw = window.localStorage.getItem('littlereads-storage');
+    if (!raw) return;
+
+    const stored = JSON.parse(raw);
+    window.localStorage.setItem('littlereads-storage', JSON.stringify({
+      ...stored,
+      state: {
+        ...stored.state,
+        cart: [],
+      },
+    }));
+  } catch {
+    // Zustand state is already cleared; this only protects the persisted copy.
+  }
+};
 
 export const useStore = create<StoreState>()(
   persist(
@@ -34,7 +68,10 @@ export const useStore = create<StoreState>()(
       cart: [],
       favorites: [],
       user: null,
-      setUser: (user) => set({ user }),
+      setUser: (user) => {
+        applyAuthToken(user?.token);
+        set({ user });
+      },
       addToCart: (book, qty = 1) => set((state) => {
         const existing = state.cart.find(item => item.book.id === book.id);
         const newCart = existing
@@ -50,6 +87,10 @@ export const useStore = create<StoreState>()(
           ? state.cart.filter(item => item.book.id !== bookId)
           : state.cart.map(item => item.book.id === bookId ? { ...item, qty } : item)
       })),
+      clearCart: () => {
+        set({ cart: [] });
+        persistEmptyCart();
+      },
       toggleFav: (bookId) => set((state) => ({
         favorites: state.favorites.includes(bookId)
           ? state.favorites.filter(id => id !== bookId)
@@ -59,7 +100,20 @@ export const useStore = create<StoreState>()(
         return get().cart.reduce((total, item) => total + (item.book.price * item.qty), 0)
       }
     }),
-    { name: 'littlereads-storage' }
+    {
+      name: 'littlereads-storage',
+      version: 2,
+      migrate: (persistedState: any) => {
+        if (persistedState?.user && !persistedState.user.token) {
+          return { ...persistedState, user: null };
+        }
+
+        return persistedState;
+      },
+      onRehydrateStorage: () => (state) => {
+        applyAuthToken(state?.user?.token);
+      },
+    }
   )
 )
 

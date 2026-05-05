@@ -72,4 +72,15 @@ class CartController extends Controller
 
         return response()->json(['message' => 'Cart item removed.']);
     }
+
+    public function clear(Request $request)
+    {
+        $cart = $request->user()->cart;
+
+        if ($cart) {
+            $cart->items()->delete();
+        }
+
+        return response()->json(['message' => 'Cart cleared.']);
+    }
 }

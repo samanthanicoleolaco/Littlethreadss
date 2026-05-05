@@ -19,7 +19,7 @@ export const Route = createFileRoute("/search")({
 });
 
 const AGE = ["0-3", "4-6", "7-9", "10-12"] as const;
-const GENRE = ["Adventure", "Bedtime", "Educational", "Fantasy", "Nature"] as const;
+const GENRE = ["Adventure", "Bedtime Stories", "Educational", "Fantasy", "Nature"] as const;
 const LEARN = ["Reading", "Math", "Science", "Imagination", "Emotions"] as const;
 
 function FilterGroup({ title, opts, sel, onTog }: { title: string; opts: readonly string[]; sel: string[]; onTog: (v: string) => void }) {
@@ -43,7 +43,7 @@ function SearchPage() {
   const [age, setAge] = useState<string[]>([]);
   const [genre, setGenre] = useState<string[]>([]);
   const [learn, setLearn] = useState<string[]>([]);
-  const [price, setPrice] = useState(500);
+  const [price, setPrice] = useState(10000);
   const [books, setBooks] = useState<Book[]>([]);
 
   useEffect(() => {
@@ -93,8 +93,8 @@ function SearchPage() {
           <FilterGroup title="Genre" opts={GENRE} sel={genre} onTog={v => tog(genre, v, setGenre)} />
           <FilterGroup title="Learning" opts={LEARN} sel={learn} onTog={v => tog(learn, v, setLearn)} />
           <div>
-            <p className="font-display font-semibold mb-3">Max price: <span className="text-primary-foreground/80">₱{price}</span></p>
-            <input type="range" min={100} max={500} step={10} value={price} onChange={e => setPrice(+e.target.value)} className="w-full accent-primary" />
+            <p className="font-display font-semibold mb-3">Max price: <span className="text-primary-foreground/80">₱{price.toLocaleString()}</span></p>
+            <input type="range" min={100} max={10000} step={100} value={price} onChange={e => setPrice(+e.target.value)} className="w-full accent-primary" />
           </div>
         </aside>
 

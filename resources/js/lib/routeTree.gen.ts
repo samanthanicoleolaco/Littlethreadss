@@ -1,15 +1,16 @@
 // Route tree configuration
 import { Route as rootRouteImport } from '../pages/RootLayout'
-import { Route as TrackingRouteImport } from '../pages/TrackingPage'
+import { Route as TrackingRouteImport } from '../pages/user/TrackingPage'
 import { Route as SearchRouteImport } from '../pages/SearchPage'
-import { Route as FavoritesRouteImport } from '../pages/FavoritesPage'
-import { Route as CheckoutRouteImport } from '../pages/CheckoutPage'
-import { Route as CartRouteImport } from '../pages/CartPage'
-import { Route as AdminRouteImport } from '../pages/AdminPage'
+import { Route as FavoritesRouteImport } from '../pages/user/FavoritesPage'
+import { Route as CheckoutRouteImport } from '../pages/user/CheckoutPage'
+import { Route as CartRouteImport } from '../pages/user/CartPage'
+import { Route as AdminRouteImport } from '../pages/admin/AdminPage'
 import { Route as IndexRouteImport } from '../pages/HomePage'
 import { Route as ProductIdRouteImport } from '../pages/ProductPage'
-import { Route as AuthRouteImport } from '../pages/AuthPage'
-import { Route as CustomerAccountRouteImport } from '../pages/CustomerAccountPage'
+import { Route as AuthRouteImport } from '../pages/auth/AuthPage'
+import { Route as CustomerAccountRouteImport } from '../pages/user/CustomerAccountPage'
+import { Route as MyOrdersRouteImport } from '../pages/user/MyOrdersPage'
 
 const TrackingRoute = TrackingRouteImport.update({
   id: '/tracking',
@@ -56,6 +57,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MyOrdersRoute = MyOrdersRouteImport.update({
+  id: '/myorders',
+  path: '/myorders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CustomerAccountRoute = CustomerAccountRouteImport.update({
   id: '/customeraccountpage',
   path: '/customeraccountpage',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/product/$id': typeof ProductIdRoute
   '/auth': typeof AuthRoute
   '/customeraccountpage': typeof CustomerAccountRoute
+  '/myorders': typeof MyOrdersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/product/$id': typeof ProductIdRoute
   '/auth': typeof AuthRoute
   '/customeraccountpage': typeof CustomerAccountRoute
+  '/myorders': typeof MyOrdersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/product/$id': typeof ProductIdRoute
   '/auth': typeof AuthRoute
   '/customeraccountpage': typeof CustomerAccountRoute
+  '/myorders': typeof MyOrdersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
     | '/product/$id'
     | '/auth'
     | '/customeraccountpage'
+    | '/myorders'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
     | '/product/$id'
     | '/auth'
     | '/customeraccountpage'
+    | '/myorders'
   id:
     | '__root__'
     | '/'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
     | '/product/$id'
     | '/auth'
     | '/customeraccountpage'
+    | '/myorders'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -149,6 +161,7 @@ export interface RootRouteChildren {
   ProductIdRoute: typeof ProductIdRoute
   AuthRoute: typeof AuthRoute
   CustomerAccountRoute: typeof CustomerAccountRoute
+  MyOrdersRoute: typeof MyOrdersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -223,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomerAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/myorders': {
+      id: '/myorders'
+      path: '/myorders'
+      fullPath: '/myorders'
+      preLoaderRoute: typeof MyOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -237,6 +257,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductIdRoute: ProductIdRoute,
   AuthRoute: AuthRoute,
   CustomerAccountRoute: CustomerAccountRoute,
+  MyOrdersRoute: MyOrdersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
