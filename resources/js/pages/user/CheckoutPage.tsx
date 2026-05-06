@@ -42,7 +42,8 @@ type DeliveryForm = {
 };
 
 function Checkout() {
-  const { cart, cartTotal, clearCart, user, setUser } = useStore();
+  const { cart, clearCart, user, setUser } = useStore();
+  const cartTotal = cart.reduce((total, item) => total + (item.book.price * item.qty), 0);
   const [pay, setPay] = useState("gcash");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
@@ -56,7 +57,7 @@ function Checkout() {
     longitude: null,
   });
   const navigate = useNavigate();
-  const shipping = cartTotal > 999 ? 0 : 79;
+  const shipping = cartTotal > 999 || cartTotal === 0 ? 0 : 30;
   const total = cartTotal + shipping;
   const selectedPosition: [number, number] | null = delivery.latitude && delivery.longitude
     ? [delivery.latitude, delivery.longitude]

@@ -112,8 +112,8 @@ function AuthPage() {
 
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex w-14 h-14 bg-[#0EA5E9] rounded-2xl items-center justify-center text-white mb-6 shadow-xl ring-8 ring-sky-50">
-            <BookOpen size={28} />
+          <div className="inline-flex w-14 h-14 items-center justify-center mb-6">
+            <img src="/images/logo.png" alt="LittleReads logo" className="h-12 w-12 object-contain drop-shadow-sm" />
           </div>
           <h1 className="text-3xl font-display font-bold text-slate-900 tracking-tight">LittleReads</h1>
           <p className="text-slate-500 text-sm font-medium mt-2">

@@ -17,3 +17,11 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+Artisan::command('link:generate', function () {
+    $this->call('storage:link');
+})->purpose('Create the public storage symlink.');
+
+Artisan::command('generate:link', function () {
+    $this->call('storage:link');
+})->purpose('Create the public storage symlink.');

@@ -39,8 +39,8 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-10">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 group shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-[#0EA5E9] grid place-items-center text-white shadow-sm transition-transform group-hover:rotate-6">
-            <BookOpen className="h-6 w-6" />
+          <div className="w-10 h-10 grid place-items-center transition-transform group-hover:rotate-3">
+            <img src="/images/logo.png" alt="LittleReads logo" className="h-8 w-8 object-contain drop-shadow-sm" />
           </div>
           <span className="font-display text-2xl font-bold tracking-tight text-slate-800 hidden sm:block">LittleReads</span>
         </Link>

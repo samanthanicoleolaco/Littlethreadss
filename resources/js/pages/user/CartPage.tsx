@@ -9,8 +9,9 @@ export const Route = createFileRoute("/cart")({
 });
 
 function CartPage() {
-  const { cart, setQty, removeFromCart, cartTotal } = useStore();
-  const shipping = cartTotal > 999 || cartTotal === 0 ? 0 : 79;
+  const { cart, setQty, removeFromCart } = useStore();
+  const cartTotal = cart.reduce((total, item) => total + (item.book.price * item.qty), 0);
+  const shipping = cartTotal > 999 || cartTotal === 0 ? 0 : 30;
   const total = cartTotal + shipping;
 
   if (cart.length === 0) {

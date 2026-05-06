@@ -214,9 +214,9 @@ function Admin() {
       {/* Top Bar */}
       <header className="h-16 bg-white border-b border-slate-200 sticky top-0 z-40 px-8 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link to="/" className="flex items-center gap-4 group">
-            <div className="w-11 h-11 rounded-2xl bg-[#E64A8D] grid place-items-center text-white shadow-sm transition-all group-hover:shadow-md group-hover:-translate-y-0.5">
-              <BookOpen className="h-6 w-6" />
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-11 h-11 grid place-items-center transition-transform group-hover:rotate-3">
+              <img src="/images/logo.png" alt="LittleReads logo" className="h-8 w-8 object-contain drop-shadow-sm" />
             </div>
             <span className="font-display font-bold text-slate-800 text-2xl tracking-tight">LittleReads</span>
           </Link>
@@ -241,7 +241,7 @@ function Admin() {
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Live Feed</p>
                     <button 
                       onClick={() => setNotifications(notifications.map(n => ({...n, read: true})))}
-                      className="text-[9px] font-bold text-[#E64A8D] hover:underline uppercase"
+                      className="text-[9px] font-bold text-[#0EA5E9] hover:underline uppercase"
                     >
                       Clear All
                     </button>
@@ -296,9 +296,9 @@ function Admin() {
             >
               <div className="text-right hidden sm:block">
                 <p className="text-xs font-bold text-slate-800 leading-none">{user.name}</p>
-                <p className="text-[10px] font-bold text-[#E64A8D] uppercase mt-1">System Admin</p>
+                <p className="text-[10px] font-bold text-[#0EA5E9] uppercase mt-1">System Admin</p>
               </div>
-              <div className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 grid place-items-center font-bold text-slate-600 text-sm group-hover:border-[#E64A8D]/30 transition-colors overflow-hidden">
+              <div className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 grid place-items-center font-bold text-slate-600 text-sm group-hover:border-[#0EA5E9]/30 transition-colors overflow-hidden">
                 {user.profile_image ? (
                   <img src={user.profile_image} className="w-full h-full object-cover" alt="Profile" />
                 ) : (
@@ -345,9 +345,9 @@ function Admin() {
             {NAV.map(n => (
               <button key={n.id} onClick={() => setTab(n.id)} className={cn(
                 "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all",
-                tab === n.id ? "bg-[#FFF0F6] text-[#E64A8D]" : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+                tab === n.id ? "bg-[#F0F9FF] text-[#0EA5E9]" : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
               )}>
-                <n.icon className={cn("h-5 w-5", tab === n.id ? "text-[#E64A8D]" : "text-slate-400")} />
+                <n.icon className={cn("h-5 w-5", tab === n.id ? "text-[#0EA5E9]" : "text-slate-400")} />
                 {n.label}
               </button>
             ))}
@@ -427,15 +427,15 @@ function Admin() {
                 <div className="grid sm:grid-cols-2 gap-8">
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Book Title</label>
-                    <input required value={newBook.title} onChange={e => setNewBook({...newBook, title: e.target.value})} placeholder="e.g. The Brave Little Seed" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all placeholder:text-slate-300" />
+                    <input required value={newBook.title} onChange={e => setNewBook({...newBook, title: e.target.value})} placeholder="e.g. The Brave Little Seed" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all placeholder:text-slate-300" />
                   </div>
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Author Name</label>
-                    <input required value={newBook.author} onChange={e => setNewBook({...newBook, author: e.target.value})} placeholder="e.g. Oakley Green" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all placeholder:text-slate-300" />
+                    <input required value={newBook.author} onChange={e => setNewBook({...newBook, author: e.target.value})} placeholder="e.g. Oakley Green" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all placeholder:text-slate-300" />
                   </div>
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Genre</label>
-                    <select value={newBook.genre} onChange={e => setNewBook({...newBook, genre: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer">
+                    <select value={newBook.genre} onChange={e => setNewBook({...newBook, genre: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all appearance-none cursor-pointer">
                       <option>Bedtime Stories</option>
                       <option>Adventure</option>
                       <option>Educational</option>
@@ -445,7 +445,7 @@ function Admin() {
                   </div>
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Age Group</label>
-                    <select value={newBook.age_group_category} onChange={e => setNewBook({...newBook, age_group_category: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer">
+                    <select value={newBook.age_group_category} onChange={e => setNewBook({...newBook, age_group_category: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all appearance-none cursor-pointer">
                       <option value="0-3">0–3 years</option>
                       <option value="4-6">4–6 years</option>
                       <option value="7-9">7–9 years</option>
@@ -454,7 +454,7 @@ function Admin() {
                   </div>
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Learning Category</label>
-                    <select value={newBook.learning_category} onChange={e => setNewBook({...newBook, learning_category: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all appearance-none cursor-pointer">
+                    <select value={newBook.learning_category} onChange={e => setNewBook({...newBook, learning_category: e.target.value})} className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all appearance-none cursor-pointer">
                       <option>Reading</option>
                       <option>Math</option>
                       <option>Science</option>
@@ -464,15 +464,15 @@ function Admin() {
                   </div>
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Price (PHP)</label>
-                    <input required value={newBook.price} onChange={e => setNewBook({...newBook, price: e.target.value})} type="number" placeholder="0.00" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" />
+                    <input required value={newBook.price} onChange={e => setNewBook({...newBook, price: e.target.value})} type="number" placeholder="0.00" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all" />
                   </div>
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Stock Quantity</label>
-                    <input required value={newBook.stock_quantity} onChange={e => setNewBook({...newBook, stock_quantity: e.target.value})} type="number" placeholder="0" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" />
+                    <input required value={newBook.stock_quantity} onChange={e => setNewBook({...newBook, stock_quantity: e.target.value})} type="number" placeholder="0" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all" />
                   </div>
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Cover Image URL <span className="normal-case font-medium">(Optional)</span></label>
-                    <input value={newBook.image_url} onChange={e => setNewBook({...newBook, image_url: e.target.value})} placeholder="https://example.com/image.jpg" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" />
+                    <input value={newBook.image_url} onChange={e => setNewBook({...newBook, image_url: e.target.value})} placeholder="https://example.com/image.jpg" className="w-full h-14 px-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all" />
                   </div>
                 </div>
                 
@@ -487,12 +487,12 @@ function Admin() {
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
                     />
                     <div className={`w-full h-32 border-2 border-dashed rounded-[2rem] flex flex-col items-center justify-center transition-all ${
-                      newBook.image_file ? 'border-[#E64A8D] bg-pink-50' : 'border-slate-200 bg-slate-50 group-hover:bg-white group-hover:border-[#E64A8D]'
+                      newBook.image_file ? 'border-[#0EA5E9] bg-sky-50' : 'border-slate-200 bg-slate-50 group-hover:bg-white group-hover:border-[#0EA5E9]'
                     }`}>
                       <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                        <Plus className="h-5 w-5 text-slate-400 group-hover:text-[#E64A8D]" />
+                        <Plus className="h-5 w-5 text-slate-400 group-hover:text-[#0EA5E9]" />
                       </div>
-                      <p className="text-xs font-black text-slate-400 uppercase tracking-widest group-hover:text-[#E64A8D]">
+                      <p className="text-xs font-black text-slate-400 uppercase tracking-widest group-hover:text-[#0EA5E9]">
                         {newBook.image_file ? newBook.image_file.name : "Browse Files or Drop Here"}
                       </p>
                     </div>
@@ -501,7 +501,7 @@ function Admin() {
 
                 <div className="space-y-2.5">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Book Description</label>
-                  <textarea value={newBook.description} onChange={e => setNewBook({...newBook, description: e.target.value})} rows={4} placeholder="Describe the story, key themes, and target age group..." className="w-full p-6 rounded-[2rem] bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all resize-none" />
+                  <textarea value={newBook.description} onChange={e => setNewBook({...newBook, description: e.target.value})} rows={4} placeholder="Describe the story, key themes, and target age group..." className="w-full p-6 rounded-[2rem] bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all resize-none" />
                 </div>
                 
                 {/* Modal Footer (Inside Form) */}
@@ -518,7 +518,7 @@ function Admin() {
                   </button>
                   <button 
                     type="submit"
-                    className="flex-2 px-10 h-14 rounded-2xl bg-[#E64A8D] text-white font-bold shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all active:scale-[0.98]"
+                    className="flex-2 px-10 h-14 rounded-2xl bg-[#0EA5E9] text-white font-bold shadow-soft hover:shadow-lift hover:bg-[#0284C7] transition-all active:scale-[0.98]"
                   >
                     {editingBook ? 'Update Details' : 'Confirm & List Book'}
                   </button>
@@ -610,7 +610,7 @@ function Dashboard({ data, onInventoryClick }: { data: DashboardData | null, onI
           </button>
           <button 
             onClick={onInventoryClick}
-            className="px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-[10px] font-bold uppercase hover:bg-pink-200 transition-colors"
+            className="px-3 py-1 rounded-full bg-sky-100 text-sky-600 text-[10px] font-bold uppercase hover:bg-sky-200 transition-colors"
           >
             {data?.stock_units ?? data?.book_count ?? 0} Total Products
           </button>
@@ -618,7 +618,7 @@ function Dashboard({ data, onInventoryClick }: { data: DashboardData | null, onI
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Stat label="Total Revenue" value={peso(stats.total_revenue.value)} change={stats.total_revenue.change} icon={TrendingUp} tone="bg-pink-50 text-pink-600" />
+        <Stat label="Total Revenue" value={peso(stats.total_revenue.value)} change={stats.total_revenue.change} icon={TrendingUp} tone="bg-sky-50 text-sky-600" />
         <Stat label="Total Orders" value={stats.total_orders.value} change={stats.total_orders.change} icon={ShoppingBag} tone="bg-emerald-50 text-emerald-600" />
         <Stat label="Pending Ship" value={stats.pending_ship.value} change={stats.pending_ship.change} icon={Truck} tone="bg-amber-50 text-amber-600" />
         <Stat label="Low Stock" value={stats.low_stock.value} change={stats.low_stock.change} icon={AlertTriangle} tone="bg-rose-50 text-rose-600" />
@@ -652,11 +652,11 @@ function Dashboard({ data, onInventoryClick }: { data: DashboardData | null, onI
           <div className="space-y-6">
             {data?.inventory_status && data.inventory_status.length > 0 ? data.inventory_status.map(b => (
               <div key={b.id} className="flex items-center gap-4 group">
-                <div className="w-10 h-12 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-50 group-hover:border-pink-100 transition-colors">
+                <div className="w-10 h-12 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-50 group-hover:border-sky-100 transition-colors">
                   <img src={b.cover} alt="" className="w-full h-full object-cover transition-transform group-hover:scale-110" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-xs text-slate-800 truncate group-hover:text-[#E64A8D] transition-colors">{b.title}</p>
+                  <p className="font-bold text-xs text-slate-800 truncate group-hover:text-[#0EA5E9] transition-colors">{b.title}</p>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <span className={cn(
                       "w-1 h-1 rounded-full",
@@ -710,7 +710,7 @@ function SalesChart({ data }: { data?: { day: string; revenue: number }[] }) {
       {chartData.map((d, i) => (
         <div key={i} className="flex-1 flex flex-col items-center gap-3 group relative">
           <div className="absolute -top-8 bg-slate-800 text-white text-[10px] font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">{peso(d.revenue)}</div>
-          <div className="w-full rounded-t-xl bg-gradient-to-t from-[#E64A8D] to-[#FFB7D6] transition-all hover:scale-x-105" style={{ height: `${(d.revenue / max) * 100}%` }} />
+          <div className="w-full rounded-t-xl bg-gradient-to-t from-[#0EA5E9] to-[#7DD3FC] transition-all hover:scale-x-105" style={{ height: `${(d.revenue / max) * 100}%` }} />
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{d.day}</span>
         </div>
       ))}
@@ -825,7 +825,7 @@ function Books({ onAddClick, onEditClick, refreshKey = 0 }: { onAddClick: () => 
           {viewMode === "active" && (
             <button 
               onClick={onAddClick}
-              className="h-10 px-4 rounded-xl bg-[#E64A8D] text-white text-xs font-bold flex items-center gap-2 hover:bg-[#D43D7B] transition-all"
+              className="h-10 px-4 rounded-xl bg-[#0EA5E9] text-white text-xs font-bold flex items-center gap-2 hover:bg-[#0284C7] transition-all"
             >
               <Plus className="h-4 w-4" />
               Sell a New Book
@@ -1090,7 +1090,7 @@ function Orders({ refreshKey = 0, onDataChanged }: { refreshKey?: number, onData
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search by ID or Name..." 
-              className="h-11 pl-11 pr-4 w-64 rounded-xl bg-slate-50 border-transparent outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-2 ring-pink-50 transition-all"
+              className="h-11 pl-11 pr-4 w-64 rounded-xl bg-slate-50 border-transparent outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-2 ring-sky-50 transition-all"
             />
           </div>
           <div className="h-6 w-px bg-slate-200" />
@@ -1159,8 +1159,8 @@ function Orders({ refreshKey = 0, onDataChanged }: { refreshKey?: number, onData
                       className={cn(
                         "w-9 h-9 rounded-xl inline-flex items-center justify-center transition-all",
                         actionMenu?.order?.id === o.id
-                          ? "text-[#E64A8D] bg-pink-50"
-                          : "text-slate-300 hover:text-[#E64A8D] hover:bg-pink-50"
+                          ? "text-[#0EA5E9] bg-sky-50"
+                          : "text-slate-300 hover:text-[#0EA5E9] hover:bg-sky-50"
                       )}
                     >
                       <MoreVertical className="h-5 w-5" />
@@ -1390,7 +1390,7 @@ function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number,
         </div>
         <div className="flex gap-4">
           <select 
-            className="h-11 px-6 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 outline-none focus:ring-4 ring-pink-50 transition-all"
+            className="h-11 px-6 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 outline-none focus:ring-4 ring-sky-50 transition-all"
             onChange={(e) => {
               const order = orders.find(o => o.id.toString() === e.target.value);
               if (order) handleSelectOrder(order);
@@ -1416,12 +1416,12 @@ function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number,
           {selectedOrder ? (
             <div className="bg-white rounded-[2.5rem] p-1 border border-slate-100 shadow-soft overflow-hidden">
               <div className="bg-slate-50/50 p-8 flex items-center gap-6">
-                <div className="w-16 h-16 rounded-2xl bg-white shadow-sm border border-slate-100 grid place-items-center text-[#E64A8D]">
+                <div className="w-16 h-16 rounded-2xl bg-white shadow-sm border border-slate-100 grid place-items-center text-[#0EA5E9]">
                   <ShoppingBag className="h-8 w-8" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-1">
-                    <span className="px-2 py-0.5 rounded-md bg-pink-100 text-[#E64A8D] text-[10px] font-black uppercase tracking-wider">LR-{selectedOrder.id}</span>
+                    <span className="px-2 py-0.5 rounded-md bg-sky-100 text-[#0EA5E9] text-[10px] font-black uppercase tracking-wider">LR-{selectedOrder.id}</span>
                     <span className="w-1 h-1 rounded-full bg-slate-300" />
                     <span className="text-xs font-bold text-slate-400">{selectedOrder.payment_method}</span>
                   </div>
@@ -1433,13 +1433,13 @@ function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number,
               <div className="p-10">
                 <div className="flex items-center justify-between mb-10">
                   <h4 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Update Dispatch Stage</h4>
-                  <span className="text-[10px] font-bold text-[#E64A8D] bg-pink-50 px-2 py-1 rounded-md uppercase">Current: {selectedOrder.status}</span>
+                  <span className="text-[10px] font-bold text-[#0EA5E9] bg-sky-50 px-2 py-1 rounded-md uppercase">Current: {selectedOrder.status}</span>
                 </div>
 
                 <div className="relative mb-16">
                   <div className="absolute top-5 left-0 right-0 h-1 bg-slate-100 -translate-y-1/2 z-0 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-gradient-to-r from-[#E64A8D] to-[#FFB7D6] transition-all duration-1000 ease-out" 
+                      className="h-full bg-gradient-to-r from-[#0EA5E9] to-[#7DD3FC] transition-all duration-1000 ease-out" 
                       style={{ width: `${(stage / (stages.length - 1)) * 100}%` }}
                     />
                   </div>
@@ -1453,7 +1453,7 @@ function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number,
                       >
                         <div className={cn(
                           "w-10 h-10 rounded-xl grid place-items-center transition-all duration-500",
-                          i <= stage ? "bg-[#E64A8D] text-white shadow-lift" : "bg-white border-2 border-slate-100 text-slate-300 group-hover:border-pink-200"
+                          i <= stage ? "bg-[#0EA5E9] text-white shadow-lift" : "bg-white border-2 border-slate-100 text-slate-300 group-hover:border-sky-200"
                         )}>
                           <s.icon className={cn("h-5 w-5", i <= stage ? "animate-in zoom-in" : "")} />
                         </div>
@@ -1472,20 +1472,20 @@ function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number,
                   <div className="space-y-3">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Current Location</label>
                     <div className="relative">
-                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]" />
+                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0EA5E9]" />
                        <input 
                          placeholder="e.g. Sorting Center, Hub Name"
-                         className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" 
+                         className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all" 
                        />
                     </div>
                   </div>
                   <div className="space-y-3">
                     <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Dispatch Note</label>
                     <div className="relative">
-                       <Truck className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]" />
+                       <Truck className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0EA5E9]" />
                        <input 
                          placeholder="e.g. Package received at hub"
-                         className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" 
+                         className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all" 
                        />
                     </div>
                   </div>
@@ -1493,7 +1493,7 @@ function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number,
 
                 <button 
                   onClick={handleSyncStatus}
-                  className="w-full mt-10 h-16 rounded-2xl bg-[#E64A8D] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center justify-center gap-3 group"
+                  className="w-full mt-10 h-16 rounded-2xl bg-[#0EA5E9] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#0284C7] transition-all flex items-center justify-center gap-3 group"
                 >
                   <Globe className="h-5 w-5 group-hover:rotate-12 transition-transform" />
                   Sync Tracking Updates
@@ -1551,7 +1551,7 @@ function TrackingAdmin({ refreshKey = 0, onDataChanged }: { refreshKey?: number,
                   <Marker position={[selectedOrder.delivery_info.latitude, selectedOrder.delivery_info.longitude]}>
                     <Popup>
                       <div className="p-1">
-                        <p className="text-[10px] font-black text-[#E64A8D] uppercase mb-1">Customer Location</p>
+                        <p className="text-[10px] font-black text-[#0EA5E9] uppercase mb-1">Customer Location</p>
                         <p className="text-xs font-bold text-slate-800">{selectedOrder.delivery_info.full_name}</p>
                         <p className="text-[9px] text-slate-500 mt-1 leading-tight">{selectedOrder.delivery_info.address}</p>
                       </div>
@@ -1641,8 +1641,8 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <BarChart3 className="h-5 w-5 text-[#E64A8D]" />
-            <span className="text-[10px] font-black text-[#E64A8D] uppercase tracking-[0.3em]">Executive Summary</span>
+            <BarChart3 className="h-5 w-5 text-[#0EA5E9]" />
+            <span className="text-[10px] font-black text-[#0EA5E9] uppercase tracking-[0.3em]">Executive Summary</span>
           </div>
           <h1 className="text-4xl font-display font-bold text-slate-900 tracking-tight">Business Intelligence</h1>
           <p className="text-slate-500 text-sm font-medium">Strategic insights and fiscal performance monitoring</p>
@@ -1652,26 +1652,26 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
             <select 
               value={range}
               onChange={(e) => onRangeChange(e.target.value)}
-              className="h-12 pl-6 pr-12 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 outline-none focus:ring-4 ring-pink-50 focus:border-[#E64A8D] transition-all appearance-none cursor-pointer shadow-soft hover:shadow-md"
+              className="h-12 pl-6 pr-12 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 outline-none focus:ring-4 ring-sky-50 focus:border-[#0EA5E9] transition-all appearance-none cursor-pointer shadow-soft hover:shadow-md"
             >
               <option value="today">Today</option>
               <option value="week">Last 7 Days</option>
               <option value="month">Last 30 Days</option>
               <option value="year">Last Year</option>
             </select>
-            <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none group-hover:text-[#E64A8D] transition-colors" />
+            <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none group-hover:text-[#0EA5E9] transition-colors" />
           </div>
 
           <button 
             onClick={handleGeneratePDF}
             className="h-12 px-6 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all flex items-center gap-2"
           >
-            <Calendar className="h-4 w-4 text-[#E64A8D]" />
+            <Calendar className="h-4 w-4 text-[#0EA5E9]" />
             Fiscal Report
           </button>
           <button 
             onClick={handleExportCSV}
-            className="h-12 px-6 rounded-2xl bg-[#E64A8D] text-white text-xs font-bold shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center gap-2"
+            className="h-12 px-6 rounded-2xl bg-[#0EA5E9] text-white text-xs font-bold shadow-soft hover:shadow-lift hover:bg-[#0284C7] transition-all flex items-center gap-2"
           >
             <TrendingUp className="h-4 w-4" />
             Export Intelligence
@@ -1723,7 +1723,7 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
             </div>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-[#E64A8D]" />
+                <div className="w-3 h-3 rounded-full bg-[#0EA5E9]" />
                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Revenue</span>
               </div>
             </div>
@@ -1734,8 +1734,8 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
               <AreaChart data={weeklyRevenue}>
                 <defs>
                   <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#E64A8D" stopOpacity={0.1}/>
-                    <stop offset="95%" stopColor="#E64A8D" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#0EA5E9" stopOpacity={0.1}/>
+                    <stop offset="95%" stopColor="#0EA5E9" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
@@ -1761,7 +1761,7 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
                 <Area 
                   type="monotone" 
                   dataKey="revenue" 
-                  stroke="#E64A8D" 
+                  stroke="#0EA5E9" 
                   strokeWidth={4}
                   fillOpacity={1} 
                   fill="url(#colorRev)" 
@@ -1792,7 +1792,7 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
                     </div>
                     <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-[#E64A8D] rounded-full transition-all duration-1000"
+                        className="h-full bg-[#0EA5E9] rounded-full transition-all duration-1000"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -1809,7 +1809,7 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
                 <p className="text-2xl font-bold">{peso(reports.monthly_profit)}</p>
               </div>
               <div className="w-12 h-12 rounded-2xl bg-white/5 grid place-items-center">
-                <TrendingUp className="h-6 w-6 text-[#E64A8D]" />
+                <TrendingUp className="h-6 w-6 text-[#0EA5E9]" />
               </div>
             </div>
           </div>
@@ -1830,7 +1830,7 @@ function Reports({ data, range, onRangeChange }: { data: any, range: string, onR
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">{c.name}</p>
               <div className="space-y-1">
                 <p className="text-lg font-bold text-slate-800">{c.sales} Units</p>
-                <p className="text-xs font-bold text-[#E64A8D]">{peso(c.revenue)}</p>
+                <p className="text-xs font-bold text-[#0EA5E9]">{peso(c.revenue)}</p>
               </div>
               <div className="mt-6 flex items-center gap-1 text-[9px] font-black text-emerald-600 bg-emerald-50 w-fit px-2 py-0.5 rounded-md">
                 <ArrowUpRight className="h-2.5 w-2.5" />
@@ -1848,7 +1848,7 @@ function StatCard({ label, value, change, trend, icon: Icon, description }: any)
   return (
     <div className="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-soft group hover:shadow-lift transition-all">
       <div className="flex items-start justify-between mb-6">
-        <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 grid place-items-center text-slate-400 group-hover:bg-[#E64A8D]/10 group-hover:text-[#E64A8D] group-hover:border-[#E64A8D]/20 transition-all">
+        <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 grid place-items-center text-slate-400 group-hover:bg-[#0EA5E9]/10 group-hover:text-[#0EA5E9] group-hover:border-[#0EA5E9]/20 transition-all">
           <Icon className="h-6 w-6" />
         </div>
         <div className={cn(
@@ -1924,7 +1924,7 @@ function Profile() {
           onClick={() => setIsEditing(!isEditing)}
           className={cn(
             "h-11 px-6 rounded-xl text-xs font-bold transition-all",
-            isEditing ? "bg-slate-100 text-slate-600" : "bg-[#E64A8D] text-white shadow-soft hover:bg-[#D43D7B]"
+            isEditing ? "bg-slate-100 text-slate-600" : "bg-[#0EA5E9] text-white shadow-soft hover:bg-[#0284C7]"
           )}
         >
           {isEditing ? "Cancel Changes" : "Edit Profile"}
@@ -1958,7 +1958,7 @@ function Profile() {
               </div>
               <div>
                  <h3 className="text-xl font-bold text-slate-800">{user.name}</h3>
-                 <p className="text-xs font-bold text-[#E64A8D] uppercase tracking-wider mt-1">System Administrator</p>
+                 <p className="text-xs font-bold text-[#0EA5E9] uppercase tracking-wider mt-1">System Administrator</p>
               </div>
               <div className="pt-4 grid grid-cols-2 gap-4">
                  <div className="p-4 bg-slate-50 rounded-2xl">
@@ -2001,25 +2001,25 @@ function Profile() {
                     <div className="space-y-3">
                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Full Name</label>
                        <div className="relative">
-                          <UserCircle className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]" />
+                          <UserCircle className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0EA5E9]" />
                           <input 
                             disabled={!isEditing}
                             value={formData.name}
                             onChange={(e) => setFormData({...formData, name: e.target.value})}
-                            className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all disabled:opacity-60" 
+                            className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all disabled:opacity-60" 
                           />
                        </div>
                     </div>
                     <div className="space-y-3">
                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Email Address</label>
                        <div className="relative">
-                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]" />
+                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0EA5E9]" />
                           <input 
                             disabled={!isEditing}
                             type="email"
                             value={formData.email}
                             onChange={(e) => setFormData({...formData, email: e.target.value})}
-                            className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all disabled:opacity-60" 
+                            className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all disabled:opacity-60" 
                           />
                        </div>
                     </div>
@@ -2034,20 +2034,20 @@ function Profile() {
                             <div className="space-y-3">
                                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">New Password</label>
                                <div className="relative">
-                                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]" />
+                                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0EA5E9]" />
                                   <input 
                                     type="password"
-                                    className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" 
+                                    className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all" 
                                   />
                                </div>
                             </div>
                             <div className="space-y-3">
                                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Confirm New Password</label>
                                <div className="relative">
-                                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#E64A8D]" />
+                                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0EA5E9]" />
                                   <input 
                                     type="password"
-                                    className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-pink-50 transition-all" 
+                                    className="w-full h-14 pl-12 pr-6 rounded-2xl bg-slate-50 border border-slate-100 outline-none text-sm font-bold text-slate-700 focus:bg-white focus:ring-4 ring-sky-50 transition-all" 
                                   />
                                </div>
                             </div>
@@ -2075,7 +2075,7 @@ function Profile() {
                     {isEditing && (
                       <button 
                         type="submit"
-                        className="h-20 px-10 rounded-[2rem] bg-[#E64A8D] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#D43D7B] transition-all flex items-center justify-center gap-3"
+                        className="h-20 px-10 rounded-[2rem] bg-[#0EA5E9] text-white font-bold text-sm shadow-soft hover:shadow-lift hover:bg-[#0284C7] transition-all flex items-center justify-center gap-3"
                       >
                         Save Profile Changes
                       </button>

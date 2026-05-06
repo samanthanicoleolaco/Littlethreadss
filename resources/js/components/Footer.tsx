@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import {
-  Facebook,
-  Instagram,
-  Twitter,
-  Youtube,
   BookOpen,
   Mail,
   ArrowRight,
   ShieldCheck,
   Truck,
-  Heart
+  Heart,
+  Globe,
+  MessageCircle,
+  Send,
+  Play
 } from "lucide-react";
 
 export function Footer() {
@@ -46,9 +46,9 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
         {/* Brand Column */}
         <div className="lg:col-span-2 pr-0 lg:pr-12">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-11 h-11 rounded-2xl bg-[#0EA5E9] grid place-items-center text-white shadow-md">
-              <BookOpen className="h-6 w-6" />
+          <div className="flex items-center gap-3 mb-5 group">
+            <div className="w-11 h-11 grid place-items-center transition-transform group-hover:rotate-3">
+              <img src="/images/logo.png" alt="LittleReads logo" className="h-8 w-8 object-contain drop-shadow-sm" />
             </div>
             <span className="font-display text-2xl font-bold text-slate-800 tracking-tight">LittleReads</span>
           </div>
@@ -154,7 +154,7 @@ export function Footer() {
             </div>
             <div className="h-5 w-px bg-slate-100 hidden sm:block" />
             <div className="flex items-center gap-3">
-              {[Facebook, Instagram, Twitter, Youtube].map((Icon, i) => (
+                {[Globe, MessageCircle, Send, Play].map((Icon, i) => (
                 <a key={i} href="#" className="text-sky-400 hover:text-[#0EA5E9] hover:scale-110 transition-all">
                   <Icon className="h-5 w-5" />
                 </a>

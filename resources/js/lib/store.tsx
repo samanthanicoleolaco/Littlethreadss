@@ -31,7 +31,6 @@ interface StoreState {
   clearCart: () => void
   toggleFav: (bookId: string) => void
   setUser: (user: User | null) => void
-  cartTotal: number
 }
 
 const applyAuthToken = (token?: string) => {
@@ -96,9 +95,6 @@ export const useStore = create<StoreState>()(
           ? state.favorites.filter(id => id !== bookId)
           : [...state.favorites, bookId]
       })),
-      get cartTotal() {
-        return get().cart.reduce((total, item) => total + (item.book.price * item.qty), 0)
-      }
     }),
     {
       name: 'littlereads-storage',

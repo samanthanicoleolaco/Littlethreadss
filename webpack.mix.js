@@ -14,11 +14,15 @@ const path = require('path');
 
 mix.ts('resources/js/app.tsx', 'public/js')
     .react()
-    .extract(['react', 'react-dom', 'lucide-react', 'zustand', '@tanstack/react-router'])
+    .extract(['react', 'react-dom', 'zustand', '@tanstack/react-router'])
     .alias({
+        'lucide-react$': path.join(__dirname, 'node_modules/lucide-react/dist/cjs/lucide-react.js'),
         '@': path.join(__dirname, 'resources/js'),
     })
     .webpackConfig({
+        resolve: {
+            mainFields: ['main', 'module'],
+        },
         module: {
             rules: [
                 {

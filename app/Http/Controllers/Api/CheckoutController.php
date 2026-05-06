@@ -77,9 +77,9 @@ class CheckoutController extends Controller
                 }
 
                 return $total + ($quantity * $book->price);
-            });
+            }, 0);
 
-            $shippingFee = $subtotal > 999 ? 0 : 79;
+            $shippingFee = $subtotal > 999 ? 0 : 30;
 
             $order = Order::create([
                 'user_id' => $user->id,
